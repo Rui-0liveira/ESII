@@ -45,10 +45,10 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 | Categoria         | Ferramentas / Tecnologias          |
 | ----------------- | ---------------------------------- |
 | Linguagem         | Java                               |
-| IDE               | IntelliJ IDEA / Eclipse            |
+| IDE               | VSCode                             |
 | Build & CI        | Gradle + GitLab CI/CD              |
 | Testes            | JUnit 5 + Jacoco                   |
-| Análise de Código | PMD + Checkstyle                   |
+| Análise de Código | PMD                                |
 | SCM / Repositório | Git + GitLab                       |
 | Gestão Ágil       | GitLab Issues, Boards e Milestones |
 | Documentação      | PlantUML, Markdown                 |
