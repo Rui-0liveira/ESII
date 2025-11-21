@@ -6,7 +6,13 @@ package org.example;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+/**
+ * Testes básicos da classe App gerada pelo Gradle init.
+ */
 public class AppTest {
+    /**
+     * Garante que o aplicativo inicialize com uma saudação não nula.
+     */
     @Test public void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull("app should have a greeting", classUnderTest.getGreeting());

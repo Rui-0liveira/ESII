@@ -41,10 +41,16 @@ public class FatorEmissao {
         this.valor = valor;
     }
 
+    /**
+     * @return identificador interno do fator.
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * @param id novo identificador interno.
+     */
     public void setId(int id) {
         this.id = id;
     }
@@ -53,6 +59,9 @@ public class FatorEmissao {
         return tipo;
     }
 
+    /**
+     * @param tipo tipo associado ao fator para validações de negócio.
+     */
     public void setTipo(TipoFatorEmissaoEnum tipo) {
         this.tipo = tipo;
     }
@@ -61,6 +70,9 @@ public class FatorEmissao {
         return valor;
     }
 
+    /**
+     * @param valor valor numérico do fator.
+     */
     public void setValor(Double valor) {
         this.valor = valor;
     }

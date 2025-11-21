@@ -31,18 +31,30 @@ public abstract class TCE {
         this.nome = nome;
     }
 
+    /**
+     * @return identificador único do TCE.
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * @param id novo identificador do TCE.
+     */
     public void setId(int id) {
         this.id = id;
     }
 
+    /**
+     * @return nome descritivo do elemento.
+     */
     public String getNome() {
         return nome;
     }
 
+    /**
+     * @param nome descrição amigável que será exibida.
+     */
     public void setNome(String nome) {
         this.nome = nome;
     }
