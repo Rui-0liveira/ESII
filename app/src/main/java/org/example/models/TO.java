@@ -4,19 +4,69 @@ import org.example.enums.ModoTransporteEnum;
 import org.example.enums.TipoCombustivelEnum;
 import java.util.List;
 
+/**
+ * Classe representativa de uma opeação de transporte
+ */
 public class TO extends TCE {
+
+    /**
+     * Modo de transporte utilizado
+     */
     private ModoTransporteEnum modoTransporte;
+
+    /**
+     *  Distância percorrida
+     */
     private Double distancia;
+
+    /**
+     *  Carga transportada
+     */
     private Double carga;
+
+    /**
+     * Tipo do veículo utilizado
+     */
     private String tipoVeiculo;
+
+    /**
+     * Tipo de combustível utilizado
+     */
     private TipoCombustivelEnum tipoCombustivel;
+
+    /**
+     * Fator de carga utilizado
+     */
     private Double fatorCarga;
+
+    /**
+     * Fator de retorno vazio utilizado
+     */
     private Double fatorRetornoVazio;
+
+    /**
+     * Fatores de emissão utilizados
+     */
     private List<FatorEmissao> fatoresEmissao;
 
+    /**
+     * Método contrutor da clase operação de transporte
+     */
     public TO() {
     }
 
+    /**
+     * Método contrutor da clase operação de transporte
+     * @param id identificador único da operação de transporte
+     * @param nome nome da operação de transporte
+     * @param modoTransporte modo de transporte utilizado
+     * @param distancia distância percorrida
+     * @param carga carga transportada
+     * @param tipoVeiculo tipo do veículo utilizado
+     * @param tipoCombustivel tipo de combustível utilizado
+     * @param fatorCarga fator de carga utilizado
+     * @param fatorRetornoVazio
+     */
     public TO(int id, String nome, ModoTransporteEnum modoTransporte, Double distancia, Double carga, 
               String tipoVeiculo, TipoCombustivelEnum tipoCombustivel, Double fatorCarga, Double fatorRetornoVazio) {
         super(id, nome);
