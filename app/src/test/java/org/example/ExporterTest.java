@@ -5,7 +5,6 @@ import org.example.services.Exporter;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.File;
 import java.util.ArrayList;
 
 import static org.junit.Assert.*;
@@ -17,7 +16,6 @@ public class ExporterTest {
 
     private Exporter exporter;
     private TC cadeiaTransporteValida;
-    private TC cadeiaTransporteNula;
     private TC cadeiaTransporteComListaNula;
 
     /**
@@ -31,8 +29,6 @@ public class ExporterTest {
         cadeiaTransporteValida = new TC(1, "Cadeia Teste", "Descrição de teste");
         cadeiaTransporteValida.setElementos(new ArrayList<>());
         
-        cadeiaTransporteNula = null;
-        
         cadeiaTransporteComListaNula = new TC(2, "Cadeia Lista Nula", "Lista TCE é nula");
         cadeiaTransporteComListaNula.setElementos(null);
     }
@@ -42,16 +38,11 @@ public class ExporterTest {
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC055_gerarRelatorioPorElemento_cadeiaValida_documentoExportadoComSucesso() {
+    public void TC055_gerarRelatorioPorElemento_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorElemento(cadeiaTransporteValida);
-            assertTrue("Teste passado", true);
-            
-            // TODO: Quando implementado, verificar se o arquivo foi criado:
-            // File relatorio = new File("caminho/do/relatorio.extensao");
-            // assertTrue("Relatório deve ser gerado", relatorio.exists());
         } catch (Exception e) {
-            fail("Exceção lançada: " + e.getMessage());
+            fail(e.getMessage());
         }
     }
 
@@ -60,8 +51,8 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC056_gerarRelatorioPorElemento_cadeiaNula_lancaNullPointerException() {
-        exporter.gerarRelatorioPorElemento(cadeiaTransporteNula);
+    public void TC056_gerarRelatorioPorElemento_cadeiaNula() {
+        exporter.gerarRelatorioPorElemento(null);
     }
 
     /**
@@ -69,7 +60,7 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC057_gerarRelatorioPorElemento_listaTCENula_lancaNullPointerException() {
+    public void TC057_gerarRelatorioPorElemento_listaTCENula() {
         exporter.gerarRelatorioPorElemento(cadeiaTransporteComListaNula);
     }
 
@@ -78,13 +69,12 @@ public class ExporterTest {
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC058_gerarRelatorioPorTipoDeElemento_cadeiaValida_documentoExportadoComSucesso() {
+    public void TC058_gerarRelatorioPorTipoDeElemento_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteValida);
-            assertTrue("Teste passado", true);
-            
+            // TODO: Quando implementado, verificar se o arquivo foi criado
         } catch (Exception e) {
-            fail("Exceção lançada: " + e.getMessage());
+            fail(e.getMessage());
         }
     }
 
@@ -93,8 +83,8 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC059_gerarRelatorioPorTipoDeElemento_cadeiaNula_lancaNullPointerException() {
-        exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteNula);
+    public void TC059_gerarRelatorioPorTipoDeElemento_cadeiaNula() {
+        exporter.gerarRelatorioPorTipoDeElemento(null);
     }
 
     /**
@@ -102,7 +92,7 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC060_gerarRelatorioPorTipoDeElemento_listaTCENula_lancaNullPointerException() {
+    public void TC060_gerarRelatorioPorTipoDeElemento_listaTCENula() {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteComListaNula);
     }
 
@@ -111,13 +101,11 @@ public class ExporterTest {
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC061_gerarRelatorioPorCaracteristicas_cadeiaValida_documentoExportadoComSucesso() {
+    public void TC061_gerarRelatorioPorCaracteristicas_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteValida);
-            assertTrue("Teste passado", true);
-            
         } catch (Exception e) {
-            fail("Exceção lançada: " + e.getMessage());
+            fail(e.getMessage());
         }
     }
 
@@ -126,8 +114,8 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC062_gerarRelatorioPorCaracteristicas_cadeiaNula_lancaNullPointerException() {
-        exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteNula);
+    public void TC062_gerarRelatorioPorCaracteristicas_cadeiaNula() {
+        exporter.gerarRelatorioPorCaracteristicas(null);
     }
 
     /**
@@ -135,7 +123,7 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC063_gerarRelatorioPorCaracteristicas_listaTCENula_lancaNullPointerException() {
+    public void TC063_gerarRelatorioPorCaracteristicas_listaTCENula() {
         exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteComListaNula);
     }
 
@@ -144,13 +132,11 @@ public class ExporterTest {
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC064_gerarRelatorioGateToDate_cadeiaValida_documentoExportadoComSucesso() {
+    public void TC064_gerarRelatorioGateToDate_cadeiaValida() {
         try {
             exporter.gerarRelatorioGateToDate(cadeiaTransporteValida);
-            assertTrue("Teste passado", true);
-            
         } catch (Exception e) {
-            fail("Exceção lançada: " + e.getMessage());
+            fail(e.getMessage());
         }
     }
 
@@ -159,8 +145,8 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC065_gerarRelatorioGateToDate_cadeiaNula_lancaNullPointerException() {
-        exporter.gerarRelatorioGateToDate(cadeiaTransporteNula);
+    public void TC065_gerarRelatorioGateToDate_cadeiaNula() {
+        exporter.gerarRelatorioGateToDate(null);
     }
 
     /**
@@ -168,7 +154,7 @@ public class ExporterTest {
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC066_gerarRelatorioGateToDate_listaTCENula_lancaNullPointerException() {
+    public void TC066_gerarRelatorioGateToDate_listaTCENula() {
         exporter.gerarRelatorioGateToDate(cadeiaTransporteComListaNula);
     }
 }
