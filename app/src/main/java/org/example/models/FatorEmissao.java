@@ -13,11 +13,6 @@ public class FatorEmissao {
     private int id;
 
     /**
-     * Nome do fator de emissão
-     */
-    private String nome;
-
-    /**
      * Tipo do fator de emissão
      */
     private TipoFatorEmissaoEnum tipo;
@@ -42,7 +37,6 @@ public class FatorEmissao {
      */
     public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, Double valor) {
         this.id = id;
-        this.nome = nome;
         this.tipo = tipo;
         this.valor = valor;
     }
@@ -53,14 +47,6 @@ public class FatorEmissao {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 
     public TipoFatorEmissaoEnum getTipo() {
@@ -83,7 +69,6 @@ public class FatorEmissao {
     public String toString() {
         return "FatorEmissao{" +
                 "id=" + id +
-                ", nome='" + nome + '\'' +
                 ", tipo=" + tipo +
                 ", valor=" + valor +
                 '}';
