@@ -1,7 +1,22 @@
 package org.example.enums;
 
+/**
+ * Enumeração dos tipos de fatores de emissões
+ */
 public enum TipoFatorEmissaoEnum {
-    TTW("Tank to Wheel"),
-    WTT("Well to Tank"),
-    WTW("Well to Wheel");
+    
+    /**
+     * Emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte;
+     */
+    TTW,
+
+    /**
+     * missões decorrentes de todo o ciclo de vida de um determinado combustível, desde a extração até à alimentação de um determinado veículo;
+     */
+    WTT,
+
+    /**
+     * emissões da cadeia de transporte ;
+     */
+    WTW;
 }
