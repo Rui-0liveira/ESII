@@ -4,24 +4,24 @@ import org.example.interfaces.IExporter;
 import org.example.models.TC;
 
 public class Exporter implements IExporter {
-    
+
     @Override
-    public String gerarRelatorio_por_Elemento(TC cadeiaTransporte) {
-        return null;
+    public void gerarRelatorioPorElemento(TC cadeiaTransporte) throws NullPointerException {
+        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorElemento'");
     }
 
     @Override
-    public String gerarRelatorioPorTipo_de_Elemento(TC cadeiaTransporte) {
-        return null;
+    public void gerarRelatorioPorTipoDeElemento(TC cadeiaTransporte) throws NullPointerException {
+        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorTipoDeElemento'");
     }
 
     @Override
-    public String gerarRelatorio_por_Caracteristicas(TC cadeiaTransporte) {
-        return null;
+    public void gerarRelatorioPorCaracteristicas(TC cadeiaTransporte) throws NullPointerException {
+        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorCaracteristicas'");
     }
 
     @Override
-    public String gerarRelatorio_Grade_to_Gate(TC cadeiaTransporte) {
-        return null;
+    public void gerarRelatorioGateToDate(TC cadeiaTransporte) throws NullPointerException {
+        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioGateToDate'");
     }
 }

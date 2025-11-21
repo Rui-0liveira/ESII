@@ -2,7 +2,6 @@ package org.example.services;
 
 import org.example.interfaces.IImporter;
 import org.example.interfaces.IParser;
-import java.util.List;
 
 public class Importer implements IImporter {
     private IParser parser;
@@ -12,10 +11,7 @@ public class Importer implements IImporter {
     }
 
     @Override
-    public void loadData(String filePath) {
-    }
-
-    @Override
-    public void processContent(List<String> content) {
+    public void loadData(String filePath) throws IllegalArgumentException, NullPointerException {
+        throw new UnsupportedOperationException("Unimplemented method 'loadData'");
     }
 }

@@ -3,35 +3,41 @@ package org.example.models;
 import org.example.enums.TipoFatorEmissaoEnum;
 
 /**
- * Representa um fator de emissão disponível no inventário da calculadora.
+ * Classe fator emissão, esta classe destina-se a determinar o quão poluente é um determinado combustível ou energia num contexto de uma atividade
  */
 public class FatorEmissao {
+
+    /**
+     * Identificador único de um fator de emissão
+     */
     private int id;
-    private String nome;
+
+    /**
+     * Tipo do fator de emissão
+     */
     private TipoFatorEmissaoEnum tipo;
-    private String combustivelOuEnergia;
+
+    /**
+     * Valor do fator de emissão
+     */
     private Double valor;
 
     /**
-     * Construtor padrão necessário para mecanismos de serialização/deserialização.
+     * Método contrutor da classe FatorEmissão
      */
     public FatorEmissao() {
     }
 
     /**
-     * Cria um fator de emissão totalmente definido.
-     *
-     * @param id identificador interno
-     * @param nome rótulo apresentado para o usuário
-     * @param tipo categoria do fator (TO, HO, etc.)
-     * @param combustivelOuEnergia descrição do insumo ao qual o fator pertence
-     * @param valor valor numérico do fator em kgCO2e/unidade
+     * Método contrutor da classe FatorEmissão
+     * @param id idetificador do fator de emissão
+     * @param nome nome do fator de emissão
+     * @param tipo tipo de fator de emissão
+     * @param valor valor do fator de emissão
      */
-    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, Double valor) {
         this.id = id;
-        this.nome = nome;
         this.tipo = tipo;
-        this.combustivelOuEnergia = combustivelOuEnergia;
         this.valor = valor;
     }
 
@@ -49,23 +55,6 @@ public class FatorEmissao {
         this.id = id;
     }
 
-    /**
-     * @return nome amigável configurado para o fator.
-     */
-    public String getNome() {
-        return nome;
-    }
-
-    /**
-     * @param nome novo nome descritivo do fator.
-     */
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    /**
-     * @return tipo de fator de emissão utilizado nos cálculos.
-     */
     public TipoFatorEmissaoEnum getTipo() {
         return tipo;
     }
@@ -77,23 +66,6 @@ public class FatorEmissao {
         this.tipo = tipo;
     }
 
-    /**
-     * @return descrição do combustível ou energia analisado.
-     */
-    public String getCombustivelOuEnergia() {
-        return combustivelOuEnergia;
-    }
-
-    /**
-     * @param combustivelOuEnergia texto que identifica o combustível ou fonte energética.
-     */
-    public void setCombustivelOuEnergia(String combustivelOuEnergia) {
-        this.combustivelOuEnergia = combustivelOuEnergia;
-    }
-
-    /**
-     * @return valor do fator de emissão em kgCO2e por unidade.
-     */
     public Double getValor() {
         return valor;
     }
@@ -109,9 +81,7 @@ public class FatorEmissao {
     public String toString() {
         return "FatorEmissao{" +
                 "id=" + id +
-                ", nome='" + nome + '\'' +
                 ", tipo=" + tipo +
-                ", combustivelOuEnergia='" + combustivelOuEnergia + '\'' +
                 ", valor=" + valor +
                 '}';
     }

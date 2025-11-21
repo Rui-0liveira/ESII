@@ -3,26 +3,41 @@ package org.example.models;
 import java.util.List;
 
 /**
- * Representa um tipo de cálculo (TC) agrupando elementos TCE relacionados.
+ * Classe que representa uma cadeia de transporte (TC).
  */
 public class TC {
+    
+    /**
+     * Identificador único de uma cadeia de transporte.
+     */
     private int id;
+
+    /**
+     * Nome da cadeia de transporte.
+     */
     private String nome;
+
+    /**
+     * Descrição da cadeia de transporte.
+     */
     private String descricao;
+
+    /**
+     * Elementos que compõem a cadeia de transporte.
+     */
     private List<TCE> elementos;
 
     /**
-     * Construtor padrão para frameworks.
+     * Método construtor padrão da classe cadeia de transporte TC.
      */
     public TC() {
     }
 
     /**
-     * Instancia um TC identificável.
-     *
-     * @param id identificador interno
-     * @param nome título do tipo de cálculo
-     * @param descricao detalhes adicionais exibidos ao usuário
+     * Método construtor da classe cadeia de transporte TC.
+     * @param id identificador único da cadeia de transporte
+     * @param nome nome da cadeia de transporte
+     * @param descricao descrição da cadeia de transporte
      */
     public TC(int id, String nome, String descricao) {
         this.id = id;

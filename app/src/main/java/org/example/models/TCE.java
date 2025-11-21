@@ -1,23 +1,30 @@
 package org.example.models;
 
 /**
- * Classe base para todos os Tipos de Cálculo Elementares (TCE).
+ * Classe abstrata que representa elementos de uma cadeia de transporte.
  */
 public abstract class TCE {
+    
+    /**
+     * Identificador único do elemento da cadeia de transporte.
+     */
     protected int id;
+
+    /**
+     * Nome do elemento da cadeia de transporte.
+     */
     protected String nome;
 
     /**
-     * Construtor padrão necessário para bibliotecas de reflexão.
+     * Método construtor da classe TCE.
      */
     public TCE() {
     }
 
     /**
-     * Constrói um TCE com identificador e nome definidos.
-     *
-     * @param id identificador único
-     * @param nome descrição amigável
+     * Método construtor da classe TCE.
+     * @param id identificador unico de elemento da cadeia de transporte
+     * @param nome nome do elemento da cadeia de transporte
      */
     public TCE(int id, String nome) {
         this.id = id;

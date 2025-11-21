@@ -1,26 +1,37 @@
 package org.example.models;
 
 /**
- * Representa um inventário do tipo HO (hospitalidade/organização) com consumo energético.
+ * Classe representativa de uma opeação de um hub
  */
 public class HO extends TCE {
+    
+    /**
+     *  Consumo de energia do hub
+     */
     private Double consumoEnergia;
+
+    /**
+     *  Fator de produtividade do hub
+     */
     private Double fatorProdutividade;
+
+    /**
+     *  Fator de emissão do hub
+     */
     private FatorEmissao fatorEmissao;
 
     /**
-     * Construtor padrão exigido por frameworks de mapeamento.
+     *  Método construtor da classe operação de um hub
      */
     public HO() {
     }
 
     /**
-     * Cria uma instância de HO com dados mínimos para cálculo.
-     *
-     * @param id identificador interno
-     * @param nome descrição amigável
-     * @param consumoEnergia consumo energético total
-     * @param fatorProdutividade fator de produtividade associado
+     *  Método construtor da classe operação de um hub
+     * @param id identificador único do hub
+     * @param nome nome do hub
+     * @param consumoEnergia consumo de energia durante a operação do hub
+     * @param fatorProdutividade fator de produtividade do hub
      */
     public HO(int id, String nome, Double consumoEnergia, Double fatorProdutividade) {
         super(id, nome);
