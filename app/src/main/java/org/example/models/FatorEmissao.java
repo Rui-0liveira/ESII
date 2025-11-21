@@ -2,21 +2,48 @@ package org.example.models;
 
 import org.example.enums.TipoFatorEmissaoEnum;
 
+/**
+ * Classe fator emissão, esta classe destina-se a determinar o quão poluente é um determinado combustível ou energia num contexto de uma atividade
+ */
 public class FatorEmissao {
+
+    /**
+     * Identificador único de um fator de emissão
+     */
     private int id;
+
+    /**
+     * Nome do fator de emissão
+     */
     private String nome;
+
+    /**
+     * Tipo do fator de emissão
+     */
     private TipoFatorEmissaoEnum tipo;
-    private String combustivelOuEnergia;
+
+    /**
+     * Valor do fator de emissão
+     */
     private Double valor;
 
+    /**
+     * Método contrutor da classe FatorEmissão
+     */
     public FatorEmissao() {
     }
 
-    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+    /**
+     * Método contrutor da classe FatorEmissão
+     * @param id idetificador do fator de emissão
+     * @param nome nome do fator de emissão
+     * @param tipo tipo de fator de emissão
+     * @param valor valor do fator de emissão
+     */
+    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, Double valor) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
-        this.combustivelOuEnergia = combustivelOuEnergia;
         this.valor = valor;
     }
 
@@ -44,14 +71,6 @@ public class FatorEmissao {
         this.tipo = tipo;
     }
 
-    public String getCombustivelOuEnergia() {
-        return combustivelOuEnergia;
-    }
-
-    public void setCombustivelOuEnergia(String combustivelOuEnergia) {
-        this.combustivelOuEnergia = combustivelOuEnergia;
-    }
-
     public Double getValor() {
         return valor;
     }
@@ -66,7 +85,6 @@ public class FatorEmissao {
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", tipo=" + tipo +
-                ", combustivelOuEnergia='" + combustivelOuEnergia + '\'' +
                 ", valor=" + valor +
                 '}';
     }
