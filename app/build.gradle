@@ -6,31 +6,53 @@
  */
 
 plugins {
-    // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
+    id 'java'
+    id 'pmd'
+    id 'jacoco'
 }
 
 repositories {
-    // Use Maven Central for resolving dependencies.
     mavenCentral()
 }
 
 dependencies {
-    // Use JUnit test framework.
     testImplementation libs.junit
-
-    // This dependency is used by the application.
     implementation libs.guava
 }
 
-// Apply a specific Java toolchain to ease working on different environments.
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
+pmd {
+    consoleOutput = true
+    toolVersion = "7.16.0"
+    rulesMinimumPriority = 5
+    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+    ruleSetFiles = files('config/pmd/pmd.xml')
+}
+
+jacoco {
+    toolVersion = "0.8.13"
+}
+
+test {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true 
+        html.required = true 
+        html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
+    }
+}
+
 application {
-    // Define the main class for the application.
     mainClass = 'org.example.App'
 }
