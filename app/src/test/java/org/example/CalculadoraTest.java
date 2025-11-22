@@ -1,34 +1,133 @@
 package org.example;
 
-import org.example.models.FatorEmissao;
-import org.example.models.HO;
-import org.example.models.TO;
+import org.example.models.*;
 import org.example.services.Calculadora;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * Casos de teste para a Calculadora, cobrindo cálculos principais e validações.
  */
 public class CalculadoraTest {
-
+    
+    private Calculadora calc = new Calculadora();
+    
     /**
-     * Garante o cálculo correto de emissões de TO em cenário nominal.
+     * TC001: Recebe uma cadeia válida.
+     * Resultado Esperado: Os valores são calculados corretamente.
      */
     @Test
-    public void CT_CALC_01_calcularEmissaoTO_valido() {
+    void TC001_calcularEmissoesCadeiaValido() {
+        TC cadeia = new TC(0, "logistica batata", "");
+        Double resultado = calc.calcularEmissoesCadeia(cadeia);
+        Assert.assertEquals("Passou!!",  0.9d, resultado, 0.0001);
+    }
+
+    /**
+     * TC002: Recebe uma cadeia de transporte com uma lista de elementos vazia.
+     * Resultado Esperado: Lançamento de uma exceção IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC002_calcularEmissoesListaVazia() {
+        TC cadeia = new TC(0, "logistica batata", "");
+        calc.calcularEmissoesCadeia(cadeia);
+    }
+
+    /**
+     * TC003: Recebe um cadeia de transporte com uma lsita de elemntos nula.
+     * Resultado Esperado: Lançamento de uma exceção NullPointerException.
+     */
+    @Test(expected = NullPointerException.class)
+    void TC003_calcularEmissoesCadeiaListaNula() {
+        TC cadeia = new TC(0, "logistica batata", "");
+        calc.calcularEmissoesCadeia(cadeia);
+    }
+
+    /**
+     * TC004: Recebe uma operação de transporte válida.
+     * Resultado Esperado: O valor do cálculo correto.
+     */
+    @Test
+    void TC004_calcularEmissaoTOValido() {
         TO to = new TO();
         to.setDistancia(100.0);
         FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
         to.setFatoresEmissao(Arrays.asList(fator));
 
-        Calculadora calc = new Calculadora();
         Double resultado = calc.calcularEmissoesTO(to);
 
-        Assert.assertEquals(120.0, resultado, 0.0001);
+        Assert.assertEquals("Passou", 120.0, resultado, 0.0001);
     }
+
+    /**
+     * TC005: Recebe uma operação de transporte com uma lista de fatores de emissões vazia
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC005_calcularEmissaoTOListaVazia() {
+        TO to = new TO();
+        List<FatorEmissao> fatoresEmissao = new LinkedList<FatorEmissao>(); 
+        to.setFatoresEmissao(fatoresEmissao);
+    }
+
+    /**
+     * TC006: Recebe uma operação de transporte com uma lista de fatores de emissões nula
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC006_calcularEmissaoTOListaNula() {
+        TO to = new TO();
+        List<FatorEmissao> fatoresEmissao = null; 
+        to.setFatoresEmissao(fatoresEmissao);
+    }
+
+     /**
+     * TC007: Recebe uma operação em hub válida.
+     * Resultado Esperado: O valor do cálculo correto.
+     */
+    @Test
+    void TC007_calcularEmissaoHOValido() {
+        HO ho = new HO();
+        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
+        ho.setFatorEmissao(fator);
+
+        Double resultado = calc.calcularEmissoesHO(ho);
+
+        Assert.assertEquals("Passou", 120.0, resultado, 0.0001);
+    }
+
+    /**
+     * TC008: Recebe uma operação em hub com um fator de emissão vazia
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC008_calcularEmissaoHOListaVazia() {
+        HO ho = new HO();
+        FatorEmissao fatorEmissao = new FatorEmissao(); 
+        ho.setFatorEmissao(fatorEmissao);
+    }
+
+    /**
+     * TC009: Recebe uma operação em hub com um fator de emissão nula
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC009_calcularEmissaoHOListaNula() {
+        HO ho = new HO();
+        FatorEmissao fatorEmissao = null; 
+        ho.setFatorEmissao(fatorEmissao);
+    }
+
+
+
+
+
+
+
 
     /**
      * Verifica o cálculo de emissões para HO com dados válidos.
@@ -43,7 +142,7 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         Double resultado = calc.calcularEmissoesHO(ho);
 
-        Assert.assertEquals(450.0, resultado, 0.0001);
+        Assert.assertEquals("", 450.0, resultado, 0.0001);
     }
 
     /**
@@ -59,7 +158,7 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         Double resultado = calc.calcularEmissoesTO(to);
 
-        Assert.assertEquals(1.0, resultado, 0.0001);
+        Assert.assertEquals("", 1.0, resultado, 0.0001);
     }
 
     /**
@@ -75,7 +174,7 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         Double resultado = calc.calcularEmissoesTO(to);
 
-        Assert.assertEquals(1000.0, resultado, 0.0001);
+        Assert.assertEquals("", 1000.0, resultado, 0.0001);
     }
 
     /**
@@ -184,7 +283,7 @@ public class CalculadoraTest {
     @Test
     public void calcularAtividadeTO_toNull_retornaNull() {
         Calculadora calc = new Calculadora();
-        Assert.assertNull(calc.calcularAtividadeTO(null));
+        Assert.assertNull("", calc.calcularAtividadeTO(null));
     }
 
     /**
@@ -193,7 +292,7 @@ public class CalculadoraTest {
     @Test
     public void calcularAtividadeHO_hoNull_retornaNull() {
         Calculadora calc = new Calculadora();
-        Assert.assertNull(calc.calcularAtividadeHO(null));
+        Assert.assertNull("",calc.calcularAtividadeHO(null));
     }
 
     /**
