@@ -122,6 +122,86 @@ public class CalculadoraTest {
         ho.setFatorEmissao(fatorEmissao);
     }
 
+    /**
+     * TC010: Recebe o volares válidos
+     * Resultado Esperado: O resultado do calculo correto das  emissões da cadeia de transporte
+     */
+    @Test
+    void TC010_calcularWTWValido() {
+        Double ttw = 15.6d;
+        Double wtt = 12.1d;
+
+        double resultado = calc.calcularWTW(ttw, wtt);
+
+        Assert.assertEquals("WTW correto", 27.7d, resultado, 0.0001);
+    }
+
+    /**
+     * TC011: Recebe o valor de emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte nulos e emissões decorrentes de todo o ciclo de vida de um determinado combustível válido
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC011_calcularWTWInvalidoTTWNulo() {
+        Double wtt = 12.1d;
+
+        calc.calcularWTW(null, wtt);
+    }
+
+    /**
+     * TC012: Recebe o valor de emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte válidos e emissões decorrentes de todo o ciclo de vida de um determinado combustível nulo
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC012_calcularWTWInvalidoWTTNulo() {
+        Double ttw = 15.6d;
+
+        calc.calcularWTW(ttw, null);
+    }
+
+    /**
+     * TC013: Recebe o valor de emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte abaixo de zero e emissões decorrentes de todo o ciclo de vida de um determinado combustível válido
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC013_calcularWTWInvalidoWTTAbaixoZero(){
+        Double wtt = 12.1d;
+
+        calc.calcularWTW(-13d, wtt);
+    }
+
+    /**
+     * TC014: Recebe o valor de emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte válidos e emissões decorrentes de todo o ciclo de vida de um determinado combustível abaixo de zero
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC013_calcularWTWInvalidoTTWAbaixoZero(){
+        Double ttw = 15.6d;
+
+        calc.calcularWTW(ttw, -13d);
+    }
+
+    /**
+     * TC015: Recebe dois valores nulos
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC015_calcularWTWInvalidoDoisNulo() {
+        calc.calcularWTW(null, null);
+    }
+
+    /**
+     * TC016: Recebe dois valores negativos
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC016_calcularWTWInvalidoDoisAbaixoZero(){
+        calc.calcularWTW(-13d, -13d);
+    }
+
+
+
+
+
 
 
 
