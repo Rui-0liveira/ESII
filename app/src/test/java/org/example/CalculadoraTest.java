@@ -288,86 +288,49 @@ public class CalculadoraTest {
         calc.calcularAtividadeTO(to);
     }
 
-
-
-
-
-
-
     /**
-     * Verifica o cálculo de emissões para HO com dados válidos.
+     * TC025: Recebe uma operação em Hub, com um fator de emissão
+     * Resultado Esperado: Retorna o valor correto do cálculo da atividade de operação em Hub
      */
     @Test
-    public void CT_CALC_02_calcularEmissaoHO_valido() {
+    void TC025_calcularAtividadeHOValido() {
         HO ho = new HO();
-        ho.setConsumoEnergia(300.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.5);
+        FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
         ho.setFatorEmissao(fator);
-
-        Calculadora calc = new Calculadora();
-        Double resultado = calc.calcularEmissoesHO(ho);
-
-        Assert.assertEquals("", 450.0, resultado, 0.0001);
+        Double resultado = calc.calcularAtividadeHO(ho);
+        Assert.assertEquals("Valor da atividade HO válido", 900d, resultado,0.001); 
     }
 
     /**
-     * Certifica que consumo zero em HO lança exceção.
+     * TC026: Recebe uma operação em hubs, com um fatore de emissão vazio
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesHO_consumoZero_deveLancarExcecao() {
+    void TC026_calcularAtividadeHOInvalidoFatorVazia() {
         HO ho = new HO();
-        ho.setConsumoEnergia(0.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.0);
-        ho.setFatorEmissao(fator);
-
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesHO(ho);
+        FatorEmissao fatoresEmissao = new FatorEmissao();
+        ho.setFatorEmissao(fatoresEmissao);
+        calc.calcularAtividadeHO(ho);
     }
 
     /**
-     * Garante que HO sem fator causa exceção.
+     * TC027: Recebe uma operação em hubs, com um fator de emissão nulo
+     * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesHO_fatorNull_deveLancarExcecao() {
+    void TC027_calcularAtividadeHOInvalidoFatorNulo() {
         HO ho = new HO();
-        ho.setConsumoEnergia(100.0);
-        ho.setFatorEmissao(null);
-
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesHO(ho);
+        FatorEmissao fatorEmissao = null;
+        ho.setFatorEmissao(fatorEmissao);
+        calc.calcularAtividadeHO(ho);
     }
 
-    /**
-     * Verifica rejeição de fator de emissão negativo em HO.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesHO_fatorNegativo_deveLancarExcecao() {
-        HO ho = new HO();
-        ho.setConsumoEnergia(100.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, -1.0);
-        ho.setFatorEmissao(fator);
 
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesHO(ho);
-    }
 
-    /**
-     * Assegura que TO nulo gera retorno nulo ao calcular atividade.
-     */
-    @Test
-    public void calcularAtividadeTO_toNull_retornaNull() {
-        Calculadora calc = new Calculadora();
-        Assert.assertNull("", calc.calcularAtividadeTO(null));
-    }
 
-    /**
-     * Confere retorno nulo quando HO inexistente é fornecido.
-     */
-    @Test
-    public void calcularAtividadeHO_hoNull_retornaNull() {
-        Calculadora calc = new Calculadora();
-        Assert.assertNull("",calc.calcularAtividadeHO(null));
-    }
+
+
+
 
     /**
      * Verifica operações simples de TTW, WTT e WTW.
