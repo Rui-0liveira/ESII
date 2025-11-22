@@ -163,7 +163,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC013_calcularWTWInvalidoWTTAbaixoZero(){
+    void TC013_calcularWTWInvalidoWTTAbaixoZero() {
         Double wtt = 12.1d;
 
         calc.calcularWTW(-13d, wtt);
@@ -174,7 +174,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC013_calcularWTWInvalidoTTWAbaixoZero(){
+    void TC013_calcularWTWInvalidoTTWAbaixoZero() {
         Double ttw = 15.6d;
 
         calc.calcularWTW(ttw, -13d);
@@ -194,11 +194,58 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC016_calcularWTWInvalidoDoisAbaixoZero(){
+    void TC016_calcularWTWInvalidoDoisAbaixoZero() {
         calc.calcularWTW(-13d, -13d);
     }
 
+    /**
+     * TC017: Recebe o valor de emissãoes e das atividade válidos
+     * Resultado Esperado: O valor correto do calculo de emissões
+     */
+    @Test
+    void TC017_calcularIntesidadeValido() {
+        Double emissao = 0.234d;
+        Double atividade = 12.1d;
+        Double resultado = calc.calcularIntensidade(emissao, atividade);
 
+        Assert.assertEquals("Calculo da intessidade correto!!",0.193388d, resultado, 0.0001);
+    }
+
+    /**
+     * TC018: Recebe uma valor de emissão igual ou menor que zero, mas um valor de atividade válido
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC018_calacularIntesidadeInvalidoEmissaoAbaixoZero() {
+        calc.calcularIntensidade(0d, 20d);
+    }
+
+    /**
+     * TC019: Recebe uma valor de emissão válido, mas um valor de atividade igual ou menor que zero
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC019_calacularIntesidadeInvalidoAtividadeAbaixoZero() {
+        calc.calcularIntensidade(20d, 0d);
+    }
+
+    /**
+     * TC020: Recebe uma valor de emissão nulo, mas um valor de atividade válido
+     * Resultado Esperado: Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC020_calacularIntesidadeInvalidoEmissaoNulo() {
+        calc.calcularIntensidade(null, 20d);
+    }
+
+    /**
+     * TC021: Recebe uma valor de emissão válido, mas um valor de atividade nulo
+     * Resultado Esperado: Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC021_calacularIntesidadeInvalidoAtividadeNulo() {
+        calc.calcularIntensidade(20d, null);
+    }
 
 
 
@@ -255,15 +302,6 @@ public class CalculadoraTest {
         Double resultado = calc.calcularEmissoesTO(to);
 
         Assert.assertEquals("", 1000.0, resultado, 0.0001);
-    }
-
-    /**
-     * Garante que dividir por atividade zero lança exceção.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularIntensidade_atividadeZero_deveLancarExcecao() {
-        Calculadora calc = new Calculadora();
-        calc.calcularIntensidade(100.0, 0.0);
     }
 
     /**
