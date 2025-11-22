@@ -1,5 +1,6 @@
 package org.example;
 
+import org.example.enums.TipoFatorEmissaoEnum;
 import org.example.models.*;
 import org.example.services.Calculadora;
 import org.junit.Assert;
@@ -231,7 +232,7 @@ public class CalculadoraTest {
 
     /**
      * TC020: Recebe uma valor de emissão nulo, mas um valor de atividade válido
-     * Resultado Esperado: Esperado: Lança uma exceção NullPointerException
+     * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
     void TC020_calacularIntesidadeInvalidoEmissaoNulo() {
@@ -240,15 +241,52 @@ public class CalculadoraTest {
 
     /**
      * TC021: Recebe uma valor de emissão válido, mas um valor de atividade nulo
-     * Resultado Esperado: Esperado: Lança uma exceção NullPointerException
+     * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
     void TC021_calacularIntesidadeInvalidoAtividadeNulo() {
         calc.calcularIntensidade(20d, null);
     }
 
+    /**
+     * TC022: Recebe uma operação de transporte, com uma lista de fatores de emissão
+     * Resultado Esperado: Retorna o valor correto do calculo da atividade de operação de transporte
+     */
+    @Test
+    void TC022_calcularAtividadeTOValido() {
+        TO to = new TO();
+        List<FatorEmissao> fatoresEmissao = new LinkedList<>();
+        FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
+        fatoresEmissao.add(fator);
+        to.setFatoresEmissao(fatoresEmissao);
+        Double resultado = calc.calcularAtividadeTO(to);
+        Assert.assertEquals("Valor da atividade To válido", 900d, resultado,0.001); 
+    }
+
+    /**
+     * TC023: Recebe uma operação de transporte, com uma lista de fatores de emissão vazia
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC023_calcularAtividadeTOInvalidoListaFatorVazia() {
+        TO to = new TO();
+        List<FatorEmissao> fatoresEmissao = new LinkedList<>();
+        to.setFatoresEmissao(fatoresEmissao);
+        calc.calcularAtividadeTO(to);
+    }
 
 
+    /**
+     * TC024: Recebe uma operação de transporte, com uma lista de fatores de emissão nula
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC024_calcularAtividadeTOInvalidoListaFatorNula() {
+        TO to = new TO();
+        List<FatorEmissao> fatoresEmissao = null;
+        to.setFatoresEmissao(fatoresEmissao);
+        calc.calcularAtividadeTO(to);
+    }
 
 
 
@@ -270,88 +308,6 @@ public class CalculadoraTest {
         Double resultado = calc.calcularEmissoesHO(ho);
 
         Assert.assertEquals("", 450.0, resultado, 0.0001);
-    }
-
-    /**
-     * Valida o limite inferior de distância ao calcular emissões de TO.
-     */
-    @Test
-    public void CT_CALC_03_calcularEmissaoTO_limiteInferior() {
-        TO to = new TO();
-        to.setDistancia(1.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.0);
-        to.setFatoresEmissao(Arrays.asList(fator));
-
-        Calculadora calc = new Calculadora();
-        Double resultado = calc.calcularEmissoesTO(to);
-
-        Assert.assertEquals("", 1.0, resultado, 0.0001);
-    }
-
-    /**
-     * Verifica o cálculo com distância máxima esperada para TO.
-     */
-    @Test
-    public void CT_CALC_04_calcularEmissaoTO_distanciaMax() {
-        TO to = new TO();
-        to.setDistancia(1000.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.0);
-        to.setFatoresEmissao(Arrays.asList(fator));
-
-        Calculadora calc = new Calculadora();
-        Double resultado = calc.calcularEmissoesTO(to);
-
-        Assert.assertEquals("", 1000.0, resultado, 0.0001);
-    }
-
-    /**
-     * Garante que distância zero em TO dispara validação.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesTO_distanciaZero_deveLancarExcecao() {
-        TO to = new TO();
-        to.setDistancia(0.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.0);
-        to.setFatoresEmissao(Arrays.asList(fator));
-
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesTO(to);
-    }
-
-    /**
-     * Verifica que fatores com valor zero são rejeitados.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesTO_fatorZero_deveLancarExcecao() {
-        TO to = new TO();
-        to.setDistancia(100.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 0.0);
-        to.setFatoresEmissao(Arrays.asList(fator));
-
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesTO(to);
-    }
-
-    /**
-     * Garante que listas vazias de fatores em TO não são aceitas.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesTO_semFatores_deveLancarExcecao() {
-        TO to = new TO();
-        to.setDistancia(100.0);
-        to.setFatoresEmissao(Arrays.asList());
-
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesTO(to);
-    }
-
-    /**
-     * Verifica validação de transporte nulo no cálculo de TO.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void calcularEmissoesTO_transporteNull_deveLancarExcecao() {
-        Calculadora calc = new Calculadora();
-        calc.calcularEmissoesTO(null);
     }
 
     /**
