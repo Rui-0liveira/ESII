@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation libs.junit
+    testImplementation libs.junit4
     implementation libs.guava
 }
 
@@ -32,7 +32,6 @@ pmd {
     toolVersion = "7.16.0"
     rulesMinimumPriority = 5
     ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
-    ruleSetFiles = files('config/pmd/pmd.xml')
 }
 
 jacoco {
@@ -40,7 +39,7 @@ jacoco {
 }
 
 test {
-    useJUnitPlatform()
+    useJUnit()
     finalizedBy jacocoTestReport
 }
 
