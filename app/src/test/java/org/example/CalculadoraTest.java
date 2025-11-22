@@ -4,6 +4,7 @@ import org.example.enums.TipoFatorEmissaoEnum;
 import org.example.models.*;
 import org.example.services.Calculadora;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 
 import java.util.Arrays;
@@ -15,14 +16,19 @@ import java.util.List;
  */
 public class CalculadoraTest {
     
-    private Calculadora calc = new Calculadora();
+    private Calculadora calc;
+
+    @Before
+    public void setUp() {
+        calc = new Calculadora();
+    }
     
     /**
      * TC001: Recebe uma cadeia válida.
      * Resultado Esperado: Os valores são calculados corretamente.
      */
     @Test
-    void TC001_calcularEmissoesCadeiaValido() {
+    public void TC001_calcularEmissoesCadeiaValido() {
         TC cadeia = new TC(0, "logistica batata", "");
         Double resultado = calc.calcularEmissoesCadeia(cadeia);
         Assert.assertEquals("Passou!!",  0.9d, resultado, 0.0001);
@@ -33,7 +39,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lançamento de uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC002_calcularEmissoesListaVazia() {
+    public void TC002_calcularEmissoesListaVazia() {
         TC cadeia = new TC(0, "logistica batata", "");
         calc.calcularEmissoesCadeia(cadeia);
     }
@@ -43,7 +49,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lançamento de uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    void TC003_calcularEmissoesCadeiaListaNula() {
+    public void TC003_calcularEmissoesCadeiaListaNula() {
         TC cadeia = new TC(0, "logistica batata", "");
         calc.calcularEmissoesCadeia(cadeia);
     }
@@ -53,7 +59,7 @@ public class CalculadoraTest {
      * Resultado Esperado: O valor do cálculo correto.
      */
     @Test
-    void TC004_calcularEmissaoTOValido() {
+    public void TC004_calcularEmissaoTOValido() {
         TO to = new TO();
         to.setDistancia(100.0);
         FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
@@ -69,7 +75,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC005_calcularEmissaoTOListaVazia() {
+    public void TC005_calcularEmissaoTOListaVazia() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = new LinkedList<FatorEmissao>(); 
         to.setFatoresEmissao(fatoresEmissao);
@@ -80,7 +86,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = NullPointerException.class)
-    void TC006_calcularEmissaoTOListaNula() {
+    public void TC006_calcularEmissaoTOListaNula() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = null; 
         to.setFatoresEmissao(fatoresEmissao);
@@ -91,7 +97,7 @@ public class CalculadoraTest {
      * Resultado Esperado: O valor do cálculo correto.
      */
     @Test
-    void TC007_calcularEmissaoHOValido() {
+    public void TC007_calcularEmissaoHOValido() {
         HO ho = new HO();
         FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
         ho.setFatorEmissao(fator);
@@ -106,7 +112,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC008_calcularEmissaoHOListaVazia() {
+    public void TC008_calcularEmissaoHOListaVazia() {
         HO ho = new HO();
         FatorEmissao fatorEmissao = new FatorEmissao(); 
         ho.setFatorEmissao(fatorEmissao);
@@ -117,7 +123,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = NullPointerException.class)
-    void TC009_calcularEmissaoHOListaNula() {
+    public void TC009_calcularEmissaoHOListaNula() {
         HO ho = new HO();
         FatorEmissao fatorEmissao = null; 
         ho.setFatorEmissao(fatorEmissao);
@@ -128,7 +134,7 @@ public class CalculadoraTest {
      * Resultado Esperado: O resultado do calculo correto das  emissões da cadeia de transporte
      */
     @Test
-    void TC010_calcularWTWValido() {
+    public void TC010_calcularWTWValido() {
         Double ttw = 15.6d;
         Double wtt = 12.1d;
 
@@ -142,7 +148,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
-    void TC011_calcularWTWInvalidoTTWNulo() {
+    public void TC011_calcularWTWInvalidoTTWNulo() {
         Double wtt = 12.1d;
 
         calc.calcularWTW(null, wtt);
@@ -153,7 +159,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
-    void TC012_calcularWTWInvalidoWTTNulo() {
+    public void TC012_calcularWTWInvalidoWTTNulo() {
         Double ttw = 15.6d;
 
         calc.calcularWTW(ttw, null);
@@ -164,7 +170,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC013_calcularWTWInvalidoWTTAbaixoZero() {
+    public void TC013_calcularWTWInvalidoWTTAbaixoZero() {
         Double wtt = 12.1d;
 
         calc.calcularWTW(-13d, wtt);
@@ -175,7 +181,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC013_calcularWTWInvalidoTTWAbaixoZero() {
+    public void TC013_calcularWTWInvalidoTTWAbaixoZero() {
         Double ttw = 15.6d;
 
         calc.calcularWTW(ttw, -13d);
@@ -186,7 +192,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
-    void TC015_calcularWTWInvalidoDoisNulo() {
+    public void TC015_calcularWTWInvalidoDoisNulo() {
         calc.calcularWTW(null, null);
     }
 
@@ -195,7 +201,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC016_calcularWTWInvalidoDoisAbaixoZero() {
+    public void TC016_calcularWTWInvalidoDoisAbaixoZero() {
         calc.calcularWTW(-13d, -13d);
     }
 
@@ -204,7 +210,7 @@ public class CalculadoraTest {
      * Resultado Esperado: O valor correto do calculo de emissões
      */
     @Test
-    void TC017_calcularIntesidadeValido() {
+    public void TC017_calcularIntesidadeValido() {
         Double emissao = 0.234d;
         Double atividade = 12.1d;
         Double resultado = calc.calcularIntensidade(emissao, atividade);
@@ -217,7 +223,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC018_calacularIntesidadeInvalidoEmissaoAbaixoZero() {
+    public void TC018_calacularIntesidadeInvalidoEmissaoAbaixoZero() {
         calc.calcularIntensidade(0d, 20d);
     }
 
@@ -226,7 +232,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC019_calacularIntesidadeInvalidoAtividadeAbaixoZero() {
+    public void TC019_calacularIntesidadeInvalidoAtividadeAbaixoZero() {
         calc.calcularIntensidade(20d, 0d);
     }
 
@@ -235,7 +241,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
-    void TC020_calacularIntesidadeInvalidoEmissaoNulo() {
+    public void TC020_calacularIntesidadeInvalidoEmissaoNulo() {
         calc.calcularIntensidade(null, 20d);
     }
 
@@ -244,7 +250,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = NullPointerException.class)
-    void TC021_calacularIntesidadeInvalidoAtividadeNulo() {
+    public void TC021_calacularIntesidadeInvalidoAtividadeNulo() {
         calc.calcularIntensidade(20d, null);
     }
 
@@ -253,7 +259,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Retorna o valor correto do calculo da atividade de operação de transporte
      */
     @Test
-    void TC022_calcularAtividadeTOValido() {
+    public void TC022_calcularAtividadeTOValido() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = new LinkedList<>();
         FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
@@ -268,20 +274,19 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC023_calcularAtividadeTOInvalidoListaFatorVazia() {
+    public void TC023_calcularAtividadeTOInvalidoListaFatorVazia() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = new LinkedList<>();
         to.setFatoresEmissao(fatoresEmissao);
         calc.calcularAtividadeTO(to);
     }
 
-
     /**
      * TC024: Recebe uma operação de transporte, com uma lista de fatores de emissão nula
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC024_calcularAtividadeTOInvalidoListaFatorNula() {
+    public void TC024_calcularAtividadeTOInvalidoListaFatorNula() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = null;
         to.setFatoresEmissao(fatoresEmissao);
@@ -293,7 +298,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Retorna o valor correto do cálculo da atividade de operação em Hub
      */
     @Test
-    void TC025_calcularAtividadeHOValido() {
+    public void TC025_calcularAtividadeHOValido() {
         HO ho = new HO();
         FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
         ho.setFatorEmissao(fator);
@@ -306,7 +311,7 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção IllegalArgumentException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC026_calcularAtividadeHOInvalidoFatorVazia() {
+    public void TC026_calcularAtividadeHOInvalidoFatorVazia() {
         HO ho = new HO();
         FatorEmissao fatoresEmissao = new FatorEmissao();
         ho.setFatorEmissao(fatoresEmissao);
@@ -318,35 +323,98 @@ public class CalculadoraTest {
      * Resultado Esperado: Lança uma exceção NullPointerException
      */
     @Test(expected = IllegalArgumentException.class)
-    void TC027_calcularAtividadeHOInvalidoFatorNulo() {
+    public void TC027_calcularAtividadeHOInvalidoFatorNulo() {
         HO ho = new HO();
         FatorEmissao fatorEmissao = null;
         ho.setFatorEmissao(fatorEmissao);
         calc.calcularAtividadeHO(ho);
     }
 
-
-
-
-
-
-
-
     /**
-     * Verifica operações simples de TTW, WTT e WTW.
+     * TC028:
+     * Resultado Esperado: Retorna o valor correto do cálculo das emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte
      */
     @Test
-    public void calcularTTW_WTT_WTW_operacoesSimples() {
-        Calculadora calc = new Calculadora();
-        FatorEmissao fator1 = new FatorEmissao(1, "f1", null, 2.0);
-        Double ttw = calc.calcularTTW(10.0, fator1); // 20
-        Assert.assertEquals(20.0, ttw, 0.0001);
+ void TC028_calcularTTWValido() {
+        Double atividade = 0.9d;
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        Double resultado = calc.calcularTTW(atividade, fator);
+        Assert.assertEquals("Cáculo efetuado com sucesso", 7.02d, resultado, 0.001d);
+    }
 
-        FatorEmissao fator2 = new FatorEmissao(2, "f2", null, 3.0);
-        Double wtt = calc.calcularWTT(5.0, fator2); // 15
-        Assert.assertEquals(15.0, wtt, 0.0001);
+    /**
+     * TC029:
+     * Resultado Esperado: Lança uma exceção IllegalArguementException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC029_calcularTTWAtividaInvalidoMenorZero() {
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        calc.calcularTTW(-1d, fator);
+    }
 
-        Double wtw = calc.calcularWTW(ttw, wtt); // 35
-        Assert.assertEquals(35.0, wtw, 0.0001);
+    /**
+     * TC030:
+     * Resultado Esperado: Lança uma exceção IllegalArguementException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC030_calcularTTWAtividaInvalidoNulo() {
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        calc.calcularTTW(null, fator);
+    }
+
+    /**
+     * TC031:
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC031_calcularTTWFatorInvalidoNulo() {
+        calc.calcularTTW(7.8d, null);
+    }
+
+    /**
+     * TC032:
+     * Resultado Esperado: Retorna o valor correto do cálculo das emissões provenientes do consumo de combustível dos veículos nas respetivas atividades de transporte
+     */
+    @Test
+    void TC032_calcularWTTValido() {
+        Double atividade = 0.9d;
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        Double resultado = calc.calcularWTT(atividade, fator);
+        Assert.assertEquals("Cáculo efetuado com sucesso", 7.02d, resultado, 0.001d);
+    }
+
+    /**
+     * TC033:
+     * Resultado Esperado: Lança uma exceção IllegalArguementException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC033_calcularWTTAtividaInvalidoMenorZero() {
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        calc.calcularWTT(-1d, fator);
+    }
+
+    /**
+     * TC034:
+     * Resultado Esperado: Lança uma exceção IllegalArguementException
+     */
+    @Test(expected = IllegalArgumentException.class)
+    void TC034_calcularWTTAtividaInvalidoNulo() {
+        FatorEmissao fator = new FatorEmissao();
+        fator.setValor(7.8d);
+        calc.calcularWTT(null, fator);
+    }
+
+    /**
+     * TC035:
+     * Resultado Esperado: Lança uma exceção NullPointerException
+     */
+    @Test(expected = NullPointerException.class)
+    void TC035_calcularWTTFatorInvalidoNulo() {
+        calc.calcularWTT(7.8d, null);
     }
 }
