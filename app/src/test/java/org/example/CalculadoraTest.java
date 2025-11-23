@@ -71,7 +71,7 @@ public class CalculadoraTest {
     public void TC005_calcularEmissaoTOValido() {
         TO to = new TO();
         to.setDistancia(100.0);
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
+        FatorEmissao fator = new FatorEmissao(1, null, 1.2);
         to.setFatoresEmissao(Arrays.asList(fator));
 
         Double resultado = calc.calcularEmissoesTO(to);
@@ -108,7 +108,7 @@ public class CalculadoraTest {
     @Test
     public void TC008_calcularEmissaoHOValido() {
         HO ho = new HO();
-        FatorEmissao fator = new FatorEmissao(1, "f", null, 1.2);
+        FatorEmissao fator = new FatorEmissao(1, null, 1.2);
         ho.setFatorEmissao(fator);
 
         Double resultado = calc.calcularEmissoesHO(ho);
@@ -271,7 +271,7 @@ public class CalculadoraTest {
     public void TC023_calcularAtividadeTOValido() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = new LinkedList<>();
-        FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
+        FatorEmissao fator = new FatorEmissao(0, TipoFatorEmissaoEnum.WTT, 900d);
         fatoresEmissao.add(fator);
         to.setFatoresEmissao(fatoresEmissao);
         Double resultado = calc.calcularAtividadeTO(to);
@@ -309,7 +309,7 @@ public class CalculadoraTest {
     @Test
     public void TC026_calcularAtividadeHOValido() {
         HO ho = new HO();
-        FatorEmissao fator = new FatorEmissao(0, "lalala", TipoFatorEmissaoEnum.WTT, 900d);
+        FatorEmissao fator = new FatorEmissao(0, TipoFatorEmissaoEnum.WTT, 900d);
         ho.setFatorEmissao(fator);
         Double resultado = calc.calcularAtividadeHO(ho);
         Assert.assertEquals("Valor da atividade HO válido", 900d, resultado,0.001); 
