@@ -31,11 +31,10 @@ public class FatorEmissao {
     /**
      * Método contrutor da classe FatorEmissão
      * @param id idetificador do fator de emissão
-     * @param nome nome do fator de emissão
      * @param tipo tipo de fator de emissão
      * @param valor valor do fator de emissão
      */
-    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, Double valor) {
+    public FatorEmissao(int id, TipoFatorEmissaoEnum tipo, Double valor) {
         this.id = id;
         this.tipo = tipo;
         this.valor = valor;
