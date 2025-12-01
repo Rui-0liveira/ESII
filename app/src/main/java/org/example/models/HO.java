@@ -1,5 +1,7 @@
 package org.example.models;
 
+import java.util.List;
+
 /**
  * Classe representativa de uma opeação de um hub
  */
@@ -18,7 +20,7 @@ public class HO extends TCE {
     /**
      *  Fator de emissão do hub
      */
-    private FatorEmissao fatorEmissao;
+    private List<FatorEmissao> fatorEmissao;
 
     /**
      *  Método construtor da classe operação de um hub
@@ -70,14 +72,14 @@ public class HO extends TCE {
     /**
      * @return fator de emissão selecionado para o HO.
      */
-    public FatorEmissao getFatorEmissao() {
+    public List<FatorEmissao> getFatorEmissao() {
         return fatorEmissao;
     }
 
     /**
      * @param fatorEmissao fator de emissão associado ao consumo energético.
      */
-    public void setFatorEmissao(FatorEmissao fatorEmissao) {
+    public void setFatorEmissao(List<FatorEmissao> fatorEmissao) {
         this.fatorEmissao = fatorEmissao;
     }
 
