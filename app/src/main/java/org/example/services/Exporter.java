@@ -7,21 +7,34 @@ public class Exporter implements IExporter {
 
     @Override
     public void gerarRelatorioPorElemento(TC cadeiaTransporte) throws NullPointerException {
-        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorElemento'");
+        validarCadeia(cadeiaTransporte);
+        // Implementação futura: gerar documento detalhado por elemento.
     }
 
     @Override
     public void gerarRelatorioPorTipoDeElemento(TC cadeiaTransporte) throws NullPointerException {
-        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorTipoDeElemento'");
+        validarCadeia(cadeiaTransporte);
+        // Implementação futura: agrupar emissões por tipo de elemento e exportar.
     }
 
     @Override
     public void gerarRelatorioPorCaracteristicas(TC cadeiaTransporte) throws NullPointerException {
-        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorCaracteristicas'");
+        validarCadeia(cadeiaTransporte);
+        // Implementação futura: relatório baseado em características específicas.
     }
 
     @Override
     public void gerarRelatorioGateToDate(TC cadeiaTransporte) throws NullPointerException {
-        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioGateToDate'");
+        validarCadeia(cadeiaTransporte);
+        // Implementação futura: relatório consolidado Gate-to-Date.
+    }
+
+    private void validarCadeia(TC cadeiaTransporte) {
+        if (cadeiaTransporte == null) {
+            throw new NullPointerException("A cadeia de transporte não pode ser nula.");
+        }
+        if (cadeiaTransporte.getElementos() == null) {
+            throw new NullPointerException("A lista de elementos da cadeia não pode ser nula.");
+        }
     }
 }
