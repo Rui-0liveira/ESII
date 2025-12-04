@@ -3,12 +3,13 @@
  */
 package org.example;
 
+import java.util.logging.Logger;
+
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+
+    private static final Logger LOG = Logger.getLogger(App.class.getName());
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        LOG.info("Ola mundo");
     }
 }

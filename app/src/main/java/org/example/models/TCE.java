@@ -18,7 +18,7 @@ public abstract class TCE {
     /**
      * Método construtor da classe TCE.
      */
-    public TCE() {
+    protected TCE() {
     }
 
     /**
@@ -26,7 +26,7 @@ public abstract class TCE {
      * @param id identificador unico de elemento da cadeia de transporte
      * @param nome nome do elemento da cadeia de transporte
      */
-    public TCE(int id, String nome) {
+    protected TCE(int id, String nome) {
         this.id = id;
         this.nome = nome;
     }

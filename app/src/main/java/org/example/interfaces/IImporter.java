@@ -3,6 +3,7 @@ package org.example.interfaces;
 /**
  * Interface responsável por importar dados para o sistema
  */
+@FunctionalInterface
 public interface IImporter {
     
     /**
