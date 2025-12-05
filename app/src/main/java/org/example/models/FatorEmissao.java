@@ -21,6 +21,16 @@ public class FatorEmissao {
      * Valor do fator de emissão
      */
     private Double valor;
+    
+    /**
+     * Nome descritivo do fator (quando disponível)
+     */
+    private String nome;
+
+    /**
+     * Identificador do combustível ou energia associado (texto)
+     */
+    private String combustivelOuEnergia;
 
     /**
      * Método contrutor da classe FatorEmissão
@@ -37,6 +47,17 @@ public class FatorEmissao {
     public FatorEmissao(int id, TipoFatorEmissaoEnum tipo, Double valor) {
         this.id = id;
         this.tipo = tipo;
+        this.valor = valor;
+    }
+
+    /**
+     * Construtor que preserva nome e combustível/energia (usado pelo Parser)
+     */
+    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+        this.id = id;
+        this.nome = nome;
+        this.tipo = tipo;
+        this.combustivelOuEnergia = combustivelOuEnergia;
         this.valor = valor;
     }
 
@@ -67,6 +88,14 @@ public class FatorEmissao {
 
     public Double getValor() {
         return valor;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getCombustivelOuEnergia() {
+        return combustivelOuEnergia;
     }
 
     /**
