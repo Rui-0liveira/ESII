@@ -3,6 +3,8 @@ package org.example.services;
 import org.example.interfaces.IExporter;
 import org.example.models.TC;
 import org.example.models.TCE;
+import org.example.models.TO;
+import org.example.models.HO;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -16,6 +18,11 @@ import java.time.format.DateTimeFormatter;
 public class Exporter implements IExporter {
 
     private static final String REPORTS_DIR = "relatorios";
+    private final Calculadora calculadora;
+
+    public Exporter() {
+        this.calculadora = new Calculadora();
+    }
 
     /**
      * Cria o diretório de relatórios se não existir.
@@ -73,16 +80,38 @@ public class Exporter implements IExporter {
                     writer.println("----------------------------");
                     
                     int contador = 1;
+                    double emissaoTotal = 0.0;
+                    
                     for (TCE elemento : cadeiaTransporte.getElementos()) {
                         writer.println("Elemento #" + contador);
                         writer.println("  ID: " + elemento.getId());
                         writer.println("  Nome: " + elemento.getNome());
                         writer.println("  Tipo: " + elemento.getClass().getSimpleName());
-                        // TODO: Adicionar cálculo de emissões quando Calculadora estiver integrada
-                        writer.println("  Emissões: [A calcular]");
+                        
+                        try {
+                            Double emissao = null;
+                            if (elemento instanceof TO) {
+                                emissao = calculadora.calcularEmissoesTO((TO) elemento);
+                            } else if (elemento instanceof HO) {
+                                emissao = calculadora.calcularEmissoesHO((HO) elemento);
+                            }
+                            
+                            if (emissao != null) {
+                                writer.println("  Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                emissaoTotal += emissao;
+                            } else {
+                                writer.println("  Emissões: N/A");
+                            }
+                        } catch (Exception e) {
+                            writer.println("  Emissões: Erro - " + e.getMessage());
+                        }
+                        
                         writer.println("----------------------------");
                         contador++;
                     }
+                    
+                    writer.println();
+                    writer.println("TOTAL DE EMISSÕES: " + String.format("%.2f", emissaoTotal) + " kg CO₂");
                 }
                 
                 writer.println();
@@ -138,34 +167,76 @@ public class Exporter implements IExporter {
                 if (cadeiaTransporte.getElementos().isEmpty()) {
                     writer.println("Nenhum elemento encontrado nesta cadeia de transporte.");
                 } else {
-                    java.util.Map<String, java.util.List<TCE>> elementosPorTipo = new java.util.HashMap<>();
+                    java.util.List<TO> operacoesTO = new java.util.ArrayList<>();
+                    java.util.List<HO> operacoesHO = new java.util.ArrayList<>();
+                    
                     for (TCE elemento : cadeiaTransporte.getElementos()) {
-                        String tipo = elemento.getClass().getSimpleName();
-                        elementosPorTipo.computeIfAbsent(tipo, k -> new java.util.ArrayList<>()).add(elemento);
+                        if (elemento instanceof TO) {
+                            operacoesTO.add((TO) elemento);
+                        } else if (elemento instanceof HO) {
+                            operacoesHO.add((HO) elemento);
+                        }
                     }
                     
                     writer.println("Total de elementos: " + cadeiaTransporte.getElementos().size());
-                    writer.println("Total de tipos diferentes: " + elementosPorTipo.size());
+                    writer.println("  • Operações de Transporte (TO): " + operacoesTO.size());
+                    writer.println("  • Operações de Hub (HO): " + operacoesHO.size());
                     writer.println();
                     writer.println("----------------------------");
                     
-                    for (java.util.Map.Entry<String, java.util.List<TCE>> entry : elementosPorTipo.entrySet()) {
-                        String tipo = entry.getKey();
-                        java.util.List<TCE> elementos = entry.getValue();
-                        
+                    double emissaoTotalTO = 0.0;
+                    double emissaoTotalHO = 0.0;
+                    
+                    if (!operacoesTO.isEmpty()) {
                         writer.println();
-                        writer.println("Tipo: " + tipo);
-                        writer.println("Quantidade: " + elementos.size());
+                        writer.println("OPERAÇÕES DE TRANSPORTE (TO)");
                         writer.println();
                         
-                        for (TCE elemento : elementos) {
-                            writer.println("  - ID: " + elemento.getId() + " | Nome: " + elemento.getNome());
+                        for (TO to : operacoesTO) {
+                            writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
+                            try {
+                                Double emissao = calculadora.calcularEmissoesTO(to);
+                                if (emissao != null) {
+                                    writer.println("    Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                    emissaoTotalTO += emissao;
+                                } else {
+                                    writer.println("    Emissões: N/A");
+                                }
+                            } catch (Exception e) {
+                                writer.println("    Emissões: Erro - " + e.getMessage());
+                            }
                         }
-                        
-                        // TODO: Adicionar cálculo de emissões totais por tipo
-                        writer.println("  Emissões totais deste tipo: [A calcular]");
+                        writer.println();
+                        writer.println("Total (TO): " + String.format("%.2f", emissaoTotalTO) + " kg CO₂");
                         writer.println("----------------------------");
                     }
+                    
+                    if (!operacoesHO.isEmpty()) {
+                        writer.println();
+                        writer.println("OPERAÇÕES DE HUB (HO)");
+                        writer.println();
+                        
+                        for (HO ho : operacoesHO) {
+                            writer.println("  • " + ho.getNome() + " (ID: " + ho.getId() + ")");
+                            try {
+                                Double emissao = calculadora.calcularEmissoesHO(ho);
+                                if (emissao != null) {
+                                    writer.println("    Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                    emissaoTotalHO += emissao;
+                                } else {
+                                    writer.println("    Emissões: N/A");
+                                }
+                            } catch (Exception e) {
+                                writer.println("    Emissões: Erro - " + e.getMessage());
+                            }
+                        }
+                        writer.println();
+                        writer.println("Total (HO): " + String.format("%.2f", emissaoTotalHO) + " kg CO₂");
+                        writer.println("----------------------------");
+                    }
+                    
+                    writer.println();
+                    writer.println("TOTAL GERAL: " + String.format("%.2f", emissaoTotalTO + emissaoTotalHO) + " kg CO₂");
                 }
                 
                 writer.println();
