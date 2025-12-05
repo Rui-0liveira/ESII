@@ -114,7 +114,7 @@ public class Parser implements IParser {
             FatorEmissao fatorEmissao = parseFator(camposFator);
 
             HO ho = new HO(id, nome, consumoEnergia, fatorProdutividade);
-            ho.setFatorEmissao(fatorEmissao);
+            ho.setFatorEmissao(Arrays.asList(fatorEmissao));
             return ho;
         } catch (RuntimeException ex) {
             throw new IllegalArgumentException("Não foi possível interpretar os campos do HO.", ex);
