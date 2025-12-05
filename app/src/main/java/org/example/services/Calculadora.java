@@ -39,7 +39,7 @@ public class Calculadora implements ICalculadora {
             if (f.getValor() <= ZERO_TOLERANCE) {
                 throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
             }
-            if (f.getTipo() != null && f.getTipo().name().equals("WTT")) {
+            if (f.getTipo() != null && "WTT".equals(f.getTipo().name())) {
                 return f.getValor();
             }
         }
@@ -71,7 +71,7 @@ public class Calculadora implements ICalculadora {
 
         // Se existir um fator do tipo WTT, este valor define a atividade
         for (FatorEmissao f : fatores) {
-            if (f != null && f.getTipo() != null && f.getTipo().name().equals("WTT")) {
+            if (f.getTipo() != null && "WTT".equals(f.getTipo().name())) {
                 if (f.getValor() == null) {
                     throw new NullPointerException("Valor do fator nulo");
                 }
