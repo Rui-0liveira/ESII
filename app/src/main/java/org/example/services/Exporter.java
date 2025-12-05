@@ -18,6 +18,9 @@ import java.time.format.DateTimeFormatter;
 public class Exporter implements IExporter {
 
     private static final String REPORTS_DIR = "relatorios";
+    private static final String SEPARATOR = "----------------------------";
+    private static final String FORMAT_DECIMAL = "%.2f";
+    private static final String UNIT_CO2 = " kg CO\u2082";
     private final Calculadora calculadora;
 
     public Exporter() {
@@ -58,9 +61,9 @@ public class Exporter implements IExporter {
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
                 // Cabeçalho do relatório
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println("RELATÓRIO DE EMISSÕES POR ELEMENTO");
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println();
                 writer.println("Cadeia de Transporte: " + cadeiaTransporte.getNome());
                 writer.println("ID: " + cadeiaTransporte.getId());
@@ -68,7 +71,7 @@ public class Exporter implements IExporter {
                 writer.println("Data de geração: " + LocalDateTime.now().format(
                     DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
                 writer.println();
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println();
 
                 // Lista de elementos
@@ -77,7 +80,7 @@ public class Exporter implements IExporter {
                 } else {
                     writer.println("Total de elementos: " + cadeiaTransporte.getElementos().size());
                     writer.println();
-                    writer.println("----------------------------");
+                    writer.println(SEPARATOR);
                     
                     int contador = 1;
                     double emissaoTotal = 0.0;
@@ -97,7 +100,7 @@ public class Exporter implements IExporter {
                             }
                             
                             if (emissao != null) {
-                                writer.println("  Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                writer.println("  Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                                 emissaoTotal += emissao;
                             } else {
                                 writer.println("  Emissões: N/A");
@@ -106,21 +109,19 @@ public class Exporter implements IExporter {
                             writer.println("  Emissões: Erro - " + e.getMessage());
                         }
                         
-                        writer.println("----------------------------");
+                        writer.println(SEPARATOR);
                         contador++;
                     }
                     
                     writer.println();
-                    writer.println("TOTAL DE EMISSÕES: " + String.format("%.2f", emissaoTotal) + " kg CO₂");
+                    writer.println("TOTAL DE EMISSÕES: " + String.format(FORMAT_DECIMAL, emissaoTotal) + UNIT_CO2);
                 }
                 
                 writer.println();
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println("FIM DO RELATÓRIO");
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
             }
-            
-            System.out.println("Relatório guardado em: " + nomeArquivo);
             
         } catch (IOException e) {
             throw new RuntimeException("Erro ao gerar relatório: " + e.getMessage(), e);
@@ -151,9 +152,9 @@ public class Exporter implements IExporter {
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
                 // Cabeçalho do relatório
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println("RELATÓRIO DE EMISSÕES POR TIPO DE ELEMENTO");
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println();
                 writer.println("Cadeia de Transporte: " + cadeiaTransporte.getNome());
                 writer.println("ID: " + cadeiaTransporte.getId());
@@ -161,7 +162,7 @@ public class Exporter implements IExporter {
                 writer.println("Data de geração: " + LocalDateTime.now().format(
                     DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
                 writer.println();
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println();
 
                 if (cadeiaTransporte.getElementos().isEmpty()) {
@@ -182,7 +183,7 @@ public class Exporter implements IExporter {
                     writer.println("  • Operações de Transporte (TO): " + operacoesTO.size());
                     writer.println("  • Operações de Hub (HO): " + operacoesHO.size());
                     writer.println();
-                    writer.println("----------------------------");
+                    writer.println(SEPARATOR);
                     
                     double emissaoTotalTO = 0.0;
                     double emissaoTotalHO = 0.0;
@@ -197,7 +198,7 @@ public class Exporter implements IExporter {
                             try {
                                 Double emissao = calculadora.calcularEmissoesTO(to);
                                 if (emissao != null) {
-                                    writer.println("    Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                    writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                                     emissaoTotalTO += emissao;
                                 } else {
                                     writer.println("    Emissões: N/A");
@@ -207,8 +208,8 @@ public class Exporter implements IExporter {
                             }
                         }
                         writer.println();
-                        writer.println("Total (TO): " + String.format("%.2f", emissaoTotalTO) + " kg CO₂");
-                        writer.println("----------------------------");
+                        writer.println("Total (TO): " + String.format(FORMAT_DECIMAL, emissaoTotalTO) + UNIT_CO2);
+                        writer.println(SEPARATOR);
                     }
                     
                     if (!operacoesHO.isEmpty()) {
@@ -221,7 +222,7 @@ public class Exporter implements IExporter {
                             try {
                                 Double emissao = calculadora.calcularEmissoesHO(ho);
                                 if (emissao != null) {
-                                    writer.println("    Emissões: " + String.format("%.2f", emissao) + " kg CO₂");
+                                    writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                                     emissaoTotalHO += emissao;
                                 } else {
                                     writer.println("    Emissões: N/A");
@@ -231,21 +232,19 @@ public class Exporter implements IExporter {
                             }
                         }
                         writer.println();
-                        writer.println("Total (HO): " + String.format("%.2f", emissaoTotalHO) + " kg CO₂");
-                        writer.println("----------------------------");
+                        writer.println("Total (HO): " + String.format(FORMAT_DECIMAL, emissaoTotalHO) + UNIT_CO2);
+                        writer.println(SEPARATOR);
                     }
                     
                     writer.println();
-                    writer.println("TOTAL GERAL: " + String.format("%.2f", emissaoTotalTO + emissaoTotalHO) + " kg CO₂");
+                    writer.println("TOTAL GERAL: " + String.format(FORMAT_DECIMAL, emissaoTotalTO + emissaoTotalHO) + UNIT_CO2);
                 }
                 
                 writer.println();
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
                 writer.println("FIM DO RELATÓRIO");
-                writer.println("----------------------------");
+                writer.println(SEPARATOR);
             }
-            
-            System.out.println("Relatório guardado em: " + nomeArquivo);
             
         } catch (IOException e) {
             throw new RuntimeException("Erro ao gerar relatório: " + e.getMessage(), e);
