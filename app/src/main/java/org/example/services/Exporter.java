@@ -100,7 +100,85 @@ public class Exporter implements IExporter {
 
     @Override
     public void gerarRelatorioPorTipoDeElemento(TC cadeiaTransporte) throws NullPointerException {
-        throw new UnsupportedOperationException("Unimplemented method 'gerarRelatorioPorTipoDeElemento'");
+        // TC059: Valida se a cadeia de transporte é nula
+        if (cadeiaTransporte == null) {
+            throw new NullPointerException("A cadeia de transporte não pode ser nula");
+        }
+
+        // TC060: Valida se a lista de elementos é nula
+        if (cadeiaTransporte.getElementos() == null) {
+            throw new NullPointerException("A lista de elementos da cadeia de transporte não pode ser nula");
+        }
+
+        // TC058: Gera o relatório para cadeia válida
+        try {
+            criarDiretorioRelatorios();
+            
+            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
+            String nomeArquivo = String.format("%s/relatorio_por_tipo_elemento_%s_%s.txt", 
+                                              REPORTS_DIR, 
+                                              cadeiaTransporte.getNome().replaceAll("\\s+", "_"), 
+                                              timestamp);
+            
+            try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
+                // Cabeçalho do relatório
+                writer.println("----------------------------");
+                writer.println("RELATÓRIO DE EMISSÕES POR TIPO DE ELEMENTO");
+                writer.println("----------------------------");
+                writer.println();
+                writer.println("Cadeia de Transporte: " + cadeiaTransporte.getNome());
+                writer.println("ID: " + cadeiaTransporte.getId());
+                writer.println("Descrição: " + cadeiaTransporte.getDescricao());
+                writer.println("Data de geração: " + LocalDateTime.now().format(
+                    DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+                writer.println();
+                writer.println("----------------------------");
+                writer.println();
+
+                if (cadeiaTransporte.getElementos().isEmpty()) {
+                    writer.println("Nenhum elemento encontrado nesta cadeia de transporte.");
+                } else {
+                    java.util.Map<String, java.util.List<TCE>> elementosPorTipo = new java.util.HashMap<>();
+                    for (TCE elemento : cadeiaTransporte.getElementos()) {
+                        String tipo = elemento.getClass().getSimpleName();
+                        elementosPorTipo.computeIfAbsent(tipo, k -> new java.util.ArrayList<>()).add(elemento);
+                    }
+                    
+                    writer.println("Total de elementos: " + cadeiaTransporte.getElementos().size());
+                    writer.println("Total de tipos diferentes: " + elementosPorTipo.size());
+                    writer.println();
+                    writer.println("----------------------------");
+                    
+                    for (java.util.Map.Entry<String, java.util.List<TCE>> entry : elementosPorTipo.entrySet()) {
+                        String tipo = entry.getKey();
+                        java.util.List<TCE> elementos = entry.getValue();
+                        
+                        writer.println();
+                        writer.println("Tipo: " + tipo);
+                        writer.println("Quantidade: " + elementos.size());
+                        writer.println();
+                        
+                        for (TCE elemento : elementos) {
+                            writer.println("  - ID: " + elemento.getId() + " | Nome: " + elemento.getNome());
+                        }
+                        
+                        // TODO: Adicionar cálculo de emissões totais por tipo
+                        writer.println("  Emissões totais deste tipo: [A calcular]");
+                        writer.println("----------------------------");
+                    }
+                }
+                
+                writer.println();
+                writer.println("----------------------------");
+                writer.println("FIM DO RELATÓRIO");
+                writer.println("----------------------------");
+            }
+            
+            System.out.println("Relatório guardado em: " + nomeArquivo);
+            
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao gerar relatório: " + e.getMessage(), e);
+        }
     }
 
     @Override
