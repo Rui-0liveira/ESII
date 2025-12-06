@@ -82,6 +82,11 @@ public class HO extends TCE {
     }
 
     @Override
+    public boolean isValido() {
+        return nome != null && !nome.isEmpty();
+    }
+
+    @Override
     public String toString() {
         return "HO{" +
                 "id=" + id +

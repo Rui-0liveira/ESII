@@ -47,13 +47,33 @@ public class ParserTest {
      * Resultado Esperado: Retorna uma cadeia preenchida com os elementos extraídos.
      */
     @Test
-    public void TC034_parseCadeia_dadosValidos() {
+    public void TC034_parseCadeia_dadosValidos_cadeiaNaoNula() {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertNotNull(cadeia);
-        assertEquals(nomeCadeiaValido, cadeia.getNome());
-        assertEquals(2, cadeia.getElementos().size());
-        assertTrue(cadeia.getElementos().get(0) instanceof TO);
-        assertTrue(cadeia.getElementos().get(1) instanceof HO);
+        assertNotNull("A cadeia devolvida não deve ser nula", cadeia);
+    }
+
+    @Test
+    public void TC034_parseCadeia_dadosValidos_nomeCorreto() {
+        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
+        assertEquals("O nome da cadeia não corresponde ao esperado", nomeCadeiaValido, cadeia.getNome());
+    }
+
+    @Test
+    public void TC034_parseCadeia_dadosValidos_numeroElementos() {
+        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
+        assertEquals("A cadeia deve conter 2 elementos", 2, cadeia.getElementos().size());
+    }
+
+    @Test
+    public void TC034_parseCadeia_dadosValidos_primeiroElementoTO() {
+        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
+        assertTrue("O primeiro elemento da cadeia deve ser um TO", cadeia.getElementos().get(0) instanceof TO);
+    }
+
+    @Test
+    public void TC034_parseCadeia_dadosValidos_segundoElementoHO() {
+        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
+        assertTrue("O segundo elemento da cadeia deve ser um HO", cadeia.getElementos().get(1) instanceof HO);
     }
 
     /**
@@ -88,16 +108,51 @@ public class ParserTest {
      * Resultado Esperado: Retorna uma operação de transporte (TO).
      */
     @Test
-    public void TC038_parseTO_arrayValido() {
+    public void TC038_parseTO_arrayValido_naoNulo() {
         TO to = parser.parseTO(camposTOValidos);
-        assertNotNull(to);
-        assertEquals(1, to.getId());
-        assertEquals("Transporte Rodoviario", to.getNome());
-        assertEquals("Camiao", to.getTipoVeiculo());
-        assertEquals(Double.valueOf(150.5), to.getDistancia());
-        assertEquals(Double.valueOf(20.0), to.getCarga());
-        assertEquals(Double.valueOf(0.85), to.getFatorCarga());
-        assertEquals(Double.valueOf(0.2), to.getFatorRetornoVazio());
+        assertNotNull("O objeto TO não deve ser nulo", to);
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_idCorreto() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("O id do TO não corresponde ao esperado", 1, to.getId());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_nomeCorreto() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("O nome do TO não corresponde ao esperado", "Transporte Rodoviario", to.getNome());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_tipoVeiculoCorreto() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("O tipo de veículo não corresponde ao esperado", "Camiao", to.getTipoVeiculo());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_distanciaCorreta() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("A distância não corresponde ao esperado", Double.valueOf(150.5), to.getDistancia());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_cargaCorreta() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("A carga não corresponde ao esperado", Double.valueOf(20.0), to.getCarga());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_fatorCargaCorreto() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("O fator de carga não corresponde ao esperado", Double.valueOf(0.85), to.getFatorCarga());
+    }
+
+    @Test
+    public void TC038_parseTO_arrayValido_fatorRetornoCorreto() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertEquals("O fator de retorno vazio não corresponde ao esperado", Double.valueOf(0.2), to.getFatorRetornoVazio());
     }
 
     /**
@@ -106,7 +161,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC039_parseTO_arrayIncompleto() {
-        parser.parseTO(new String[]{"1", "TO invalido"});
+        parser.parseTO("1", "TO invalido");
     }
 
     /**
@@ -115,7 +170,7 @@ public class ParserTest {
      */
     @Test(expected = NullPointerException.class)
     public void TC040_parseTO_arrayNulo() {
-        parser.parseTO(null);
+        parser.parseTO((String[]) null);
     }
 
     /**
@@ -123,16 +178,51 @@ public class ParserTest {
      * Resultado Esperado: Retorna uma operação em hubs válida (HO).
      */
     @Test
-    public void TC041_parseHO_arrayValido() {
+    public void TC041_parseHO_arrayValido_naoNulo() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertNotNull(ho);
-        assertEquals(2, ho.getId());
-        assertEquals("Hub Principal", ho.getNome());
-        assertEquals(Double.valueOf(500.0), ho.getConsumoEnergia());
-        assertEquals(Double.valueOf(1.1), ho.getFatorProdutividade());
-        assertNotNull(ho.getFatorEmissao());
-        assertEquals(3, ho.getFatorEmissao().getId());
-        assertEquals(Double.valueOf(0.6), ho.getFatorEmissao().getValor());
+        assertNotNull("O objeto HO não deve ser nulo", ho);
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_idCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O id do HO não corresponde ao esperado", 2, ho.getId());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_nomeCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O nome do HO não corresponde ao esperado", "Hub Principal", ho.getNome());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_consumoCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O consumo de energia não corresponde ao esperado", Double.valueOf(500.0), ho.getConsumoEnergia());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_fatorProdutividadeCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O fator de produtividade não corresponde ao esperado", Double.valueOf(1.1), ho.getFatorProdutividade());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_fatorEmissaoNaoNulo() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertNotNull("O fator de emissão do HO não deve ser nulo", ho.getFatorEmissao());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_fatorEmissaoIdCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O id do fator de emissão não corresponde ao esperado", 3, ho.getFatorEmissao().getId());
+    }
+
+    @Test
+    public void TC041_parseHO_arrayValido_fatorEmissaoValorCorreto() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().getValor());
     }
 
     /**
@@ -141,7 +231,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC042_parseHO_arrayIncompleto() {
-        parser.parseHO(new String[]{"2", "HO invalido", "100.0"});
+        parser.parseHO("2", "HO invalido", "100.0");
     }
 
     /**
@@ -150,7 +240,7 @@ public class ParserTest {
      */
     @Test(expected = NullPointerException.class)
     public void TC043_parseHO_arrayNulo() {
-        parser.parseHO(null);
+        parser.parseHO((String[]) null);
     }
 
     /**
@@ -158,11 +248,21 @@ public class ParserTest {
      * Resultado Esperado: Retorna um fator de emissão válido.
      */
     @Test
-    public void TC044_parseFator_arrayValido() {
+    public void TC044_parseFator_arrayValido_naoNulo() {
         FatorEmissao fator = parser.parseFator(camposFatorValidos);
-        assertNotNull(fator);
-        assertEquals(3, fator.getId());
-        assertEquals(Double.valueOf(0.6), fator.getValor());
+        assertNotNull("O fator de emissão não deve ser nulo", fator);
+    }
+
+    @Test
+    public void TC044_parseFator_arrayValido_idCorreto() {
+        FatorEmissao fator = parser.parseFator(camposFatorValidos);
+        assertEquals("O id do fator de emissão não corresponde ao esperado", 3, fator.getId());
+    }
+
+    @Test
+    public void TC044_parseFator_arrayValido_valorCorreto() {
+        FatorEmissao fator = parser.parseFator(camposFatorValidos);
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), fator.getValor());
     }
 
     /**
@@ -171,7 +271,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC045_parseFator_arrayIncompleto() {
-        parser.parseFator(new String[]{"3", "Fator incompleto"});
+        parser.parseFator("3", "Fator incompleto");
     }
 
     /**
@@ -180,6 +280,6 @@ public class ParserTest {
      */
     @Test(expected = NullPointerException.class)
     public void TC046_parseFator_arrayNulo() {
-        parser.parseFator(null);
+        parser.parseFator((String[]) null);
     }
 }
