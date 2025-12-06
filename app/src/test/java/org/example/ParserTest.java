@@ -51,8 +51,9 @@ public class ParserTest {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
         assertNotNull(cadeia);
         assertEquals(nomeCadeiaValido, cadeia.getNome());
-        assertNotNull(cadeia.getElementos());
         assertEquals(2, cadeia.getElementos().size());
+        assertTrue(cadeia.getElementos().get(0) instanceof TO);
+        assertTrue(cadeia.getElementos().get(1) instanceof HO);
     }
 
     /**
@@ -91,8 +92,12 @@ public class ParserTest {
         TO to = parser.parseTO(camposTOValidos);
         assertNotNull(to);
         assertEquals(1, to.getId());
-        assertEquals(Double.valueOf(150.5), to.getDistancia());
+        assertEquals("Transporte Rodoviario", to.getNome());
         assertEquals("Camiao", to.getTipoVeiculo());
+        assertEquals(Double.valueOf(150.5), to.getDistancia());
+        assertEquals(Double.valueOf(20.0), to.getCarga());
+        assertEquals(Double.valueOf(0.85), to.getFatorCarga());
+        assertEquals(Double.valueOf(0.2), to.getFatorRetornoVazio());
     }
 
     /**
@@ -122,9 +127,12 @@ public class ParserTest {
         HO ho = parser.parseHO(camposHOValidos);
         assertNotNull(ho);
         assertEquals(2, ho.getId());
+        assertEquals("Hub Principal", ho.getNome());
         assertEquals(Double.valueOf(500.0), ho.getConsumoEnergia());
+        assertEquals(Double.valueOf(1.1), ho.getFatorProdutividade());
         assertNotNull(ho.getFatorEmissao());
-        //assertEquals("Fator Eletrico", ho.getFatorEmissao().getNome());
+        assertEquals(3, ho.getFatorEmissao().getId());
+        assertEquals(Double.valueOf(0.6), ho.getFatorEmissao().getValor());
     }
 
     /**
@@ -153,7 +161,7 @@ public class ParserTest {
     public void TC044_parseFator_arrayValido() {
         FatorEmissao fator = parser.parseFator(camposFatorValidos);
         assertNotNull(fator);
-        //assertEquals("Fator Eletrico", fator.getNome());
+        assertEquals(3, fator.getId());
         assertEquals(Double.valueOf(0.6), fator.getValor());
     }
 
