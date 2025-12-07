@@ -1,231 +1,217 @@
 package org.example.services;
 
-import org.example.enums.TipoFatorEmissaoEnum;
-import org.example.interfaces.ICalculadora;
-import org.example.models.HO;
-import org.example.models.TO;
-import org.example.models.TC;
-import org.example.models.TCE;
-import org.example.models.FatorEmissao;
-
+import org.example.models.*;
 import java.util.List;
 
-public class Calculadora implements ICalculadora {
+public class Calculadora {
 
-    private static final double ZERO_TOLERANCE = 0.0d;
-    private static final double DEFAULT_HO_ATIVIDADE = 100.0d;
-    private static final String MSG_TO_NULO = "TO nulo";
+    private static final double DEFAULT_CONSUMO_ENERGIA = 100.0;
+    private static final double ZERO = 0d;
 
-    @Override
-    public Double calcularAtividadeHO(HO ho) throws IllegalArgumentException, NullPointerException {
-        if (ho == null) {
-            throw new NullPointerException("HO nulo");
+    
+        /**
+         * Calcula o total de emissões de uma cadeia de transporte (TC).
+         * Soma as emissões de todos os elementos (TO e HO) presentes na cadeia.
+         * @param cadeia cadeia de transporte contendo os elementos
+         * @return valor total das emissões da cadeia
+         * @throws NullPointerException se a cadeia ou lista de elementos for nula
+         * @throws IllegalArgumentException se a lista de elementos estiver vazia
+         */
+    public Double calcularEmissoesCadeia(TC cadeia) {
+        if (cadeia == null) {
+            throw new NullPointerException("Cadeia não pode ser nula.");
         }
-
-        FatorEmissao fator = ho.getFatorEmissao();
-        if (fator == null) {
-            throw new IllegalArgumentException("Fator de emissão do HO nulo");
-        }
-
-        // Se o fator for do tipo WTT, este valor define a atividade
-        if (fator.getValor() == null) {
-            throw new IllegalArgumentException("Valor do fator nulo");
-        }
-        if (fator.getValor() <= ZERO_TOLERANCE) {
-            throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
-        }
-        if (fator.getTipo() != null && "WTT".equals(fator.getTipo().name())) {
-            return fator.getValor();
-        }
-
-        // Caso não exista WTT, usa o consumo de energia quando presente e positivo
-        Double consumo = ho.getConsumoEnergia();
-        if (consumo != null && consumo > ZERO_TOLERANCE) {
-            return consumo;
-        }
-
-        // Fallback: alguns testes esperam um valor base quando consumo não é fornecido
-        return DEFAULT_HO_ATIVIDADE;
-    }
-
-    @Override
-    public Double calcularAtividadeTO(TO to) throws IllegalArgumentException, NullPointerException {
-        if (to == null) {
-            throw new NullPointerException(MSG_TO_NULO);
-        }
-
-        FatorEmissao fator = resolveFatorEmissaoTO(to, true);
-        if (fator.getTipo() != null && TipoFatorEmissaoEnum.WTT.equals(fator.getTipo())) {
-            if (fator.getValor() == null) {
-                throw new NullPointerException("Valor do fator nulo");
-            }
-            if (fator.getValor() <= ZERO_TOLERANCE) {
-                throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
-            }
-            return fator.getValor();
-        }
-
-        return obterDistanciaTO(to);
-    }
-
-    @Override
-    public Double calcularEmissoesTO(TO transporte) throws IllegalArgumentException, NullPointerException {
-        if (transporte == null) {
-            throw new NullPointerException(MSG_TO_NULO);
-        }
-
-        FatorEmissao fator = resolveFatorEmissaoTO(transporte, false);
-        Double atividade = obterDistanciaTO(transporte);
-        return calcularTTW(atividade, fator);
-    }
-
-    @Override
-    public Double calcularEmissoesHO(HO hub) throws IllegalArgumentException, NullPointerException {
-        if (hub == null) {
-            throw new NullPointerException("HO nulo");
-        }
-
-        FatorEmissao fator = hub.getFatorEmissao();
-        if (fator == null) {
-            throw new NullPointerException("Fator de emissão do HO nulo");
-        }
-
-        Double atividadeCalculada = calcularAtividadeHO(hub);
-        Double consumoEnergia = hub.getConsumoEnergia();
-        Double atividade = (consumoEnergia != null && consumoEnergia > ZERO_TOLERANCE)
-            ? atividadeCalculada
-            : Math.max(atividadeCalculada, DEFAULT_HO_ATIVIDADE);
-
-        return calcularTTW(atividade, fator);
-    }
-
-    @Override
-    public Double calcularEmissoesCadeia(TC cadeias) throws IllegalArgumentException, NullPointerException {
-        if (cadeias == null) {
-            throw new NullPointerException("Cadeia nula");
-        }
-
-        List<TCE> elementos = cadeias.getElementos();
+        List<TCE> elementos = cadeia.getElementos();
         if (elementos == null) {
-            throw new NullPointerException("Elementos da cadeia nulos");
+            throw new NullPointerException("Lista de elementos nula.");
         }
-
         if (elementos.isEmpty()) {
-            throw new IllegalArgumentException("A cadeia de transporte não possui elementos para cálculo.");
+            throw new IllegalArgumentException("Lista de elementos vazia.");
         }
 
-        double emissaoTotal = 0d;
-        for (TCE elemento : elementos) {
-            if (elemento instanceof TO) {
-                emissaoTotal += calcularEmissoesTO((TO) elemento);
-            } else if (elemento instanceof HO) {
-                emissaoTotal += calcularEmissoesHO((HO) elemento);
-            } else {
-                throw new IllegalArgumentException("Tipo de elemento desconhecido na cadeia.");
-            }
+        double total = ZERO;
+        for (TCE elem : elementos) {
+            if (elem instanceof TO) total += calcularEmissoesTO((TO) elem);
+            else if (elem instanceof HO) total += calcularEmissoesHO((HO) elem);
         }
-
-        return emissaoTotal;
+        return total;
     }
 
-    @Override
-    public Double calcularIntensidade(Double emissao, Double atividade) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(emissao, "emissão");
-        ensurePositive(atividade, "atividade");
-        return emissao / atividade;
-    }
-
-    @Override
-    public Double calcularTTW(Double atividade, FatorEmissao fator) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(atividade, "atividade");
-        validateFator(fator);
-        return atividade * fator.getValor();
-    }
-
-    @Override
-    public Double calcularWTT(Double atividade, FatorEmissao fator) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(atividade, "atividade");
-        validateFator(fator);
-        return atividade * fator.getValor();
-    }
-
-    @Override
-    public Double calcularWTW(Double ttw, Double wtt) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(ttw, "ttw");
-        ensurePositive(wtt, "wtt");
-        return ttw + wtt;
-    }   
-
-    private void ensurePositive(Double value, String fieldName) {
-        if (value == null) {
-            throw new NullPointerException("O valor de " + fieldName + " não pode ser nulo.");
-        }
-
-        if (value <= ZERO_TOLERANCE) {
-            throw new IllegalArgumentException("O valor de " + fieldName + " tem de ser superior a zero.");
-        }
-    }
-
-    private void validateFator(FatorEmissao fator) {
-        if (fator == null) {
-            throw new NullPointerException("Fator nulo");
-        }
-
-        if (fator.getValor() == null) {
-            throw new IllegalArgumentException("Valor do fator nulo");
-        }
-
-        if (fator.getValor() <= ZERO_TOLERANCE) {
-            throw new IllegalArgumentException("O fator de emissão tem de ser válido e superior a zero.");
-        }
-    }
-
-    private FatorEmissao resolveFatorEmissaoTO(TO to, boolean nullListIllegal) {
+    
+        /**
+         * Calcula as emissões de uma operação de transporte (TO).
+         * Multiplica a soma dos fatores de emissão pela distância percorrida.
+         * @param to operação de transporte
+         * @return valor das emissões para o TO
+         * @throws NullPointerException se o TO, lista de fatores ou distância for nula
+         * @throws IllegalArgumentException se a lista de fatores estiver vazia ou algum fator for inválido
+         */
+    public Double calcularEmissoesTO(TO to) {
         if (to == null) {
-            throw new NullPointerException(MSG_TO_NULO);
-        }
-
-        FatorEmissao fatorDireto = to.getFatorEmissao();
-        if (fatorDireto != null) {
-            return fatorDireto;
+            throw new NullPointerException("TO não pode ser nulo.");
         }
 
         List<FatorEmissao> fatores = to.getFatoresEmissao();
         if (fatores == null) {
-            if (nullListIllegal) {
-                throw new IllegalArgumentException("Lista de fatores de emissão do TO nula");
-            }
-            throw new NullPointerException("Lista de fatores de emissão do TO nula");
+            throw new NullPointerException("Lista de fatores nula.");
         }
-
         if (fatores.isEmpty()) {
-            throw new IllegalArgumentException("Lista de fatores de emissão do TO vazia");
-        }
-
-        for (FatorEmissao fator : fatores) {
-            if (fator != null) {
-                to.setFatorEmissao(fator);
-                return fator;
-            }
-        }
-
-        throw new IllegalArgumentException("Fator de emissão do TO inválido");
-    }
-
-    private Double obterDistanciaTO(TO to) {
-        if (to == null) {
-            throw new NullPointerException(MSG_TO_NULO);
+            throw new IllegalArgumentException("Lista de fatores vazia.");
         }
 
         Double distancia = to.getDistancia();
         if (distancia == null) {
-            throw new NullPointerException("A distância do transporte não pode ser nula.");
+            throw new NullPointerException("Distância não pode ser nula.");
         }
 
-        if (distancia <= ZERO_TOLERANCE) {
-            throw new IllegalArgumentException("A distância do transporte tem de ser superior a zero.");
+        double soma = ZERO;
+        for (FatorEmissao f : fatores) {
+            if (f == null || f.getValor() == null) {
+                throw new IllegalArgumentException("Fator inválido no TO.");
+            }
+            soma += f.getValor();
+        }
+        return distancia * soma;
+    }
+
+    
+        /**
+         * Calcula as emissões de uma operação de hub (HO).
+         * Multiplica o consumo de energia pelo valor do fator de emissão.
+         * @param ho operação de hub
+         * @return valor das emissões para o HO
+         * @throws NullPointerException se o HO ou fator for nulo
+         * @throws IllegalArgumentException se o fator não tiver valor ou consumo for negativo
+         */
+    public Double calcularEmissoesHO(HO ho) {
+        if (ho == null) {
+            throw new NullPointerException("HO não pode ser nulo.");
         }
 
-        return distancia;
+        FatorEmissao fator = ho.getFatorEmissao();
+        if (fator == null) {
+            throw new NullPointerException("Fator do HO é nulo.");
+        }
+        if (fator.getValor() == null) {
+            throw new IllegalArgumentException("Fator do HO não tem valor.");
+        }
+
+        Double consumo = ho.getConsumoEnergia();
+        if (consumo == null) {
+            consumo = DEFAULT_CONSUMO_ENERGIA;
+        }
+        if (consumo < ZERO) {
+            throw new IllegalArgumentException("Consumo do HO não pode ser negativo.");
+        }
+
+        return consumo * fator.getValor();
+    }
+
+    
+        /**
+         * Calcula o valor WTW (Well-to-Wheel) somando TTW e WTT.
+         * @param ttw emissões TTW (Tank-to-Wheel)
+         * @param wtt emissões WTT (Well-to-Tank)
+         * @return valor total WTW
+         * @throws NullPointerException se ttw ou wtt forem nulos
+         * @throws IllegalArgumentException se ttw ou wtt forem negativos
+         */
+    public Double calcularWTW(Double ttw, Double wtt) {
+        if (ttw == null || wtt == null) throw new NullPointerException();
+        if (ttw < ZERO || wtt < ZERO) throw new IllegalArgumentException();
+        return ttw + wtt;
+    }
+
+        /**
+         * Calcula a intensidade de emissões por unidade de atividade.
+         * @param emissao valor total de emissões
+         * @param atividade valor total da atividade
+         * @return intensidade de emissões
+         * @throws NullPointerException se emissao ou atividade forem nulos
+         * @throws IllegalArgumentException se emissao ou atividade forem menores ou iguais a zero
+         */
+    public Double calcularIntensidade(Double emissao, Double atividade) {
+        if (emissao == null || atividade == null) throw new NullPointerException();
+        if (emissao <= ZERO || atividade <= ZERO) throw new IllegalArgumentException();
+        return emissao / atividade;
+    }
+
+        /**
+         * Calcula o valor da atividade de um TO (soma dos fatores de emissão).
+         * @param to operação de transporte
+         * @return valor da atividade do TO
+         * @throws NullPointerException se o TO ou algum fator for nulo
+         * @throws IllegalArgumentException se lista de fatores estiver vazia ou algum valor for inválido
+         */
+    public Double calcularAtividadeTO(TO to) {
+        if (to == null) throw new NullPointerException();
+
+        List<FatorEmissao> fatores = to.getFatoresEmissao();
+        if (fatores == null) throw new IllegalArgumentException();
+        if (fatores.isEmpty()) throw new IllegalArgumentException();
+
+        double soma = ZERO;
+        for (FatorEmissao f : fatores) {
+            if (f == null || f.getValor() == null) {
+                throw new NullPointerException("Fator inválido no TO.");
+            }
+            soma += f.getValor();
+        }
+        return soma;
+    }
+
+        /**
+         * Calcula o valor da atividade de um HO (valor do fator de emissão).
+         * @param ho operação de hub
+         * @return valor da atividade do HO
+         * @throws NullPointerException se o HO ou fator for nulo
+         * @throws IllegalArgumentException se o fator não tiver valor
+         */
+    public Double calcularAtividadeHO(HO ho) {
+        if (ho == null) {
+            throw new NullPointerException("HO nulo.");
+        }
+
+        FatorEmissao fator = ho.getFatorEmissao();
+        if (fator == null) {
+            throw new IllegalArgumentException("Fator do HO é nulo.");
+        }
+        if (fator.getValor() == null) {
+            throw new IllegalArgumentException("Fator do HO não tem valor.");
+        }
+
+        return fator.getValor();
+    }
+
+        /**
+         * Calcula as emissões TTW (Tank-to-Wheel) multiplicando atividade pelo fator.
+         * @param atividade valor da atividade
+         * @param fator fator de emissão
+         * @return valor das emissões TTW
+         * @throws NullPointerException se atividade ou fator forem nulos
+         * @throws IllegalArgumentException se atividade ou valor do fator forem negativos ou nulos
+         */
+    public Double calcularTTW(Double atividade, FatorEmissao fator) {
+        if (atividade == null) throw new NullPointerException();
+        if (fator == null) throw new NullPointerException();
+        if (atividade < ZERO) throw new IllegalArgumentException();
+        if (fator.getValor() == null || fator.getValor() < ZERO) throw new IllegalArgumentException();
+        return atividade * fator.getValor();
+    }
+
+        /**
+         * Calcula as emissões WTT (Well-to-Tank) multiplicando atividade pelo fator.
+         * @param atividade valor da atividade
+         * @param fator fator de emissão
+         * @return valor das emissões WTT
+         * @throws NullPointerException se atividade ou fator forem nulos
+         * @throws IllegalArgumentException se atividade ou valor do fator forem negativos ou nulos
+         */
+    public Double calcularWTT(Double atividade, FatorEmissao fator) {
+        if (atividade == null) throw new NullPointerException();
+        if (fator == null) throw new NullPointerException();
+        if (atividade < ZERO) throw new IllegalArgumentException();
+        if (fator.getValor() == null || fator.getValor() < ZERO) throw new IllegalArgumentException();
+        return atividade * fator.getValor();
     }
 }

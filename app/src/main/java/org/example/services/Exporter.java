@@ -46,9 +46,7 @@ public class Exporter implements IExporter {
         this.calculadora = new Calculadora();
     }
 
-    /**
-     * Cria o diretório de relatórios se não existir.
-     */
+    
     private void criarDiretorioRelatorios() throws IOException {
         Path path = Paths.get(REPORTS_DIR);
         if (!Files.exists(path)) {
@@ -60,7 +58,7 @@ public class Exporter implements IExporter {
     public void gerarRelatorioPorElemento(TC cadeiaTransporte) throws NullPointerException {
         validarCadeia(cadeiaTransporte);
 
-        // TC055: Gera o relatório para cadeia válida
+        
         try {
             criarDiretorioRelatorios();
             
@@ -71,7 +69,7 @@ public class Exporter implements IExporter {
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
-                // Cabeçalho do relatório
+                
                 writer.println(SEPARATOR);
                 writer.println("RELATÓRIO DE EMISSÕES POR ELEMENTO");
                 writer.println(SEPARATOR);
@@ -85,7 +83,7 @@ public class Exporter implements IExporter {
                 writer.println(SEPARATOR);
                 writer.println();
 
-                // Lista de elementos
+                
                 if (cadeiaTransporte.getElementos().isEmpty()) {
                     writer.println("Nenhum elemento encontrado nesta cadeia de transporte.");
                 } else {
@@ -143,7 +141,7 @@ public class Exporter implements IExporter {
     public void gerarRelatorioPorTipoDeElemento(TC cadeiaTransporte) throws NullPointerException {
         validarCadeia(cadeiaTransporte);
 
-        // TC058: Gera o relatório para cadeia válida
+        
         try {
             criarDiretorioRelatorios();
             
@@ -154,7 +152,7 @@ public class Exporter implements IExporter {
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
-                // Cabeçalho do relatório
+                
                 writer.println(SEPARATOR);
                 writer.println("RELATÓRIO DE EMISSÕES POR TIPO DE ELEMENTO");
                 writer.println(SEPARATOR);
@@ -268,9 +266,9 @@ public class Exporter implements IExporter {
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
-                // Cabeçalho do relatório
+                
                 writer.println(SEPARATOR);
-                writer.println("RELATÓRIO DE EMISSÕES POR CARACTERÍSTICAS");
+                writer.println("RELATÓRIO DE EMISSÕES POR CARACTERISTICAS");
                 writer.println(SEPARATOR);
                 writer.println();
                 writer.println("Cadeia de Transporte: " + cadeiaTransporte.getNome());
@@ -285,7 +283,7 @@ public class Exporter implements IExporter {
                 if (cadeiaTransporte.getElementos().isEmpty()) {
                     writer.println("Nenhum elemento encontrado nesta cadeia de transporte.");
                 } else {
-                    // Filtrar apenas operações de transporte (TO)
+                    
                     java.util.List<TO> operacoesTO = new java.util.ArrayList<>();
                     for (TCE elemento : cadeiaTransporte.getElementos()) {
                         if (elemento instanceof TO) {
@@ -296,14 +294,14 @@ public class Exporter implements IExporter {
                     if (operacoesTO.isEmpty()) {
                         writer.println("Nenhuma operação de transporte (TO) encontrada nesta cadeia.");
                     } else {
-                        // Agrupamento por Modo de Transporte
+                        
                         writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("1. AGRUPAMENTO POR MODO DE TRANSPORTE");
                         writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println();
                         agruparPorModo(operacoesTO, writer);
                         
-                        // Agrupamento por Faixas de Distância
+                        
                         writer.println();
                         writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("2. AGRUPAMENTO POR FAIXAS DE DISTÂNCIA");
@@ -311,7 +309,7 @@ public class Exporter implements IExporter {
                         writer.println();
                         agruparPorDistancia(operacoesTO, writer);
                         
-                        // Agrupamento por Faixas de Carga
+                        
                         writer.println();
                         writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("3. AGRUPAMENTO POR FAIXAS DE CARGA");
@@ -319,7 +317,7 @@ public class Exporter implements IExporter {
                         writer.println();
                         agruparPorCarga(operacoesTO, writer);
                         
-                        // Agrupamento por Intervalos de Emissões
+
                         writer.println();
                         writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("4. AGRUPAMENTO POR INTERVALOS DE EMISSÕES");
@@ -581,17 +579,17 @@ public class Exporter implements IExporter {
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
-                // Cabeçalho CSV
+
                 writer.println("Tipo,ID,Nome,Emissoes_kg_CO2");
                 
                 double emissaoTotal = 0.0;
                 double atividadeTotal = 0.0;
                 
-                // Processar cada elemento
+
                 if (!cadeiaTransporte.getElementos().isEmpty()) {
                     for (TCE elemento : cadeiaTransporte.getElementos()) {
                         String tipo = elemento.getClass().getSimpleName();
-                        int id = elemento.getId();
+                        String id = elemento.getId();
                         String nome = elemento.getNome();
                         
                         try {
@@ -605,31 +603,31 @@ public class Exporter implements IExporter {
                             } else if (elemento instanceof HO) {
                                 HO ho = (HO) elemento;
                                 emissao = calculadora.calcularEmissoesHO(ho);
-                                atividade = calculadora.calcularAtividadeHO(ho);
+                                atividade = ho.getConsumoEnergia();
                             }
                             
                             if (emissao != null) {
-                                writer.printf("%s,%d,%s,%.2f%n", tipo, id, nome, emissao);
+                                writer.printf("%s,%s,%s,%.2f%n", tipo, id, nome, emissao);
                                 emissaoTotal += emissao;
                                 if (atividade != null) {
                                     atividadeTotal += atividade;
                                 }
                             } else {
-                                writer.printf("%s,%d,%s,N/A%n", tipo, id, nome);
+                                writer.printf("%s,%s,%s,N/A%n", tipo, id, nome);
                             }
                         } catch (Exception e) {
-                            writer.printf("%s,%d,%s,ERRO%n", tipo, id, nome);
+                            writer.printf("%s,%s,%s,ERRO%n", tipo, id, nome);
                         }
                     }
                 }
                 
-                // Linha em branco
+
                 writer.println();
                 
-                // Total WTW (emissões globais da cadeia)
+
                 writer.printf("TOTAL_WTW_kg_CO2,,,%.2f%n", emissaoTotal);
                 
-                // Intensidade global da cadeia
+
                 if (atividadeTotal > 0) {
                     double intensidade = calculadora.calcularIntensidade(emissaoTotal > 0 ? emissaoTotal : 0.01, atividadeTotal);
                     writer.printf("INTENSIDADE_GLOBAL_kg_CO2_por_unidade,,,%.4f%n", intensidade);

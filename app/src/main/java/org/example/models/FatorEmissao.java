@@ -23,11 +23,6 @@ public class FatorEmissao {
      * Valor do fator de emissão
      */
     private Double valor;
-    
-    /**
-     * Nome descritivo do fator (quando disponível)
-     */
-    private String nome;
 
     /**
      * Identificador do combustível ou energia associado (texto)
@@ -66,9 +61,8 @@ public class FatorEmissao {
     /**
      * Construtor que preserva nome e combustível/energia (usado pelo Parser)
      */
-    public FatorEmissao(String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+    public FatorEmissao(TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
         this.id = nextIdentifier();
-        this.nome = nome;
         this.tipo = tipo;
         this.combustivelOuEnergia = combustivelOuEnergia;
         this.valor = valor;
@@ -81,8 +75,6 @@ public class FatorEmissao {
         return id;
     }
 
-    // O id é gerado automaticamente, não deve ser alterado externamente
-    // public void setId(int id) { this.id = id; }
 
     public TipoFatorEmissaoEnum getTipo() {
         return tipo;
@@ -99,9 +91,6 @@ public class FatorEmissao {
         return valor;
     }
 
-    public String getNome() {
-        return nome;
-    }
 
     public String getCombustivelOuEnergia() {
         return combustivelOuEnergia;

@@ -71,7 +71,7 @@ public class Parser implements IParser {
                     if (existente == null) {
                         toMap.put(chave, novoTO);
                     } else {
-                        // Adiciona fatores do novo TO ao existente
+                        
                         if (novoTO.getFatoresEmissao() != null) {
                             if (existente.getFatoresEmissao() == null) {
                                 existente.setFatoresEmissao(new ArrayList<>());
@@ -83,7 +83,7 @@ public class Parser implements IParser {
                     hoList.add(parseHO(tokens));
                 }
             } catch (RuntimeException ignored) {
-                // Linhas mal formatadas são ignoradas, garantindo resiliência na importação
+
             }
         }
 
