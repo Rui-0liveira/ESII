@@ -11,12 +11,17 @@ public enum TipoFatorEmissaoEnum {
     TTW,
 
     /**
-     * missões decorrentes de todo o ciclo de vida de um determinado combustível, desde a extração até à alimentação de um determinado veículo;
+     * Emissões decorrentes de todo o ciclo de vida de um determinado combustível, desde a extração até à alimentação de um determinado veículo;
      */
     WTT,
 
     /**
-     * emissões da cadeia de transporte ;
+     * Emissões da cadeia de transporte ;
      */
-    WTW;
+    WTW,
+
+    /**
+     * Emissões provenientes do consumo de eletricidade pelos Hubs;
+     */
+    Energia;
 }
