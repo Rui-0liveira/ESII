@@ -2,6 +2,7 @@ package org.example.services;
 
 import org.example.interfaces.IImporter;
 import org.example.interfaces.IParser;
+import org.example.models.TC;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -30,7 +31,7 @@ public class Importer implements IImporter {
     }
 
     @Override
-    public void loadData(String filePath) throws IllegalArgumentException, NullPointerException {
+    public TC loadData(String filePath) throws IllegalArgumentException, NullPointerException {
         if (filePath == null) {
             throw new NullPointerException("O caminho do ficheiro não pode ser nulo.");
         }
@@ -70,7 +71,7 @@ public class Importer implements IImporter {
         validarEstruturaLinhas(dados);
 
         String nomeCadeia = extrairNomeCadeia(path.getFileName().toString());
-        parser.parse(dados, nomeCadeia);
+        return parser.parseCadeia(dados, nomeCadeia);
     }
 
     private String extrairNomeCadeia(String fileName) {
@@ -104,10 +105,10 @@ public class Importer implements IImporter {
             throw new IllegalArgumentException("O ficheiro não contém header.");
         }
 
-        String headerNormalizado = header.trim().toLowerCase(Locale.ROOT);
+        /*String headerNormalizado = header.trim().toLowerCase(Locale.ROOT);
         if (!headerNormalizado.startsWith(HEADER_PREFIXO)) {
             throw new IllegalArgumentException("Header inválido ou inexistente.");
-        }
+        }*/
 
         String[] colunas = header.split(DELIMITADOR);
         if (colunas.length < HEADER_MIN_COLUNAS) {

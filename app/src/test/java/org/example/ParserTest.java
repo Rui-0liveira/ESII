@@ -35,17 +35,15 @@ public class ParserTest {
         nomeCadeiaValido = "Cadeia Rodoviaria";
 
         camposTOValidos = new String[]{
-            "1", "Transporte Rodoviario", "ROAD", "150.5", "20.0",
-            "Camiao", "DIESEL", "0.85", "0.2"
+            "1", "Cadeia Rodoviaria", "Descricao", "1", "Transporte Rodoviario", "TO", "RODOVIARIO", "150.5", "20.0", "Camiao", "DIESEL", "0.85", "0.2", "0", "0", "WTT", "0.6"
         };
 
         camposHOValidos = new String[]{
-            "2", "Hub Principal", "500.0", "1.1",
-            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+            "1", "Cadeia Rodoviaria", "Descricao", "2", "Hub Principal", "HO", "NENHUM", "0", "0", "NENHUM", "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
         };
 
         camposFatorValidos = new String[]{
-            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+            "1", "Cadeia Rodoviaria", "Descricao", "3", "Fator Eletrico", "WTT", "NENHUM", "0", "0", "NENHUM", "ELETRICIDADE", "1", "0", "0", "0", "WTT", "0.6"
         };
 
         dadosCadeiaValidos = Arrays.asList(
@@ -63,7 +61,8 @@ public class ParserTest {
     }
 
     private String montarLinha(String tipo, String... campos) {
-        return tipo + ";" + String.join(";", campos);
+        // O tipo já está incluído nos campos, não precisa prefixar
+        return String.join(";", campos);
     }
 
     /**
@@ -152,7 +151,7 @@ public class ParserTest {
     @Test
     public void TC038_parseTO_arrayValido_idCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O id do TO não corresponde ao esperado", 1, to.getId());
+        assertEquals("O id do TO não corresponde ao esperado", "1", to.getId());
     }
 
     @Test
@@ -222,7 +221,7 @@ public class ParserTest {
     @Test
     public void TC041_parseHO_arrayValido_idCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O id do HO não corresponde ao esperado", 2, ho.getId());
+        assertEquals("O id do HO não corresponde ao esperado", "2", ho.getId());
     }
 
     @Test
@@ -246,14 +245,14 @@ public class ParserTest {
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoNaoNulo() {
         HO ho = parser.parseHO(camposHOValidos);
-        boolean fatoresValidos = ho.getFatorEmissao() != null && !ho.getFatorEmissao().isEmpty();
-        assertTrue("A lista de fatores de emissão deve conter elementos", fatoresValidos);
+        boolean fatoresValidos = ho.getFatorEmissao() != null;
+        assertTrue("O fator de emissão deve estar presente", fatoresValidos);
     }
 
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoValorCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().get(0).getValor());
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().getValor());
     }
 
     /**

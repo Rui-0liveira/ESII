@@ -37,11 +37,11 @@ public class CalculadoraTest {
 
         TO to = new TO();
         to.setDistancia(5d);
-        to.setFatoresEmissao(Arrays.asList(new FatorEmissao(1, null, 2d)));
+        to.setFatoresEmissao(Arrays.asList(new FatorEmissao(TipoFatorEmissaoEnum.WTT, 2d)));
 
         HO ho = new HO();
         ho.setConsumoEnergia(10d);
-        ho.setFatorEmissao(Arrays.asList(new FatorEmissao(2, TipoFatorEmissaoEnum.WTT, 5d)));
+        ho.setFatorEmissao(new FatorEmissao(TipoFatorEmissaoEnum.WTT, 5d));
 
         List<TCE> elementos = new LinkedList<>();
         elementos.add(to);
@@ -91,7 +91,7 @@ public class CalculadoraTest {
     public void TC005_calcularEmissaoTOValido() {
         TO to = new TO();
         to.setDistancia(100.0);
-        FatorEmissao fator = new FatorEmissao(1, null, 1.2);
+        FatorEmissao fator = new FatorEmissao(TipoFatorEmissaoEnum.WTT, 1.2);
         to.setFatoresEmissao(Arrays.asList(fator));
 
         Double resultado = calc.calcularEmissoesTO(to);
@@ -130,10 +130,8 @@ public class CalculadoraTest {
     @Test
     public void TC008_calcularEmissaoHOValido() {
         HO ho = new HO();
-        List<FatorEmissao> fatoresEmissao = new LinkedList<FatorEmissao>();
-        FatorEmissao fator = new FatorEmissao(1, null, 1.2);
-        fatoresEmissao.add(fator);
-        ho.setFatorEmissao(fatoresEmissao);
+        FatorEmissao fator = new FatorEmissao(TipoFatorEmissaoEnum.WTT, 1.2);
+        ho.setFatorEmissao(fator);
 
         Double resultado = calc.calcularEmissoesHO(ho);
 
@@ -147,10 +145,8 @@ public class CalculadoraTest {
     @Test(expected = IllegalArgumentException.class)
     public void TC009_calcularEmissaoHOListaVazia() {
         HO ho = new HO();
-        FatorEmissao fatorEmissao = new FatorEmissao(); 
-        List<FatorEmissao> fatoresEmissao = new LinkedList<>();
-        fatoresEmissao.add(fatorEmissao);
-        ho.setFatorEmissao(fatoresEmissao);
+        FatorEmissao fatorEmissao = new FatorEmissao();
+        ho.setFatorEmissao(fatorEmissao);
         calc.calcularEmissoesHO(ho);
     }
 
@@ -161,7 +157,7 @@ public class CalculadoraTest {
     @Test(expected = NullPointerException.class)
     public void TC010_calcularEmissaoHOListaNula() {
         HO ho = new HO();
-        List<FatorEmissao> fatorEmissao = null; 
+        FatorEmissao fatorEmissao = null;
         ho.setFatorEmissao(fatorEmissao);
         calc.calcularEmissoesHO(ho);
     }
@@ -304,7 +300,7 @@ public class CalculadoraTest {
     public void TC023_calcularAtividadeTOValido() {
         TO to = new TO();
         List<FatorEmissao> fatoresEmissao = new LinkedList<>();
-        FatorEmissao fator = new FatorEmissao(0, TipoFatorEmissaoEnum.WTT, 900d);
+        FatorEmissao fator = new FatorEmissao(TipoFatorEmissaoEnum.WTT, 900d);
         fatoresEmissao.add(fator);
         to.setFatoresEmissao(fatoresEmissao);
         Double resultado = calc.calcularAtividadeTO(to);
@@ -342,8 +338,8 @@ public class CalculadoraTest {
     @Test
     public void TC026_calcularAtividadeHOValido() {
         HO ho = new HO();
-        FatorEmissao fator = new FatorEmissao(0, TipoFatorEmissaoEnum.WTT, 900d);
-        ho.setFatorEmissao(Arrays.asList(fator));
+        FatorEmissao fator = new FatorEmissao(TipoFatorEmissaoEnum.WTT, 900d);
+        ho.setFatorEmissao(fator);
         Double resultado = calc.calcularAtividadeHO(ho);
         Assert.assertEquals("Valor da atividade HO válido", 900d, resultado,0.001); 
     }
@@ -355,10 +351,8 @@ public class CalculadoraTest {
     @Test(expected = IllegalArgumentException.class)
     public void TC027_calcularAtividadeHOInvalidoFatorVazia() {
         HO ho = new HO();
-        FatorEmissao fatoresEmissao = new FatorEmissao();
-        List<FatorEmissao> lista = new LinkedList<>();
-        lista.add(fatoresEmissao);
-        ho.setFatorEmissao(lista);
+        FatorEmissao fatorEmissao = new FatorEmissao();
+        ho.setFatorEmissao(fatorEmissao);
         calc.calcularAtividadeHO(ho);
     }
 
@@ -369,7 +363,7 @@ public class CalculadoraTest {
     @Test(expected = IllegalArgumentException.class)
     public void TC028_calcularAtividadeHOInvalidoFatorNulo() {
         HO ho = new HO();
-        List<FatorEmissao> fatorEmissao = null;
+        FatorEmissao fatorEmissao = null;
         ho.setFatorEmissao(fatorEmissao);
         calc.calcularAtividadeHO(ho);
     }

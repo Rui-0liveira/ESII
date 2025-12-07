@@ -20,7 +20,7 @@ public class HO extends TCE {
     /**
      *  Fator de emissão do hub
      */
-    private List<FatorEmissao> fatorEmissao;
+    private FatorEmissao fatorEmissao;
 
     /**
      *  Método construtor da classe operação de um hub
@@ -35,7 +35,7 @@ public class HO extends TCE {
      * @param consumoEnergia consumo de energia durante a operação do hub
      * @param fatorProdutividade fator de produtividade do hub
      */
-    public HO(int id, String nome, Double consumoEnergia, Double fatorProdutividade) {
+    public HO(String id, String nome, Double consumoEnergia, Double fatorProdutividade) {
         super(id, nome);
         this.consumoEnergia = consumoEnergia;
         this.fatorProdutividade = fatorProdutividade;
@@ -72,14 +72,16 @@ public class HO extends TCE {
     /**
      * @return fator de emissão selecionado para o HO.
      */
-    public List<FatorEmissao> getFatorEmissao() {
+    @Override
+    public FatorEmissao getFatorEmissao() {
         return fatorEmissao;
     }
 
     /**
      * @param fatorEmissao fator de emissão associado ao consumo energético.
      */
-    public void setFatorEmissao(List<FatorEmissao> fatorEmissao) {
+    @Override
+    public void setFatorEmissao(FatorEmissao fatorEmissao) {
         this.fatorEmissao = fatorEmissao;
     }
 

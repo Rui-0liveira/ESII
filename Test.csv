@@ -1,0 +1,5 @@
+TCId;TCNome;TCDescricao;idTCE;nomeTCE;tipoTCE;modoTransporte;distancia;carga;tipoVeiculo;tipoCombustivel;fatorCarga;fatorRetornoVazio;consumoEnergia;fatorProdutividade;fatorTipo;fatorValor
+001;Transporte Rodoviário Portugal-Espanha;Entrega internacional;001;Camiao Euro6;TO;RODOVIARIO;350;20000;CAMIAO_TIR;DIESEL;0.85;0.10;32;1.0;WTT;0.45
+001;Transporte Rodoviário Portugal-Espanha;Entrega internacional;001;Camiao Euro6;TO;RODOVIARIO;350;20000;CAMIAO_TIR;DIESEL;0.85;0.10;32;1.0;TTW;2.10
+001;Hub Logístico Madrid;Operações de carga/descarga;02;Hub Madrid;HO;NENHUM;0;0;NENHUM;ELETRICIDADE;1;0;150;0.6;ENERGIA;0.12
+001;Transporte Marítimo Porto→Roterdão;Contentores;003;Navio Porta-Contentores;TO;MARITIMO;1800;1000000;NAVIO;GASOLINA;0.95;0.05;210;1.8;TTW;3.5

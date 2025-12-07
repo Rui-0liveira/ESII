@@ -11,6 +11,7 @@ public class FatorEmissao {
      * Identificador único de um fator de emissão
      */
     private int id;
+    private static int nextId = 1;
 
     /**
      * Tipo do fator de emissão
@@ -36,6 +37,7 @@ public class FatorEmissao {
      * Método contrutor da classe FatorEmissão
      */
     public FatorEmissao() {
+        this.id = nextId++;
     }
 
     /**
@@ -44,8 +46,8 @@ public class FatorEmissao {
      * @param tipo tipo de fator de emissão
      * @param valor valor do fator de emissão
      */
-    public FatorEmissao(int id, TipoFatorEmissaoEnum tipo, Double valor) {
-        this.id = id;
+    public FatorEmissao(TipoFatorEmissaoEnum tipo, Double valor) {
+        this.id = nextId++;
         this.tipo = tipo;
         this.valor = valor;
     }
@@ -53,8 +55,8 @@ public class FatorEmissao {
     /**
      * Construtor que preserva nome e combustível/energia (usado pelo Parser)
      */
-    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
-        this.id = id;
+    public FatorEmissao(String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+        this.id = nextId++;
         this.nome = nome;
         this.tipo = tipo;
         this.combustivelOuEnergia = combustivelOuEnergia;
@@ -68,12 +70,8 @@ public class FatorEmissao {
         return id;
     }
 
-    /**
-     * @param id novo identificador interno.
-     */
-    public void setId(int id) {
-        this.id = id;
-    }
+    // O id é gerado automaticamente, não deve ser alterado externamente
+    // public void setId(int id) { this.id = id; }
 
     public TipoFatorEmissaoEnum getTipo() {
         return tipo;

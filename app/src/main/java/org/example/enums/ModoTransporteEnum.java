@@ -8,20 +8,20 @@ public enum ModoTransporteEnum {
     /**
      * Tipo de transporte por meio terrestre mais propriamente na por estrada
      */
-    ROAD,
+    RODOVIARIO,
 
     /**
      * Tipo de transporte por meio terreste mais especificamente por carris
      */
-    RAIL,
+    FERROVIARIO,
 
     /**
      * Tipo de transporte por meio aquático
      */
-    SEA,
+    MARITIMO,
 
     /**
      * Tipo de transporte por meio aério
      */
-    AIR;
+    AEREO;
 }
