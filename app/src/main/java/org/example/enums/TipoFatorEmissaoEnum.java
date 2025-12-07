@@ -18,7 +18,7 @@ public enum TipoFatorEmissaoEnum {
     /**
      * Emissões da cadeia de transporte ;
      */
-    WTW
+    WTW,
 
     /**
      * Emissões provenientes do consumo de eletricidade pelos Hubs;
