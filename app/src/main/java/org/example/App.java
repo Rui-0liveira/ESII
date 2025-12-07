@@ -47,12 +47,13 @@ public class App {
         try {
             Importer importer = new Importer(new Parser());
             TC cadeia = importer.loadData(filePath);
-            if (LOG.isLoggable(Level.INFO)) {
-                LOG.info("Importação e cálculos realizados com sucesso! Elementos da cadeia:");
-                cadeia.getElementos().forEach(e -> LOG.info(e.toString()));
-            }
+            org.example.services.Exporter exporter = new org.example.services.Exporter();
+            exporter.gerarRelatorioPorElemento(cadeia);
+            exporter.gerarRelatorioPorTipoDeElemento(cadeia);
+            exporter.gerarRelatorioPorCaracteristicas(cadeia);
+            exporter.gerarRelatorioGateToDate(cadeia);
         } catch (Exception e) {
-            LOG.log(Level.SEVERE, "Erro ao importar ou calcular", e);
+            LOG.log(Level.SEVERE, "Erro ao importar ou exportar", e);
         }
     }
 

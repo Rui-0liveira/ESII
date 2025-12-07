@@ -591,7 +591,7 @@ public class Exporter implements IExporter {
                 if (!cadeiaTransporte.getElementos().isEmpty()) {
                     for (TCE elemento : cadeiaTransporte.getElementos()) {
                         String tipo = elemento.getClass().getSimpleName();
-                        int id = elemento.getId();
+                        String id = elemento.getId();
                         String nome = elemento.getNome();
                         
                         try {
@@ -609,16 +609,16 @@ public class Exporter implements IExporter {
                             }
                             
                             if (emissao != null) {
-                                writer.printf("%s,%d,%s,%.2f%n", tipo, id, nome, emissao);
+                                writer.printf("%s,%s,%s,%.2f%n", tipo, id, nome, emissao);
                                 emissaoTotal += emissao;
                                 if (atividade != null) {
                                     atividadeTotal += atividade;
                                 }
                             } else {
-                                writer.printf("%s,%d,%s,N/A%n", tipo, id, nome);
+                                writer.printf("%s,%s,%s,N/A%n", tipo, id, nome);
                             }
                         } catch (Exception e) {
-                            writer.printf("%s,%d,%s,ERRO%n", tipo, id, nome);
+                            writer.printf("%s,%s,%s,ERRO%n", tipo, id, nome);
                         }
                     }
                 }
