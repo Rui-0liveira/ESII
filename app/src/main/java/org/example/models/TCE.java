@@ -3,6 +3,7 @@ package org.example.models;
 /**
  * Classe abstrata que representa elementos de uma cadeia de transporte.
  */
+
 public abstract class TCE {
     
     /**
@@ -58,6 +59,14 @@ public abstract class TCE {
     public void setNome(String nome) {
         this.nome = nome;
     }
+
+    /**
+     * Indica se o elemento está pronto para ser utilizado em cálculos
+     * (contratos concretos podem aplicar regras adicionais de validação).
+     *
+     * @return true se o elemento estiver consistente
+     */
+    public abstract boolean isValido();
 
     @Override
     public String toString() {
