@@ -12,6 +12,8 @@ before_script:
   - echo "Start Automated Build"
   - export GRADLE_USER_HOME=`pwd`/.gradle
   - chmod +x ./gradlew 
+  - git remote set-url "http://${CI_JOB_TOKEN}@gitlab.estg.ipp.pt/esii2025_s/esii_2025.git"
+  - git fetch --all 
 
 cache: 
   paths:
