@@ -32,7 +32,7 @@ build:
 test_black_box: 
   stage: test
   tags:
-    - docker-runner
+    - docker-runner-grupo-s
   script:
     - ./gradlew test
   artifacts: 
