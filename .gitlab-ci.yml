@@ -1,4 +1,4 @@
-image: gradle:7.5.0-jdk11-alpine
+image: gradle:9.2-jdk21
 
 stages:
   - build
@@ -23,7 +23,7 @@ build:
   script:
     - ./gradlew assemble 
   tags:
-    - docker-runner
+    - docker-runner-grupo-s
   artifacts: 
     paths:
       - build/libs/*.jar 
@@ -42,7 +42,7 @@ test_black_box:
 test_white_box: 
   stage: test
   tags:
-    - docker-runner
+    - docker-runner-grupo-s
   script:
     - ./gradlew jacocoTestReport
   artifacts: 
@@ -52,7 +52,7 @@ test_white_box:
 code-smell:
   stage: code-smell
   tags:
-    - docker-runner
+    - docker-runner-grupo-s
   script:
     - ./gradlew pmdMain pmdTest
   artifacts:
