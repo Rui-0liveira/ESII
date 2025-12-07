@@ -192,6 +192,11 @@ public class TO extends TCE {
     }
 
     @Override
+    public boolean isValido() {
+        return nome != null && !nome.isEmpty();
+    }
+
+    @Override
     public String toString() {
         return "TO{" +
                 "id=" + id +

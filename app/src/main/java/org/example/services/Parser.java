@@ -21,17 +21,17 @@ public class Parser implements IParser {
     }
 
     @Override
-    public TO parseTO(String[] campos) throws IllegalArgumentException, NullPointerException {
+    public TO parseTO(String... campos) throws IllegalArgumentException, NullPointerException {
         throw new UnsupportedOperationException("Unimplemented method 'parseTO'");
     }
 
     @Override
-    public HO parseHO(String[] campos) throws IllegalArgumentException, NullPointerException {
+    public HO parseHO(String... campos) throws IllegalArgumentException, NullPointerException {
         throw new UnsupportedOperationException("Unimplemented method 'parseHO'");
     }
 
     @Override
-    public FatorEmissao parseFator(String[] campos) throws IllegalArgumentException, NullPointerException {
+    public FatorEmissao parseFator(String... campos) throws IllegalArgumentException, NullPointerException {
         throw new UnsupportedOperationException("Unimplemented method 'parseFator'");
     }
 }

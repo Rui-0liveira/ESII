@@ -41,7 +41,7 @@ public interface IParser {
      * @throws IllegalArgumentException caso os campos sejam insuficientes ou inválidos
      * @throws NullPointerException caso o array seja nulo
      */
-    TO parseTO(String[] campos) throws IllegalArgumentException, NullPointerException;
+    TO parseTO(String... campos) throws IllegalArgumentException, NullPointerException;
 
     /**
      * Método responsável por interpretar os campos de um hub operacional (HO).
@@ -51,7 +51,7 @@ public interface IParser {
      * @throws IllegalArgumentException caso os campos sejam insuficientes ou inválidos
      * @throws NullPointerException caso o array seja nulo
      */
-    HO parseHO(String[] campos) throws IllegalArgumentException, NullPointerException;
+    HO parseHO(String... campos) throws IllegalArgumentException, NullPointerException;
 
     /**
      * Método responsável por interpretar os campos de um fator de emissão.
@@ -61,5 +61,5 @@ public interface IParser {
      * @throws IllegalArgumentException caso os campos sejam insuficientes ou inválidos
      * @throws NullPointerException caso o array seja nulo
      */
-    FatorEmissao parseFator(String[] campos) throws IllegalArgumentException, NullPointerException;
+    FatorEmissao parseFator(String... campos) throws IllegalArgumentException, NullPointerException;
 }
