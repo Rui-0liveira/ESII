@@ -23,5 +23,5 @@ public enum TipoFatorEmissaoEnum {
     /**
      * Emissões provenientes do consumo de eletricidade pelos Hubs;
      */
-    Energia;
+    ENERGIA;
 }

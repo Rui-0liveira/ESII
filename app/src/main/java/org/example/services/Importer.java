@@ -2,6 +2,7 @@ package org.example.services;
 
 import org.example.interfaces.IImporter;
 import org.example.interfaces.IParser;
+import org.example.models.TC;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +16,7 @@ import java.util.stream.Collectors;
 public class Importer implements IImporter {
     private static final String CSV_EXTENSION = ".csv";
     private static final long TAMANHO_MAXIMO_BYTES = 10 * 1024 * 1024L;
-    private static final String HEADER_PREFIXO = "tipo";
+    private static final String HEADER_PREFIXO = "tcid";
     private static final int HEADER_MIN_COLUNAS = 5;
     private static final String EOF_LITERAL = "EOF";
     private static final String DELIMITADOR = ";";
@@ -30,7 +31,7 @@ public class Importer implements IImporter {
     }
 
     @Override
-    public void loadData(String filePath) throws IllegalArgumentException, NullPointerException {
+    public TC loadData(String filePath) throws IllegalArgumentException, NullPointerException {
         if (filePath == null) {
             throw new NullPointerException("O caminho do ficheiro não pode ser nulo.");
         }
@@ -71,6 +72,11 @@ public class Importer implements IImporter {
 
         String nomeCadeia = extrairNomeCadeia(path.getFileName().toString());
         parser.parse(dados, nomeCadeia);
+        try {
+            return parser.parseCadeia(dados, nomeCadeia);
+        } catch (UnsupportedOperationException ex) {
+            return null;
+        }
     }
 
     private String extrairNomeCadeia(String fileName) {
@@ -106,7 +112,7 @@ public class Importer implements IImporter {
 
         String headerNormalizado = header.trim().toLowerCase(Locale.ROOT);
         if (!headerNormalizado.startsWith(HEADER_PREFIXO)) {
-            throw new IllegalArgumentException("Header inválido ou inexistente.");
+            throw new IllegalArgumentException("Header inválido ou inexistente. Esperado: TCId;TCNome;TCDescricao;idTCE;nomeTCE;tipoTCE;...");
         }
 
         String[] colunas = header.split(DELIMITADOR);

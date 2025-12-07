@@ -19,6 +19,9 @@ import static org.junit.Assert.*;
  */
 public class ParserTest {
 
+    private static final String NOME_CADEIA = "Cadeia Rodoviaria";
+    private static final String VALOR_NENHUM = "NENHUM";
+
     private Parser parser;
     private List<String> dadosCadeiaValidos;
     private String nomeCadeiaValido;
@@ -32,38 +35,28 @@ public class ParserTest {
     @Before
     public void setUp() {
         parser = new Parser();
-        nomeCadeiaValido = "Cadeia Rodoviaria";
+        nomeCadeiaValido = NOME_CADEIA;
 
         camposTOValidos = new String[]{
-            "1", "Transporte Rodoviario", "ROAD", "150.5", "20.0",
-            "Camiao", "DIESEL", "0.85", "0.2"
+            "1", NOME_CADEIA, "Descricao", "1", "Transporte Rodoviario", "TO", "RODOVIARIO", "150.5", "20.0", "Camiao", "DIESEL", "0.85", "0.2", "0", "0", "WTT", "0.6"
         };
 
         camposHOValidos = new String[]{
-            "2", "Hub Principal", "500.0", "1.1",
-            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+            "1", NOME_CADEIA, "Descricao", "2", "Hub Principal", "HO", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
         };
 
         camposFatorValidos = new String[]{
-            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+            "1", NOME_CADEIA, "Descricao", "3", "Fator Eletrico", "WTT", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "0", "0", "WTT", "0.6"
         };
 
         dadosCadeiaValidos = Arrays.asList(
-            montarLinha("TO", camposTOValidos),
-            montarLinha("HO", camposHOValidos),
-            montarLinha("TO",
-                "3", "Transporte Maritimo", "SEA", "980.0", "200.0",
-                "Navio", "GASOLINE", "0.75", "0.05"
-            ),
-            montarLinha("HO",
-                "4", "Hub Secundario", "800.0", "1.2",
-                "4", "Fator Diesel", "TTW", "Diesel", "0.3"
-            )
+            montarLinha(camposTOValidos),
+            montarLinha(camposHOValidos)
         );
     }
 
-    private String montarLinha(String tipo, String... campos) {
-        return tipo + ";" + String.join(";", campos);
+    private String montarLinha(String... campos) {
+        return String.join(";", campos);
     }
 
     /**
@@ -85,7 +78,7 @@ public class ParserTest {
     @Test
     public void TC034_parseCadeia_dadosValidos_numeroElementos() {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertEquals("A cadeia deve conter 4 elementos", 4, cadeia.getElementos().size());
+        assertEquals("A cadeia deve conter 2 elementos", 2, cadeia.getElementos().size());
     }
 
     @Test
@@ -98,18 +91,6 @@ public class ParserTest {
     public void TC034_parseCadeia_dadosValidos_segundoElementoHO() {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
         assertTrue("O segundo elemento da cadeia deve ser um HO", cadeia.getElementos().get(1) instanceof HO);
-    }
-
-    @Test
-    public void TC034_parseCadeia_dadosValidos_terceiroElementoTO() {
-        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertTrue("O terceiro elemento da cadeia deve ser um TO", cadeia.getElementos().get(2) instanceof TO);
-    }
-
-    @Test
-    public void TC034_parseCadeia_dadosValidos_quartoElementoHO() {
-        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertTrue("O quarto elemento da cadeia deve ser um HO", cadeia.getElementos().get(3) instanceof HO);
     }
 
     /**
@@ -152,7 +133,7 @@ public class ParserTest {
     @Test
     public void TC038_parseTO_arrayValido_idCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O id do TO não corresponde ao esperado", 1, to.getId());
+        assertEquals("O id do TO não corresponde ao esperado", "1", to.getId());
     }
 
     @Test
@@ -197,7 +178,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC039_parseTO_arrayIncompleto() {
-        parser.parseTO(new String[]{"1", "TO invalido"});
+        parser.parseTO("1", "TO invalido");
     }
 
     /**
@@ -222,7 +203,7 @@ public class ParserTest {
     @Test
     public void TC041_parseHO_arrayValido_idCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O id do HO não corresponde ao esperado", 2, ho.getId());
+        assertEquals("O id do HO não corresponde ao esperado", "2", ho.getId());
     }
 
     @Test
@@ -246,14 +227,14 @@ public class ParserTest {
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoNaoNulo() {
         HO ho = parser.parseHO(camposHOValidos);
-        boolean fatoresValidos = ho.getFatorEmissao() != null && !ho.getFatorEmissao().isEmpty();
-        assertTrue("A lista de fatores de emissão deve conter elementos", fatoresValidos);
+        boolean fatoresValidos = ho.getFatorEmissao() != null;
+        assertTrue("O fator de emissão deve estar presente", fatoresValidos);
     }
 
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoValorCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().get(0).getValor());
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().getValor());
     }
 
     /**
@@ -262,7 +243,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC042_parseHO_arrayIncompleto() {
-        parser.parseHO(new String[]{"2", "HO invalido", "100.0"});
+        parser.parseHO("2", "HO invalido", "100.0");
     }
 
     /**
@@ -302,7 +283,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC045_parseFator_arrayIncompleto() {
-        parser.parseFator(new String[]{"3", "Fator incompleto"});
+        parser.parseFator("3", "Fator incompleto");
     }
 
     /**

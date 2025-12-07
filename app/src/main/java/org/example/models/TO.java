@@ -67,7 +67,7 @@ public class TO extends TCE {
      * @param fatorCarga fator de carga utilizado
      * @param fatorRetornoVazio
      */
-    public TO(int id, String nome, ModoTransporteEnum modoTransporte, Double distancia, Double carga, 
+    public TO(String id, String nome, ModoTransporteEnum modoTransporte, Double distancia, Double carga, 
               String tipoVeiculo, TipoCombustivelEnum tipoCombustivel, Double fatorCarga, Double fatorRetornoVazio) {
         super(id, nome);
         this.modoTransporte = modoTransporte;
@@ -178,14 +178,14 @@ public class TO extends TCE {
     }
 
     /**
-     * @return fatores de emissão aplicáveis ao transporte.
+     * @return lista de fatores de emissão aplicáveis ao transporte.
      */
     public List<FatorEmissao> getFatoresEmissao() {
         return fatoresEmissao;
     }
 
     /**
-     * @param fatoresEmissao fatores de emissão associados ao TO.
+     * @param fatoresEmissao lista de fatores de emissão associados ao TO.
      */
     public void setFatoresEmissao(List<FatorEmissao> fatoresEmissao) {
         this.fatoresEmissao = fatoresEmissao;
@@ -199,16 +199,16 @@ public class TO extends TCE {
     @Override
     public String toString() {
         return "TO{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", modoTransporte=" + modoTransporte +
-                ", distancia=" + distancia +
-                ", carga=" + carga +
-                ", tipoVeiculo='" + tipoVeiculo + '\'' +
-                ", tipoCombustivel=" + tipoCombustivel +
-                ", fatorCarga=" + fatorCarga +
-                ", fatorRetornoVazio=" + fatorRetornoVazio +
-                ", fatoresEmissao=" + fatoresEmissao +
-                '}';
+            "id=" + id +
+            ", nome='" + nome + '\'' +
+            ", modoTransporte=" + modoTransporte +
+            ", distancia=" + distancia +
+            ", carga=" + carga +
+            ", tipoVeiculo='" + tipoVeiculo + '\'' +
+            ", tipoCombustivel=" + tipoCombustivel +
+            ", fatorCarga=" + fatorCarga +
+            ", fatorRetornoVazio=" + fatorRetornoVazio +
+            ", fatoresEmissao=" + fatoresEmissao +
+            '}';
     }
 }

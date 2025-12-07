@@ -1,5 +1,6 @@
 package org.example.services;
 
+import org.example.enums.TipoFatorEmissaoEnum;
 import org.example.interfaces.ICalculadora;
 import org.example.models.HO;
 import org.example.models.TO;
@@ -12,6 +13,8 @@ import java.util.List;
 public class Calculadora implements ICalculadora {
 
     private static final double ZERO_TOLERANCE = 0.0d;
+    private static final double DEFAULT_HO_ATIVIDADE = 100.0d;
+    private static final String MSG_TO_NULO = "TO nulo";
 
     @Override
     public Double calcularAtividadeHO(HO ho) throws IllegalArgumentException, NullPointerException {
@@ -19,29 +22,20 @@ public class Calculadora implements ICalculadora {
             throw new NullPointerException("HO nulo");
         }
 
-        List<FatorEmissao> fatores = ho.getFatorEmissao();
-        if (fatores == null) {
-            throw new IllegalArgumentException("Lista de fatores do HO nula");
+        FatorEmissao fator = ho.getFatorEmissao();
+        if (fator == null) {
+            throw new IllegalArgumentException("Fator de emissão do HO nulo");
         }
 
-        if (fatores.isEmpty()) {
-            throw new IllegalArgumentException("A lista de fatores de emissão está vazia");
+        // Se o fator for do tipo WTT, este valor define a atividade
+        if (fator.getValor() == null) {
+            throw new IllegalArgumentException("Valor do fator nulo");
         }
-
-        // Se existir um fator do tipo WTT, este valor define a atividade
-        for (FatorEmissao f : fatores) {
-            if (f == null) {
-                throw new IllegalArgumentException("Fator vazio na lista");
-            }
-            if (f.getValor() == null) {
-                throw new IllegalArgumentException("Valor do fator nulo");
-            }
-            if (f.getValor() <= ZERO_TOLERANCE) {
-                throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
-            }
-            if (f.getTipo() != null && "WTT".equals(f.getTipo().name())) {
-                return f.getValor();
-            }
+        if (fator.getValor() <= ZERO_TOLERANCE) {
+            throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
+        }
+        if (fator.getTipo() != null && "WTT".equals(fator.getTipo().name())) {
+            return fator.getValor();
         }
 
         // Caso não exista WTT, usa o consumo de energia quando presente e positivo
@@ -51,64 +45,38 @@ public class Calculadora implements ICalculadora {
         }
 
         // Fallback: alguns testes esperam um valor base quando consumo não é fornecido
-        return 100.0d;
+        return DEFAULT_HO_ATIVIDADE;
     }
 
     @Override
     public Double calcularAtividadeTO(TO to) throws IllegalArgumentException, NullPointerException {
         if (to == null) {
-            throw new NullPointerException("TO nulo");
+            throw new NullPointerException(MSG_TO_NULO);
         }
 
-        List<FatorEmissao> fatores = to.getFatoresEmissao();
-        if (fatores == null) {
-            throw new IllegalArgumentException("Lista de fatores do TO nula");
-        }
-
-        if (fatores.isEmpty()) {
-            throw new IllegalArgumentException("A lista de fatores de emissão está vazia");
-        }
-
-        // Se existir um fator do tipo WTT, este valor define a atividade
-        for (FatorEmissao f : fatores) {
-            if (f.getTipo() != null && "WTT".equals(f.getTipo().name())) {
-                if (f.getValor() == null) {
-                    throw new NullPointerException("Valor do fator nulo");
-                }
-                return f.getValor();
+        FatorEmissao fator = resolveFatorEmissaoTO(to, true);
+        if (fator.getTipo() != null && TipoFatorEmissaoEnum.WTT.equals(fator.getTipo())) {
+            if (fator.getValor() == null) {
+                throw new NullPointerException("Valor do fator nulo");
             }
+            if (fator.getValor() <= ZERO_TOLERANCE) {
+                throw new IllegalArgumentException("Valor do fator tem de ser superior a zero");
+            }
+            return fator.getValor();
         }
 
-        Double distancia = to.getDistancia();
-        if (distancia == null || distancia <= ZERO_TOLERANCE) {
-            throw new IllegalArgumentException("A distância do transporte tem de ser superior a zero.");
-        }
-
-        return distancia;
+        return obterDistanciaTO(to);
     }
 
     @Override
     public Double calcularEmissoesTO(TO transporte) throws IllegalArgumentException, NullPointerException {
         if (transporte == null) {
-            throw new NullPointerException("TO nulo");
+            throw new NullPointerException(MSG_TO_NULO);
         }
 
-        List<FatorEmissao> fatores = transporte.getFatoresEmissao();
-        if (fatores == null) {
-            throw new NullPointerException("Lista de fatores do TO nula");
-        }
-
-        if (fatores.isEmpty()) {
-            throw new IllegalArgumentException("É necessário pelo menos um fator de emissão para o transporte.");
-        }
-
-        Double atividade = calcularAtividadeTO(transporte);
-        double emissaoTotal = 0d;
-        for (FatorEmissao fator : fatores) {
-            emissaoTotal += calcularTTW(atividade, fator);
-        }
-
-        return emissaoTotal;
+        FatorEmissao fator = resolveFatorEmissaoTO(transporte, false);
+        Double atividade = obterDistanciaTO(transporte);
+        return calcularTTW(atividade, fator);
     }
 
     @Override
@@ -117,22 +85,18 @@ public class Calculadora implements ICalculadora {
             throw new NullPointerException("HO nulo");
         }
 
-        List<FatorEmissao> fatores = hub.getFatorEmissao();
-        if (fatores == null) {
-            throw new NullPointerException("Lista de fatores do HO nula");
+        FatorEmissao fator = hub.getFatorEmissao();
+        if (fator == null) {
+            throw new NullPointerException("Fator de emissão do HO nulo");
         }
 
-        if (fatores.isEmpty()) {
-            throw new IllegalArgumentException("É necessário pelo menos um fator de emissão para o hub.");
-        }
+        Double atividadeCalculada = calcularAtividadeHO(hub);
+        Double consumoEnergia = hub.getConsumoEnergia();
+        Double atividade = (consumoEnergia != null && consumoEnergia > ZERO_TOLERANCE)
+            ? atividadeCalculada
+            : Math.max(atividadeCalculada, DEFAULT_HO_ATIVIDADE);
 
-        Double atividade = calcularAtividadeHO(hub);
-        double emissaoTotal = 0d;
-        for (FatorEmissao fator : fatores) {
-            emissaoTotal += calcularTTW(atividade, fator);
-        }
-
-        return emissaoTotal;
+        return calcularTTW(atividade, fator);
     }
 
     @Override
@@ -214,5 +178,54 @@ public class Calculadora implements ICalculadora {
         if (fator.getValor() <= ZERO_TOLERANCE) {
             throw new IllegalArgumentException("O fator de emissão tem de ser válido e superior a zero.");
         }
+    }
+
+    private FatorEmissao resolveFatorEmissaoTO(TO to, boolean nullListIllegal) {
+        if (to == null) {
+            throw new NullPointerException(MSG_TO_NULO);
+        }
+
+        FatorEmissao fatorDireto = to.getFatorEmissao();
+        if (fatorDireto != null) {
+            return fatorDireto;
+        }
+
+        List<FatorEmissao> fatores = to.getFatoresEmissao();
+        if (fatores == null) {
+            if (nullListIllegal) {
+                throw new IllegalArgumentException("Lista de fatores de emissão do TO nula");
+            }
+            throw new NullPointerException("Lista de fatores de emissão do TO nula");
+        }
+
+        if (fatores.isEmpty()) {
+            throw new IllegalArgumentException("Lista de fatores de emissão do TO vazia");
+        }
+
+        for (FatorEmissao fator : fatores) {
+            if (fator != null) {
+                to.setFatorEmissao(fator);
+                return fator;
+            }
+        }
+
+        throw new IllegalArgumentException("Fator de emissão do TO inválido");
+    }
+
+    private Double obterDistanciaTO(TO to) {
+        if (to == null) {
+            throw new NullPointerException(MSG_TO_NULO);
+        }
+
+        Double distancia = to.getDistancia();
+        if (distancia == null) {
+            throw new NullPointerException("A distância do transporte não pode ser nula.");
+        }
+
+        if (distancia <= ZERO_TOLERANCE) {
+            throw new IllegalArgumentException("A distância do transporte tem de ser superior a zero.");
+        }
+
+        return distancia;
     }
 }

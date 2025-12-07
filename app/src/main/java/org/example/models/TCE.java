@@ -5,11 +5,28 @@ package org.example.models;
  */
 
 public abstract class TCE {
+        /**
+         * Fator de emissão associado ao elemento da cadeia de transporte.
+         */
+        protected FatorEmissao fatorEmissao;
+        /**
+         * @return fator de emissão associado.
+         */
+        public FatorEmissao getFatorEmissao() {
+            return fatorEmissao;
+        }
+
+        /**
+         * @param fatorEmissao fator de emissão a associar.
+         */
+        public void setFatorEmissao(FatorEmissao fatorEmissao) {
+            this.fatorEmissao = fatorEmissao;
+        }
     
     /**
      * Identificador único do elemento da cadeia de transporte.
      */
-    protected int id;
+    protected String id;
 
     /**
      * Nome do elemento da cadeia de transporte.
@@ -19,15 +36,14 @@ public abstract class TCE {
     /**
      * Método construtor da classe TCE.
      */
-    protected TCE() {
-    }
+    protected TCE() {}
 
     /**
      * Método construtor da classe TCE.
      * @param id identificador unico de elemento da cadeia de transporte
      * @param nome nome do elemento da cadeia de transporte
      */
-    protected TCE(int id, String nome) {
+    protected TCE(String id, String nome) {
         this.id = id;
         this.nome = nome;
     }
@@ -35,14 +51,14 @@ public abstract class TCE {
     /**
      * @return identificador único do TCE.
      */
-    public int getId() {
+    public String getId() {
         return id;
     }
 
     /**
      * @param id novo identificador do TCE.
      */
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -71,8 +87,9 @@ public abstract class TCE {
     @Override
     public String toString() {
         return "TCE{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                '}';
+            "id=" + id +
+            ", nome='" + nome + '\'' +
+            ", fatorEmissao=" + fatorEmissao +
+            '}';
     }
 }

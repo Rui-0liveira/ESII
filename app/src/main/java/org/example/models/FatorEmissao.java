@@ -1,5 +1,6 @@
 package org.example.models;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import org.example.enums.TipoFatorEmissaoEnum;
 
 /**
@@ -11,6 +12,7 @@ public class FatorEmissao {
      * Identificador único de um fator de emissão
      */
     private int id;
+    private static final AtomicInteger ID_SEQUENCE = new AtomicInteger(1);
 
     /**
      * Tipo do fator de emissão
@@ -36,6 +38,7 @@ public class FatorEmissao {
      * Método contrutor da classe FatorEmissão
      */
     public FatorEmissao() {
+        this.id = nextIdentifier();
     }
 
     /**
@@ -44,17 +47,27 @@ public class FatorEmissao {
      * @param tipo tipo de fator de emissão
      * @param valor valor do fator de emissão
      */
-    public FatorEmissao(int id, TipoFatorEmissaoEnum tipo, Double valor) {
-        this.id = id;
+    public FatorEmissao(TipoFatorEmissaoEnum tipo, Double valor) {
+        this.id = nextIdentifier();
         this.tipo = tipo;
         this.valor = valor;
     }
 
     /**
+     * Construtor que preserva o identificador proveniente das fontes de dados externas.
+     */
+    public FatorEmissao(int id, TipoFatorEmissaoEnum tipo, Double valor) {
+        this.id = id;
+        this.tipo = tipo;
+        this.valor = valor;
+        ensureSequenceBeyond(id);
+    }
+
+    /**
      * Construtor que preserva nome e combustível/energia (usado pelo Parser)
      */
-    public FatorEmissao(int id, String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
-        this.id = id;
+    public FatorEmissao(String nome, TipoFatorEmissaoEnum tipo, String combustivelOuEnergia, Double valor) {
+        this.id = nextIdentifier();
         this.nome = nome;
         this.tipo = tipo;
         this.combustivelOuEnergia = combustivelOuEnergia;
@@ -68,12 +81,8 @@ public class FatorEmissao {
         return id;
     }
 
-    /**
-     * @param id novo identificador interno.
-     */
-    public void setId(int id) {
-        this.id = id;
-    }
+    // O id é gerado automaticamente, não deve ser alterado externamente
+    // public void setId(int id) { this.id = id; }
 
     public TipoFatorEmissaoEnum getTipo() {
         return tipo;
@@ -113,4 +122,12 @@ public class FatorEmissao {
                 ", valor=" + valor +
                 '}';
     }
+
+        private static int nextIdentifier() {
+            return ID_SEQUENCE.getAndIncrement();
+        }
+
+        private static void ensureSequenceBeyond(int explicitId) {
+            ID_SEQUENCE.updateAndGet(current -> Math.max(current, explicitId + 1));
+        }
 }

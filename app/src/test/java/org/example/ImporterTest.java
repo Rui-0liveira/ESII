@@ -26,9 +26,12 @@ import static org.junit.Assert.*;
  */
 public class ImporterTest {
 
-    private static final String HEADER_VALIDO = "tipo;id;nome;descricao;extra";
-    private static final String LINHA_TO_VALIDA = "TO;1;Transporte;ROAD;150;20;Camiao;DIESEL;0.9;0.1";
-    private static final String LINHA_HO_VALIDA = "HO;2;Hub;500;1.2;3;Fator;WTT;Eletricidade;0.6";
+    // Header e linhas reais do CSV
+    private static final String HEADER_VALIDO = "TCId;TCNome;TCDescricao;idTCE;nomeTCE;tipoTCE;modoTransporte;distancia;carga;tipoVeiculo;tipoCombustivel;fatorCarga;fatorRetornoVazio;consumoEnergia;fatorProdutividade;fatorTipo;fatorValor";
+    private static final String LINHA_TO_VALIDA = "001;Transporte Rodoviário Portugal-Espanha;Entrega internacional;001;Camiao Euro6;TO;RODOVIARIO;350;20000;CAMIAO_TIR;DIESEL;0.85;0.10;32;1.0;WTT;0.45";
+    private static final String LINHA_TO_VALIDA2 = "001;Transporte Rodoviário Portugal-Espanha;Entrega internacional;001;Camiao Euro6;TO;RODOVIARIO;350;20000;CAMIAO_TIR;DIESEL;0.85;0.10;32;1.0;TTW;2.10";
+    private static final String LINHA_HO_VALIDA = "001;Hub Logístico Madrid;Operações de carga/descarga;02;Hub Madrid;HO;NENHUM;0;0;NENHUM;ELETRICIDADE;1;0;150;0.6;ENERGIA;0.12";
+    private static final String LINHA_TO_VALIDA3 = "001;Transporte Marítimo Porto→Roterdão;Contentores;003;Navio Porta-Contentores;TO;MARITIMO;1800;1000000;NAVIO;GASOLINA;0.95;0.05;210;1.8;TTW;3.5";
     private static final String EOF_LITERAL = "EOF";
     private static final String STUB_NAO_SUPORTADO = "Método não suportado no stub.";
 
@@ -53,7 +56,7 @@ public class ImporterTest {
      */
     @Test
     public void TC052_loadData_pathValida_documentoImportado() throws Exception {
-        Path ficheiro = escreverCsv("cadeia.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA);
+        Path ficheiro = escreverCsv("cadeia.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_TO_VALIDA2, LINHA_HO_VALIDA, LINHA_TO_VALIDA3);
 
         importer.loadData(ficheiro.toString());
 
@@ -61,7 +64,7 @@ public class ImporterTest {
         boolean importacaoValida = parserStub.foiInvocado
             && dados != null
             && "cadeia".equals(parserStub.nomeRecebido)
-            && dados.size() == 2;
+            && dados.size() == 4;
         assertTrue("Parser deve ser invocado com os dados esperados", importacaoValida);
     }
 
@@ -163,14 +166,14 @@ public class ImporterTest {
      */
     @Test
     public void TC063_loadData_documentoTerminaEmEOF_importacaoCompleta() throws Exception {
-        Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA, EOF_LITERAL);
+        Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_TO_VALIDA2, LINHA_HO_VALIDA, LINHA_TO_VALIDA3, EOF_LITERAL);
 
         importer.loadData(ficheiro.toString());
 
         List<String> linhasImportadas = parserStub.dadosRecebidos;
         boolean importacaoCompleta = parserStub.foiInvocado
             && linhasImportadas != null
-            && linhasImportadas.size() == 2
+            && linhasImportadas.size() == 4
             && linhasImportadas.stream().noneMatch(l -> EOF_LITERAL.equalsIgnoreCase(l));
         assertTrue("Documento com EOF deve importar e descartar o marcador", importacaoCompleta);
     }

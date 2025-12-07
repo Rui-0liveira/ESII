@@ -1,4 +1,6 @@
+
 package org.example.interfaces;
+import org.example.models.TC;
 
 /**
  * Interface responsável por importar dados para o sistema
@@ -12,5 +14,5 @@ public interface IImporter {
      * @throws IllegalArgumentException caso o argumetno seja inválido
      * @throws NullPointerException caso o argumento seja nulo
      */
-    void loadData(String filePath) throws IllegalArgumentException, NullPointerException;
+    public TC loadData(String filePath) throws IllegalArgumentException, NullPointerException;
 }

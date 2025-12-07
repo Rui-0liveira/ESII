@@ -13,15 +13,15 @@ public enum TipoCombustivelEnum {
     /**
      * Tipo de combustivel elétrico
      */
-    ELECTRIC,
+    ELETRICIDADE, // ELECTRIC
 
     /**
      * Tipo de combustivel gasolina
      */
-    GASOLINE,
+    GASOLINA,     // GASOLINE
 
     /**
      * Tipo de combustivel de querosene
      */
-    JETKEROSENE;
+    QUEROSENE;    // JETKEROSENE
 }
