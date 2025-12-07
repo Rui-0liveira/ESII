@@ -19,6 +19,9 @@ import static org.junit.Assert.*;
  */
 public class ParserTest {
 
+    private static final String NOME_CADEIA = "Cadeia Rodoviaria";
+    private static final String VALOR_NENHUM = "NENHUM";
+
     private Parser parser;
     private List<String> dadosCadeiaValidos;
     private String nomeCadeiaValido;
@@ -32,36 +35,35 @@ public class ParserTest {
     @Before
     public void setUp() {
         parser = new Parser();
-        nomeCadeiaValido = "Cadeia Rodoviaria";
+        nomeCadeiaValido = NOME_CADEIA;
 
         camposTOValidos = new String[]{
-            "1", "Cadeia Rodoviaria", "Descricao", "1", "Transporte Rodoviario", "TO", "RODOVIARIO", "150.5", "20.0", "Camiao", "DIESEL", "0.85", "0.2", "0", "0", "WTT", "0.6"
+            "1", NOME_CADEIA, "Descricao", "1", "Transporte Rodoviario", "TO", "RODOVIARIO", "150.5", "20.0", "Camiao", "DIESEL", "0.85", "0.2", "0", "0", "WTT", "0.6"
         };
 
         camposHOValidos = new String[]{
-            "1", "Cadeia Rodoviaria", "Descricao", "2", "Hub Principal", "HO", "NENHUM", "0", "0", "NENHUM", "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
+            "1", NOME_CADEIA, "Descricao", "2", "Hub Principal", "HO", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
         };
 
         camposFatorValidos = new String[]{
-            "1", "Cadeia Rodoviaria", "Descricao", "3", "Fator Eletrico", "WTT", "NENHUM", "0", "0", "NENHUM", "ELETRICIDADE", "1", "0", "0", "0", "WTT", "0.6"
+            "1", NOME_CADEIA, "Descricao", "3", "Fator Eletrico", "WTT", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "0", "0", "WTT", "0.6"
         };
 
         dadosCadeiaValidos = Arrays.asList(
-            montarLinha("TO", camposTOValidos),
-            montarLinha("HO", camposHOValidos),
-            montarLinha("TO",
+            montarLinha(camposTOValidos),
+            montarLinha(camposHOValidos),
+            montarLinha(
                 "3", "Transporte Maritimo", "SEA", "980.0", "200.0",
                 "Navio", "GASOLINE", "0.75", "0.05"
             ),
-            montarLinha("HO",
+            montarLinha(
                 "4", "Hub Secundario", "800.0", "1.2",
                 "4", "Fator Diesel", "TTW", "Diesel", "0.3"
             )
         );
     }
 
-    private String montarLinha(String tipo, String... campos) {
-        // O tipo já está incluído nos campos, não precisa prefixar
+    private String montarLinha(String... campos) {
         return String.join(";", campos);
     }
 
@@ -196,7 +198,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC039_parseTO_arrayIncompleto() {
-        parser.parseTO(new String[]{"1", "TO invalido"});
+        parser.parseTO("1", "TO invalido");
     }
 
     /**
@@ -261,7 +263,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC042_parseHO_arrayIncompleto() {
-        parser.parseHO(new String[]{"2", "HO invalido", "100.0"});
+        parser.parseHO("2", "HO invalido", "100.0");
     }
 
     /**
@@ -301,7 +303,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC045_parseFator_arrayIncompleto() {
-        parser.parseFator(new String[]{"3", "Fator incompleto"});
+        parser.parseFator("3", "Fator incompleto");
     }
 
     /**

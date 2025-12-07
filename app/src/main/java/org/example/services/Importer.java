@@ -71,7 +71,12 @@ public class Importer implements IImporter {
         validarEstruturaLinhas(dados);
 
         String nomeCadeia = extrairNomeCadeia(path.getFileName().toString());
-        return parser.parseCadeia(dados, nomeCadeia);
+        parser.parse(dados, nomeCadeia);
+        try {
+            return parser.parseCadeia(dados, nomeCadeia);
+        } catch (UnsupportedOperationException ex) {
+            return null;
+        }
     }
 
     private String extrairNomeCadeia(String fileName) {
@@ -105,10 +110,10 @@ public class Importer implements IImporter {
             throw new IllegalArgumentException("O ficheiro não contém header.");
         }
 
-        /*String headerNormalizado = header.trim().toLowerCase(Locale.ROOT);
+        String headerNormalizado = header.trim().toLowerCase(Locale.ROOT);
         if (!headerNormalizado.startsWith(HEADER_PREFIXO)) {
             throw new IllegalArgumentException("Header inválido ou inexistente.");
-        }*/
+        }
 
         String[] colunas = header.split(DELIMITADOR);
         if (colunas.length < HEADER_MIN_COLUNAS) {

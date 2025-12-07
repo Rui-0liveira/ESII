@@ -3,7 +3,6 @@
  */
 package org.example;
 
-import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.example.services.Importer;
@@ -22,17 +21,19 @@ public class App {
     }
 
     public static void main(String[] args) {
-        System.out.println("Digite o caminho do ficheiro CSV para importar:");
         String filePath = "c:\\School\\ESII\\esii_2025\\Test.csv";
+        if (LOG.isLoggable(Level.INFO)) {
+            LOG.info("Iniciando importação para o ficheiro configurado: " + filePath);
+        }
         try {
             Importer importer = new Importer(new Parser());
             TC cadeia = importer.loadData(filePath);
-            System.out.println("Importação e cálculos realizados com sucesso!");
-            System.out.println("Elementos da cadeia:");
-            cadeia.getElementos().forEach(e -> System.out.println(e));
+            if (LOG.isLoggable(Level.INFO)) {
+                LOG.info("Importação e cálculos realizados com sucesso! Elementos da cadeia:");
+                cadeia.getElementos().forEach(e -> LOG.info(e.toString()));
+            }
         } catch (Exception e) {
-            System.err.println("Erro ao importar ou calcular: " + e.getMessage());
-            e.printStackTrace();
+            LOG.log(Level.SEVERE, "Erro ao importar ou calcular", e);
         }
     }
 }
