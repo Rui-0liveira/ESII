@@ -21,6 +21,25 @@ public class Exporter implements IExporter {
     private static final String SEPARATOR = "----------------------------";
     private static final String FORMAT_DECIMAL = "%.2f";
     private static final String UNIT_CO2 = " kg CO\u2082";
+    private static final String TIMESTAMP_PATTERN = "dd-MM-yyyy_HH-mm-ss";
+    private static final String WHITESPACE_REGEX = "\\s+";
+    private static final String BULLET_POINT = "  \u2022 ";
+    private static final String ID_PREFIX = " (ID: ";
+    private static final String EMISSIONS_PREFIX = "    Emiss\u00f5es: ";
+    private static final String EMISSIONS_NA = "    Emiss\u00f5es: N/A";
+    private static final String EMISSIONS_ERROR = "    Emiss\u00f5es: Erro - ";
+    private static final String DOUBLE_LINE_SEPARATOR = "\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550";
+    private static final String NA = "N/A";
+    private static final String QUANTITY_PREFIX = "  Quantidade de opera\u00e7\u00f5es: ";
+    private static final double EMISSION_THRESHOLD_LOW = 50.0;
+    private static final double EMISSION_THRESHOLD_MODERATE = 100.0;
+    private static final double EMISSION_THRESHOLD_HIGH = 200.0;
+    private static final double DISTANCE_THRESHOLD_SHORT = 100.0;
+    private static final double DISTANCE_THRESHOLD_MEDIUM = 500.0;
+    private static final double DISTANCE_THRESHOLD_LONG = 1000.0;
+    private static final double CARGO_THRESHOLD_LIGHT = 10.0;
+    private static final double CARGO_THRESHOLD_MEDIUM = 25.0;
+    private static final double CARGO_THRESHOLD_HEAVY = 50.0;
     private final Calculadora calculadora;
 
     public Exporter() {
@@ -45,10 +64,10 @@ public class Exporter implements IExporter {
         try {
             criarDiretorioRelatorios();
             
-            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
+            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern(TIMESTAMP_PATTERN));
             String nomeArquivo = String.format("%s/relatorio_por_elemento_%s_%s.txt", 
                                               REPORTS_DIR, 
-                                              cadeiaTransporte.getNome().replaceAll("\\s+", "_"), 
+                                              cadeiaTransporte.getNome().replaceAll(WHITESPACE_REGEX, "_"), 
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
@@ -128,10 +147,10 @@ public class Exporter implements IExporter {
         try {
             criarDiretorioRelatorios();
             
-            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
+            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern(TIMESTAMP_PATTERN));
             String nomeArquivo = String.format("%s/relatorio_por_tipo_elemento_%s_%s.txt", 
                                               REPORTS_DIR, 
-                                              cadeiaTransporte.getNome().replaceAll("\\s+", "_"), 
+                                              cadeiaTransporte.getNome().replaceAll(WHITESPACE_REGEX, "_"), 
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
@@ -174,21 +193,21 @@ public class Exporter implements IExporter {
                     
                     if (!operacoesTO.isEmpty()) {
                         writer.println();
-                        writer.println("OPERAÇÕES DE TRANSPORTE (TO)");
+                        writer.println("OPERA\u00c7\u00d5ES DE TRANSPORTE (TO)");
                         writer.println();
                         
                         for (TO to : operacoesTO) {
-                            writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
+                            writer.println(BULLET_POINT + to.getNome() + ID_PREFIX + to.getId() + ")");
                             try {
                                 Double emissao = calculadora.calcularEmissoesTO(to);
                                 if (emissao != null) {
-                                    writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                                    writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                                     emissaoTotalTO += emissao;
                                 } else {
-                                    writer.println("    Emissões: N/A");
+                                    writer.println(EMISSIONS_NA);
                                 }
                             } catch (Exception e) {
-                                writer.println("    Emissões: Erro - " + e.getMessage());
+                                writer.println(EMISSIONS_ERROR + e.getMessage());
                             }
                         }
                         writer.println();
@@ -202,17 +221,17 @@ public class Exporter implements IExporter {
                         writer.println();
                         
                         for (HO ho : operacoesHO) {
-                            writer.println("  • " + ho.getNome() + " (ID: " + ho.getId() + ")");
+                            writer.println(BULLET_POINT + ho.getNome() + ID_PREFIX + ho.getId() + ")");
                             try {
                                 Double emissao = calculadora.calcularEmissoesHO(ho);
                                 if (emissao != null) {
-                                    writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                                    writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                                     emissaoTotalHO += emissao;
                                 } else {
-                                    writer.println("    Emissões: N/A");
+                                    writer.println(EMISSIONS_NA);
                                 }
                             } catch (Exception e) {
-                                writer.println("    Emissões: Erro - " + e.getMessage());
+                                writer.println(EMISSIONS_ERROR + e.getMessage());
                             }
                         }
                         writer.println();
@@ -242,10 +261,10 @@ public class Exporter implements IExporter {
         try {
             criarDiretorioRelatorios();
             
-            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy_HH-mm-ss"));
+            String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern(TIMESTAMP_PATTERN));
             String nomeArquivo = String.format("%s/relatorio_por_caracteristicas_%s_%s.txt", 
                                               REPORTS_DIR, 
-                                              cadeiaTransporte.getNome().replaceAll("\\s+", "_"), 
+                                              cadeiaTransporte.getNome().replaceAll(WHITESPACE_REGEX, "_"), 
                                               timestamp);
             
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
@@ -278,33 +297,33 @@ public class Exporter implements IExporter {
                         writer.println("Nenhuma operação de transporte (TO) encontrada nesta cadeia.");
                     } else {
                         // Agrupamento por Modo de Transporte
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("1. AGRUPAMENTO POR MODO DE TRANSPORTE");
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println();
                         agruparPorModo(operacoesTO, writer);
                         
                         // Agrupamento por Faixas de Distância
                         writer.println();
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("2. AGRUPAMENTO POR FAIXAS DE DISTÂNCIA");
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println();
                         agruparPorDistancia(operacoesTO, writer);
                         
                         // Agrupamento por Faixas de Carga
                         writer.println();
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("3. AGRUPAMENTO POR FAIXAS DE CARGA");
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println();
                         agruparPorCarga(operacoesTO, writer);
                         
                         // Agrupamento por Intervalos de Emissões
                         writer.println();
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println("4. AGRUPAMENTO POR INTERVALOS DE EMISSÕES");
-                        writer.println("═════════════════════════════════════════════");
+                        writer.println(DOUBLE_LINE_SEPARATOR);
                         writer.println();
                         agruparPorEmissoes(operacoesTO, writer);
                     }
@@ -335,26 +354,26 @@ public class Exporter implements IExporter {
             
             double totalEmissoes = 0.0;
             for (TO to : entry.getValue()) {
-                writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
-                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : "N/A"));
-                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : "N/A"));
+                writer.println(BULLET_POINT + to.getNome() + ID_PREFIX + to.getId() + ")");
+                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : NA));
+                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : NA));
                 
                 try {
                     Double emissao = calculadora.calcularEmissoesTO(to);
                     if (emissao != null) {
-                        writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                        writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                         totalEmissoes += emissao;
                     } else {
-                        writer.println("    Emissões: N/A");
+                        writer.println(EMISSIONS_NA);
                     }
                 } catch (Exception e) {
-                    writer.println("    Emissões: Erro - " + e.getMessage());
+                    writer.println(EMISSIONS_ERROR + e.getMessage());
                 }
                 writer.println();
             }
             
             writer.println("  Total " + entry.getKey() + ": " + String.format(FORMAT_DECIMAL, totalEmissoes) + UNIT_CO2);
-            writer.println("  Quantidade de operações: " + entry.getValue().size());
+            writer.println(QUANTITY_PREFIX + entry.getValue().size());
             writer.println();
         }
     }
@@ -366,15 +385,15 @@ public class Exporter implements IExporter {
             Double dist = to.getDistancia();
             String faixa;
             if (dist == null) {
-                faixa = "Distância não especificada";
-            } else if (dist < 100) {
-                faixa = "< 100 km (Curta distância)";
-            } else if (dist < 500) {
-                faixa = "100-500 km (Média distância)";
-            } else if (dist < 1000) {
-                faixa = "500-1000 km (Longa distância)";
+                faixa = "Dist\u00e2ncia n\u00e3o especificada";
+            } else if (dist < DISTANCE_THRESHOLD_SHORT) {
+                faixa = "< 100 km (Curta dist\u00e2ncia)";
+            } else if (dist < DISTANCE_THRESHOLD_MEDIUM) {
+                faixa = "100-500 km (M\u00e9dia dist\u00e2ncia)";
+            } else if (dist < DISTANCE_THRESHOLD_LONG) {
+                faixa = "500-1000 km (Longa dist\u00e2ncia)";
             } else {
-                faixa = "> 1000 km (Muito longa distância)";
+                faixa = "> 1000 km (Muito longa dist\u00e2ncia)";
             }
             
             agrupamento.computeIfAbsent(faixa, k -> new java.util.ArrayList<>()).add(to);
@@ -396,26 +415,26 @@ public class Exporter implements IExporter {
             
             double totalEmissoes = 0.0;
             for (TO to : agrupamento.get(faixa)) {
-                writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
-                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : "N/A"));
-                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : "N/A"));
+                writer.println(BULLET_POINT + to.getNome() + ID_PREFIX + to.getId() + ")");
+                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : NA));
+                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : NA));
                 
                 try {
                     Double emissao = calculadora.calcularEmissoesTO(to);
                     if (emissao != null) {
-                        writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                        writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                         totalEmissoes += emissao;
                     } else {
-                        writer.println("    Emissões: N/A");
+                        writer.println(EMISSIONS_NA);
                     }
                 } catch (Exception e) {
-                    writer.println("    Emissões: Erro - " + e.getMessage());
+                    writer.println(EMISSIONS_ERROR + e.getMessage());
                 }
                 writer.println();
             }
             
             writer.println("  Total faixa: " + String.format(FORMAT_DECIMAL, totalEmissoes) + UNIT_CO2);
-            writer.println("  Quantidade de operações: " + agrupamento.get(faixa).size());
+            writer.println(QUANTITY_PREFIX + agrupamento.get(faixa).size());
             writer.println();
         }
     }
@@ -427,12 +446,12 @@ public class Exporter implements IExporter {
             Double carga = to.getCarga();
             String faixa;
             if (carga == null) {
-                faixa = "Carga não especificada";
-            } else if (carga < 10) {
+                faixa = "Carga n\u00e3o especificada";
+            } else if (carga < CARGO_THRESHOLD_LIGHT) {
                 faixa = "< 10 ton (Carga leve)";
-            } else if (carga < 25) {
-                faixa = "10-25 ton (Carga média)";
-            } else if (carga < 50) {
+            } else if (carga < CARGO_THRESHOLD_MEDIUM) {
+                faixa = "10-25 ton (Carga m\u00e9dia)";
+            } else if (carga < CARGO_THRESHOLD_HEAVY) {
                 faixa = "25-50 ton (Carga pesada)";
             } else {
                 faixa = "> 50 ton (Carga muito pesada)";
@@ -457,26 +476,26 @@ public class Exporter implements IExporter {
             
             double totalEmissoes = 0.0;
             for (TO to : agrupamento.get(faixa)) {
-                writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
-                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : "N/A"));
-                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : "N/A"));
+                writer.println(BULLET_POINT + to.getNome() + ID_PREFIX + to.getId() + ")");
+                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : NA));
+                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : NA));
                 
                 try {
                     Double emissao = calculadora.calcularEmissoesTO(to);
                     if (emissao != null) {
-                        writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                        writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                         totalEmissoes += emissao;
                     } else {
-                        writer.println("    Emissões: N/A");
+                        writer.println(EMISSIONS_NA);
                     }
                 } catch (Exception e) {
-                    writer.println("    Emissões: Erro - " + e.getMessage());
+                    writer.println(EMISSIONS_ERROR + e.getMessage());
                 }
                 writer.println();
             }
             
             writer.println("  Total faixa: " + String.format(FORMAT_DECIMAL, totalEmissoes) + UNIT_CO2);
-            writer.println("  Quantidade de operações: " + agrupamento.get(faixa).size());
+            writer.println(QUANTITY_PREFIX + agrupamento.get(faixa).size());
             writer.println();
         }
     }
@@ -490,14 +509,14 @@ public class Exporter implements IExporter {
                 String faixa;
                 if (emissao == null) {
                     faixa = "Emissões não calculáveis";
-                } else if (emissao < 50) {
+                } else if (emissao < EMISSION_THRESHOLD_LOW) {
                     faixa = "< 50 kg CO₂ (Baixas emissões)";
-                } else if (emissao < 100) {
+                } else if (emissao < EMISSION_THRESHOLD_MODERATE) {
                     faixa = "50-100 kg CO₂ (Emissões moderadas)";
-                } else if (emissao < 200) {
+                } else if (emissao < EMISSION_THRESHOLD_HIGH) {
                     faixa = "100-200 kg CO₂ (Emissões elevadas)";
                 } else {
-                    faixa = "> 200 kg CO₂ (Emissões muito elevadas)";
+                    faixa = " > 200 kg CO₂ (Emissões muito elevadas)";
                 }
                 
                 agrupamento.computeIfAbsent(faixa, k -> new java.util.ArrayList<>()).add(to);
@@ -523,27 +542,27 @@ public class Exporter implements IExporter {
             
             double totalEmissoes = 0.0;
             for (TO to : agrupamento.get(faixa)) {
-                writer.println("  • " + to.getNome() + " (ID: " + to.getId() + ")");
-                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : "N/A"));
-                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : "N/A"));
-                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : "N/A"));
+                writer.println(BULLET_POINT + to.getNome() + ID_PREFIX + to.getId() + ")");
+                writer.println("    Modo: " + (to.getModoTransporte() != null ? to.getModoTransporte().name() : NA));
+                writer.println("    Distância: " + (to.getDistancia() != null ? String.format("%.2f km", to.getDistancia()) : NA));
+                writer.println("    Carga: " + (to.getCarga() != null ? String.format("%.2f ton", to.getCarga()) : NA));
                 
                 try {
                     Double emissao = calculadora.calcularEmissoesTO(to);
                     if (emissao != null) {
-                        writer.println("    Emissões: " + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
+                        writer.println(EMISSIONS_PREFIX + String.format(FORMAT_DECIMAL, emissao) + UNIT_CO2);
                         totalEmissoes += emissao;
                     } else {
-                        writer.println("    Emissões: N/A");
+                        writer.println(EMISSIONS_NA);
                     }
                 } catch (Exception e) {
-                    writer.println("    Emissões: Erro - " + e.getMessage());
+                    writer.println(EMISSIONS_ERROR + e.getMessage());
                 }
                 writer.println();
             }
             
             writer.println("  Total intervalo: " + String.format(FORMAT_DECIMAL, totalEmissoes) + UNIT_CO2);
-            writer.println("  Quantidade de operações: " + agrupamento.get(faixa).size());
+            writer.println(QUANTITY_PREFIX + agrupamento.get(faixa).size());
             writer.println();
         }
     }
