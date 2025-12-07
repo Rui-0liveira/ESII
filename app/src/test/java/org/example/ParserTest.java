@@ -32,27 +32,38 @@ public class ParserTest {
     @Before
     public void setUp() {
         parser = new Parser();
-        nomeCadeiaValido = "tc1";
+        nomeCadeiaValido = "Cadeia Rodoviaria";
 
-        // Dados exatamente como chegam do importer (sem linha de cabeçalho)
+        camposTOValidos = new String[]{
+            "1", "Transporte Rodoviario", "ROAD", "150.5", "20.0",
+            "Camiao", "DIESEL", "0.85", "0.2"
+        };
+
+        camposHOValidos = new String[]{
+            "2", "Hub Principal", "500.0", "1.1",
+            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+        };
+
+        camposFatorValidos = new String[]{
+            "3", "Fator Eletrico", "WTT", "Eletricidade", "0.6"
+        };
+
         dadosCadeiaValidos = Arrays.asList(
-            "1,tc1,,1,Camiao Porto-Lisboa,TO,ROAD,310,12,CamiaoPesado,DIESEL,0.75,0.10,,,,TTW,3.16",
-            "1,tc1,,1,Camiao Porto-Lisboa,TO,ROAD,310,12,CamiaoPesado,DIESEL,0.75,0.10,,,,WTT,0.38",
-            "1,tc1,,1,Camiao Porto-Lisboa,TO,ROAD,310,12,CamiaoPesado,DIESEL,0.75,0.10,,,,WTW,3.54",
-            "1,tc1,,2,Hub Porto,HO,,,,,,,1500,2.5,ENERGY,0.25",
-            "1,tc1,,3,Navio Lisboa-Madeira,TO,SEA,980,200,PortaContentores,GASOLINE,0.85,0.05,,,,TTW,2.10",
-            "1,tc1,,3,Navio Lisboa-Madeira,TO,SEA,980,200,PortaContentores,GASOLINE,0.85,0.05,,,,WTT,0.50",
-            "1,tc1,,3,Navio Lisboa-Madeira,TO,SEA,980,200,PortaContentores,GASOLINE,0.85,0.05,,,,WTW,2.60",
-            "1,tc1,,4,Hub Madeira,HO,,,,,,,800,1.2,ENERGY,0.30"
+            montarLinha("TO", camposTOValidos),
+            montarLinha("HO", camposHOValidos),
+            montarLinha("TO",
+                "3", "Transporte Maritimo", "SEA", "980.0", "200.0",
+                "Navio", "GASOLINE", "0.75", "0.05"
+            ),
+            montarLinha("HO",
+                "4", "Hub Secundario", "800.0", "1.2",
+                "4", "Fator Diesel", "TTW", "Diesel", "0.3"
+            )
         );
+    }
 
-        // Arrays de campos de exemplo (obtidos de uma linha típica após split)
-        // Linha de TO (primeira ocorrência)
-        camposTOValidos = dadosCadeiaValidos.get(0).split(",");
-        // Linha de HO (primeiro hub)
-        camposHOValidos = dadosCadeiaValidos.get(3).split(",");
-        // Linha de fator (primeiro fator associado ao primeiro TO)
-        camposFatorValidos = dadosCadeiaValidos.get(0).split(",");
+    private String montarLinha(String tipo, String... campos) {
+        return tipo + ";" + String.join(";", campos);
     }
 
     /**
@@ -147,37 +158,37 @@ public class ParserTest {
     @Test
     public void TC038_parseTO_arrayValido_nomeCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O nome do TO não corresponde ao esperado", "Camiao Porto-Lisboa", to.getNome());
+        assertEquals("O nome do TO não corresponde ao esperado", "Transporte Rodoviario", to.getNome());
     }
 
     @Test
     public void TC038_parseTO_arrayValido_tipoVeiculoCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O tipo de veículo não corresponde ao esperado", "CamiaoPesado", to.getTipoVeiculo());
+        assertEquals("O tipo de veículo não corresponde ao esperado", "Camiao", to.getTipoVeiculo());
     }
 
     @Test
     public void TC038_parseTO_arrayValido_distanciaCorreta() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("A distância não corresponde ao esperado", Double.valueOf(310), to.getDistancia());
+        assertEquals("A distância não corresponde ao esperado", Double.valueOf(150.5), to.getDistancia());
     }
 
     @Test
     public void TC038_parseTO_arrayValido_cargaCorreta() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("A carga não corresponde ao esperado", Double.valueOf(12), to.getCarga());
+        assertEquals("A carga não corresponde ao esperado", Double.valueOf(20.0), to.getCarga());
     }
 
     @Test
     public void TC038_parseTO_arrayValido_fatorCargaCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O fator de carga não corresponde ao esperado", Double.valueOf(0.75), to.getFatorCarga());
+        assertEquals("O fator de carga não corresponde ao esperado", Double.valueOf(0.85), to.getFatorCarga());
     }
 
     @Test
     public void TC038_parseTO_arrayValido_fatorRetornoCorreto() {
         TO to = parser.parseTO(camposTOValidos);
-        assertEquals("O fator de retorno vazio não corresponde ao esperado", Double.valueOf(0.10), to.getFatorRetornoVazio());
+        assertEquals("O fator de retorno vazio não corresponde ao esperado", Double.valueOf(0.2), to.getFatorRetornoVazio());
     }
 
     /**
@@ -186,7 +197,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC039_parseTO_arrayIncompleto() {
-        parser.parseTO("1", "TO invalido");
+        parser.parseTO(new String[]{"1", "TO invalido"});
     }
 
     /**
@@ -217,31 +228,32 @@ public class ParserTest {
     @Test
     public void TC041_parseHO_arrayValido_nomeCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O nome do HO não corresponde ao esperado", "Hub Porto", ho.getNome());
+        assertEquals("O nome do HO não corresponde ao esperado", "Hub Principal", ho.getNome());
     }
 
     @Test
     public void TC041_parseHO_arrayValido_consumoCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O consumo de energia não corresponde ao esperado", Double.valueOf(1500), ho.getConsumoEnergia());
+        assertEquals("O consumo de energia não corresponde ao esperado", Double.valueOf(500.0), ho.getConsumoEnergia());
     }
 
     @Test
     public void TC041_parseHO_arrayValido_fatorProdutividadeCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O fator de produtividade não corresponde ao esperado", Double.valueOf(2.5), ho.getFatorProdutividade());
+        assertEquals("O fator de produtividade não corresponde ao esperado", Double.valueOf(1.1), ho.getFatorProdutividade());
     }
 
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoNaoNulo() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertNotNull("O fator de emissão do HO não deve ser nulo", ho.getFatorEmissao());
+        boolean fatoresValidos = ho.getFatorEmissao() != null && !ho.getFatorEmissao().isEmpty();
+        assertTrue("A lista de fatores de emissão deve conter elementos", fatoresValidos);
     }
 
     @Test
     public void TC041_parseHO_arrayValido_fatorEmissaoValorCorreto() {
         HO ho = parser.parseHO(camposHOValidos);
-        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.25), ho.getFatorEmissao().getValor());
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), ho.getFatorEmissao().get(0).getValor());
     }
 
     /**
@@ -250,7 +262,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC042_parseHO_arrayIncompleto() {
-        parser.parseHO("2", "HO invalido", "100.0");
+        parser.parseHO(new String[]{"2", "HO invalido", "100.0"});
     }
 
     /**
@@ -275,13 +287,13 @@ public class ParserTest {
     @Test
     public void TC044_parseFator_arrayValido_idCorreto() {
         FatorEmissao fator = parser.parseFator(camposFatorValidos);
-        assertEquals("O id do fator de emissão não corresponde ao esperado", 1, fator.getId());
+        assertEquals("O id do fator de emissão não corresponde ao esperado", 3, fator.getId());
     }
 
     @Test
     public void TC044_parseFator_arrayValido_valorCorreto() {
         FatorEmissao fator = parser.parseFator(camposFatorValidos);
-        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(3.16), fator.getValor());
+        assertEquals("O valor do fator de emissão não corresponde ao esperado", Double.valueOf(0.6), fator.getValor());
     }
 
     /**
@@ -290,7 +302,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC045_parseFator_arrayIncompleto() {
-        parser.parseFator("3", "Fator incompleto");
+        parser.parseFator(new String[]{"3", "Fator incompleto"});
     }
 
     /**

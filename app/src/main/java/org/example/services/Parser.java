@@ -13,10 +13,17 @@ import org.example.models.TO;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 public class Parser implements IParser {
 
     private static final String DELIMITADOR = ";";
+    private static final String TOKEN_TO = "TO";
+    private static final String TOKEN_HO = "HO";
+    private static final int CAMPOS_MIN_TO = 9;
+    private static final int CAMPOS_MIN_HO = 9;
+    private static final int CAMPOS_MIN_FATOR = 5;
+    private static final int INDICE_INICIO_FATOR = 4;
 
     @Override
     public void parse(List<String> data, String nome) throws IllegalArgumentException, NullPointerException {
@@ -46,14 +53,14 @@ public class Parser implements IParser {
                 continue;
             }
 
-            String tipo = tokens[0].toUpperCase();
+            String tipo = tokens[0].toUpperCase(Locale.ROOT);
             String[] campos = Arrays.copyOfRange(tokens, 1, tokens.length);
 
             switch (tipo) {
-                case "TO":
+                case TOKEN_TO:
                     elementos.add(parseTO(campos));
                     break;
-                case "HO":
+                case TOKEN_HO:
                     elementos.add(parseHO(campos));
                     break;
                 default:
@@ -75,18 +82,18 @@ public class Parser implements IParser {
         if (campos == null) {
             throw new NullPointerException("Os campos do TO não podem ser nulos.");
         }
-        if (campos.length < 9) {
+        if (campos.length < CAMPOS_MIN_TO) {
             throw new IllegalArgumentException("O TO necessita de 9 campos.");
         }
 
         try {
             int id = Integer.parseInt(campos[0].trim());
             String nome = campos[1].trim();
-            ModoTransporteEnum modo = ModoTransporteEnum.valueOf(campos[2].trim().toUpperCase());
+            ModoTransporteEnum modo = ModoTransporteEnum.valueOf(campos[2].trim().toUpperCase(Locale.ROOT));
             Double distancia = Double.parseDouble(campos[3].trim());
             Double carga = Double.parseDouble(campos[4].trim());
             String tipoVeiculo = campos[5].trim();
-            TipoCombustivelEnum combustivel = TipoCombustivelEnum.valueOf(campos[6].trim().toUpperCase());
+            TipoCombustivelEnum combustivel = TipoCombustivelEnum.valueOf(campos[6].trim().toUpperCase(Locale.ROOT));
             Double fatorCarga = Double.parseDouble(campos[7].trim());
             Double fatorRetornoVazio = Double.parseDouble(campos[8].trim());
 
@@ -101,7 +108,7 @@ public class Parser implements IParser {
         if (campos == null) {
             throw new NullPointerException("Os campos do HO não podem ser nulos.");
         }
-        if (campos.length < 9) {
+        if (campos.length < CAMPOS_MIN_HO) {
             throw new IllegalArgumentException("O HO necessita de pelo menos 9 campos.");
         }
 
@@ -110,7 +117,7 @@ public class Parser implements IParser {
             String nome = campos[1].trim();
             Double consumoEnergia = Double.parseDouble(campos[2].trim());
             Double fatorProdutividade = Double.parseDouble(campos[3].trim());
-            String[] camposFator = Arrays.copyOfRange(campos, 4, campos.length);
+            String[] camposFator = Arrays.copyOfRange(campos, INDICE_INICIO_FATOR, campos.length);
             FatorEmissao fatorEmissao = parseFator(camposFator);
 
             HO ho = new HO(id, nome, consumoEnergia, fatorProdutividade);
@@ -126,14 +133,14 @@ public class Parser implements IParser {
         if (campos == null) {
             throw new NullPointerException("Os campos do fator de emissão não podem ser nulos.");
         }
-        if (campos.length < 5) {
+        if (campos.length < CAMPOS_MIN_FATOR) {
             throw new IllegalArgumentException("O fator de emissão necessita de 5 campos.");
         }
 
         try {
             int id = Integer.parseInt(campos[0].trim());
             String nome = campos[1].trim();
-            TipoFatorEmissaoEnum tipo = TipoFatorEmissaoEnum.valueOf(campos[2].trim().toUpperCase());
+            TipoFatorEmissaoEnum tipo = TipoFatorEmissaoEnum.valueOf(campos[2].trim().toUpperCase(Locale.ROOT));
             String combustivelOuEnergia = campos[3].trim();
             Double valor = Double.parseDouble(campos[4].trim());
             return new FatorEmissao(id, nome, tipo, combustivelOuEnergia, valor);
@@ -142,7 +149,7 @@ public class Parser implements IParser {
         }
     }
 
-    private String[] sanitizeTokens(String[] tokens) {
+    private String[] sanitizeTokens(String... tokens) {
         for (int i = 0; i < tokens.length; i++) {
             tokens[i] = tokens[i].trim();
         }
