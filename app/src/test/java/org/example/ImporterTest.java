@@ -1,0 +1,219 @@
+package org.example;
+
+import org.example.interfaces.IParser;
+import org.example.models.FatorEmissao;
+import org.example.models.HO;
+import org.example.models.TC;
+import org.example.models.TO;
+import org.example.services.Importer;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.Assert.*;
+
+/**
+ * Testes da classe {@link Importer} para os cenários TC052 a TC064.
+ */
+public class ImporterTest {
+
+    private static final String HEADER_VALIDO = "tipo;id;nome;descricao;extra";
+    private static final String LINHA_TO_VALIDA = "TO;1;Transporte;ROAD;150;20;Camiao;DIESEL;0.9;0.1";
+    private static final String LINHA_HO_VALIDA = "HO;2;Hub;500;1.2;3;Fator;WTT;Eletricidade;0.6";
+
+    @Rule
+    public TemporaryFolder temporaryFolder = new TemporaryFolder();
+
+    private ParserStub parserStub;
+    private Importer importer;
+
+    /**
+     * Configuração base dos testes.
+     */
+    @Before
+    public void setUp() {
+        parserStub = new ParserStub();
+        importer = new Importer(parserStub);
+    }
+
+    /**
+     * TC052: Path válida.
+     * Resultado Esperado: Documento importado (parser invocado com sucesso).
+     */
+    @Test
+    public void TC052_loadData_pathValida_documentoImportado() throws Exception {
+        Path ficheiro = escreverCsv("cadeia.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA);
+
+        importer.loadData(ficheiro.toString());
+
+        assertTrue(parserStub.foiInvocado);
+        assertEquals("cadeia", parserStub.nomeRecebido);
+        assertEquals(2, parserStub.dadosRecebidos.size());
+    }
+
+    /**
+     * TC053: Path válida, estrutura inválida.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC053_loadData_pathValidaEstruturaInvalida_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("estrutura_invalida.csv", HEADER_VALIDO, "linha-sem-delimitadores");
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC054: Path válida, 5 headers, 1 linha.
+     * Resultado Esperado: Lança exceção por linhas insuficientes.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC054_loadData_pathValidaSemLinhasDeDados_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("sem_dados.csv", HEADER_VALIDO);
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC055: Path nula.
+     * Resultado Esperado: Lança NullPointerException.
+     */
+    @Test(expected = NullPointerException.class)
+    public void TC055_loadData_pathNula_lancaExcecao() {
+        importer.loadData(null);
+    }
+
+    /**
+     * TC056: Path vazia.
+     * Resultado Esperado: Lança IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC056_loadData_pathVazia_lancaExcecao() {
+        importer.loadData("   ");
+    }
+
+    /**
+     * TC057: Path inválida.
+     * Resultado Esperado: Lança IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC057_loadData_pathInvalida_lancaExcecao() {
+        Path inexistente = temporaryFolder.getRoot().toPath().resolve("inexistente.csv");
+        importer.loadData(inexistente.toString());
+    }
+
+    /**
+     * TC058: Path válida, sem headers.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC058_loadData_pathValidaSemHeaders_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("sem_header.csv", LINHA_TO_VALIDA, LINHA_HO_VALIDA);
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC059: Path válida, menos de 5 headers.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC059_loadData_pathValidaHeadersInsuficientes_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("headers_insuficientes.csv", "tipo;id;nome;descricao", LINHA_TO_VALIDA);
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC061: Path válida com extensão diferente de .csv.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC061_loadData_pathExtensaoErrada_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("ficheiro.txt", HEADER_VALIDO, LINHA_TO_VALIDA);
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC062: Ficheiro com tamanho superior a 10 MB.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC062_loadData_ficheiroMaiorQueLimite_lancaExcecao() throws Exception {
+        File ficheiro = temporaryFolder.newFile("ficheiro_grande.csv");
+        byte[] conteudo = new byte[(int) (10 * 1024 * 1024 + 1)];
+        Arrays.fill(conteudo, (byte) 'A');
+        Files.write(ficheiro.toPath(), conteudo);
+
+        importer.loadData(ficheiro.toString());
+    }
+
+    /**
+     * TC063: Documento termina com EOF.
+     * Resultado Esperado: Importação completa com sucesso.
+     */
+    @Test
+    public void TC063_loadData_documentoTerminaEmEOF_importacaoCompleta() throws Exception {
+        Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA, "EOF");
+
+        importer.loadData(ficheiro.toString());
+
+        assertTrue(parserStub.foiInvocado);
+        assertEquals(2, parserStub.dadosRecebidos.size());
+        assertFalse(parserStub.dadosRecebidos.stream().anyMatch(l -> l.equalsIgnoreCase("EOF")));
+    }
+
+    /**
+     * TC064: Documento com EOF corrompido.
+     * Resultado Esperado: Lança exceção.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC064_loadData_documentoComEOFCorrompido_lancaExcecao() throws Exception {
+        Path ficheiro = escreverCsv("cadeia_eof_corrompido.csv", HEADER_VALIDO, LINHA_TO_VALIDA, "EOF", LINHA_HO_VALIDA);
+        importer.loadData(ficheiro.toString());
+    }
+
+    private Path escreverCsv(String nome, String... linhas) throws IOException {
+        File file = temporaryFolder.newFile(nome);
+        List<String> conteudo = Arrays.asList(linhas);
+        Files.write(file.toPath(), conteudo, StandardCharsets.UTF_8);
+        return file.toPath();
+    }
+
+    private static class ParserStub implements IParser {
+        private boolean foiInvocado;
+        private List<String> dadosRecebidos;
+        private String nomeRecebido;
+
+        @Override
+        public void parse(List<String> data, String nome) {
+            foiInvocado = true;
+            dadosRecebidos = data;
+            nomeRecebido = nome;
+        }
+
+        @Override
+        public TC parseCadeia(List<String> data, String nome) {
+            throw new UnsupportedOperationException("Método não suportado no stub.");
+        }
+
+        @Override
+        public TO parseTO(String[] campos) {
+            throw new UnsupportedOperationException("Método não suportado no stub.");
+        }
+
+        @Override
+        public HO parseHO(String[] campos) {
+            throw new UnsupportedOperationException("Método não suportado no stub.");
+        }
+
+        @Override
+        public FatorEmissao parseFator(String[] campos) {
+            throw new UnsupportedOperationException("Método não suportado no stub.");
+        }
+    }
+}
