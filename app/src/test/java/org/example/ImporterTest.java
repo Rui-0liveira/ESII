@@ -29,6 +29,8 @@ public class ImporterTest {
     private static final String HEADER_VALIDO = "tipo;id;nome;descricao;extra";
     private static final String LINHA_TO_VALIDA = "TO;1;Transporte;ROAD;150;20;Camiao;DIESEL;0.9;0.1";
     private static final String LINHA_HO_VALIDA = "HO;2;Hub;500;1.2;3;Fator;WTT;Eletricidade;0.6";
+    private static final String EOF_LITERAL = "EOF";
+    private static final String STUB_NAO_SUPORTADO = "Método não suportado no stub.";
 
     @Rule
     public TemporaryFolder temporaryFolder = new TemporaryFolder();
@@ -55,9 +57,12 @@ public class ImporterTest {
 
         importer.loadData(ficheiro.toString());
 
-        assertTrue(parserStub.foiInvocado);
-        assertEquals("cadeia", parserStub.nomeRecebido);
-        assertEquals(2, parserStub.dadosRecebidos.size());
+        List<String> dados = parserStub.dadosRecebidos;
+        boolean importacaoValida = parserStub.foiInvocado
+            && dados != null
+            && "cadeia".equals(parserStub.nomeRecebido)
+            && dados.size() == 2;
+        assertTrue("Parser deve ser invocado com os dados esperados", importacaoValida);
     }
 
     /**
@@ -158,13 +163,16 @@ public class ImporterTest {
      */
     @Test
     public void TC063_loadData_documentoTerminaEmEOF_importacaoCompleta() throws Exception {
-        Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA, "EOF");
+        Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_HO_VALIDA, EOF_LITERAL);
 
         importer.loadData(ficheiro.toString());
 
-        assertTrue(parserStub.foiInvocado);
-        assertEquals(2, parserStub.dadosRecebidos.size());
-        assertFalse(parserStub.dadosRecebidos.stream().anyMatch(l -> l.equalsIgnoreCase("EOF")));
+        List<String> linhasImportadas = parserStub.dadosRecebidos;
+        boolean importacaoCompleta = parserStub.foiInvocado
+            && linhasImportadas != null
+            && linhasImportadas.size() == 2
+            && linhasImportadas.stream().noneMatch(l -> EOF_LITERAL.equalsIgnoreCase(l));
+        assertTrue("Documento com EOF deve importar e descartar o marcador", importacaoCompleta);
     }
 
     /**
@@ -173,7 +181,7 @@ public class ImporterTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC064_loadData_documentoComEOFCorrompido_lancaExcecao() throws Exception {
-        Path ficheiro = escreverCsv("cadeia_eof_corrompido.csv", HEADER_VALIDO, LINHA_TO_VALIDA, "EOF", LINHA_HO_VALIDA);
+        Path ficheiro = escreverCsv("cadeia_eof_corrompido.csv", HEADER_VALIDO, LINHA_TO_VALIDA, EOF_LITERAL, LINHA_HO_VALIDA);
         importer.loadData(ficheiro.toString());
     }
 
@@ -198,22 +206,22 @@ public class ImporterTest {
 
         @Override
         public TC parseCadeia(List<String> data, String nome) {
-            throw new UnsupportedOperationException("Método não suportado no stub.");
+            throw new UnsupportedOperationException(STUB_NAO_SUPORTADO);
         }
 
         @Override
         public TO parseTO(String[] campos) {
-            throw new UnsupportedOperationException("Método não suportado no stub.");
+            throw new UnsupportedOperationException(STUB_NAO_SUPORTADO);
         }
 
         @Override
         public HO parseHO(String[] campos) {
-            throw new UnsupportedOperationException("Método não suportado no stub.");
+            throw new UnsupportedOperationException(STUB_NAO_SUPORTADO);
         }
 
         @Override
         public FatorEmissao parseFator(String[] campos) {
-            throw new UnsupportedOperationException("Método não suportado no stub.");
+            throw new UnsupportedOperationException(STUB_NAO_SUPORTADO);
         }
     }
 }

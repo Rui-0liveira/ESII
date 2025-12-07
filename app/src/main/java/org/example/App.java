@@ -3,13 +3,25 @@
  */
 package org.example;
 
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class App {
 
     private static final Logger LOG = Logger.getLogger(App.class.getName());
 
+    public String getGreeting() {
+        if (LOG.isLoggable(Level.INFO)) {
+            LOG.info("Gerando saudação padrão");
+        }
+        return "Hello World";
+    }
+
     public static void main(String[] args) {
-        new App().getGreeting();
+        App app = new App();
+        String greeting = app.getGreeting();
+        if (LOG.isLoggable(Level.INFO)) {
+            LOG.info(greeting);
+        }
     }
 }
