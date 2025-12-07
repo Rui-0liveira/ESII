@@ -1,0 +1,65 @@
+image: gradle:9.2-jdk21
+
+stages:
+  - build
+  - test
+  - code-smell
+
+variables:  
+  GIT_SSL_NO_VERIFY: "true"
+
+before_script:
+  - echo "Start Automated Build"
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+  - chmod +x ./gradlew 
+
+cache: 
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches 
+
+build: 
+  stage: build 
+  script:
+    - ./gradlew assemble 
+  tags:
+    - docker-runner-grupo-s
+  artifacts: 
+    paths:
+      - build/libs/*.jar 
+    expire_in: 1 week
+
+test_black_box: 
+  stage: test
+  tags:
+    - docker-runner-grupo-s
+  script:
+    - ./gradlew test
+  artifacts: 
+    paths:
+      - build/test-results/test/TEST-*.xml 
+
+test_white_box: 
+  stage: test
+  tags:
+    - docker-runner-grupo-s
+  script:
+    - ./gradlew jacocoTestReport
+  artifacts: 
+    paths:
+      - build/reports/jacoco* 
+
+code-smell:
+  stage: code-smell
+  tags:
+    - docker-runner-grupo-s
+  script:
+    - ./gradlew pmdMain pmdTest
+  artifacts:
+    paths:
+      - build/reports/pmd/
+    expire_in: 1 week
+  allow_failure: true
+
+after_script:
+  - echo "End Automated Build"
