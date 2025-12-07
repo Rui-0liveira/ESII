@@ -270,7 +270,7 @@ public class Exporter implements IExporter {
             try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo))) {
                 // Cabeçalho do relatório
                 writer.println(SEPARATOR);
-                writer.println("RELATÓRIO DE EMISSÕES POR CARACTERÍSTICAS");
+                writer.println("RELATÓRIO DE EMISSÕES POR CARACTERISTICAS");
                 writer.println(SEPARATOR);
                 writer.println();
                 writer.println("Cadeia de Transporte: " + cadeiaTransporte.getNome());
@@ -605,7 +605,7 @@ public class Exporter implements IExporter {
                             } else if (elemento instanceof HO) {
                                 HO ho = (HO) elemento;
                                 emissao = calculadora.calcularEmissoesHO(ho);
-                                atividade = calculadora.calcularAtividadeHO(ho);
+                                atividade = ho.getConsumoEnergia();
                             }
                             
                             if (emissao != null) {

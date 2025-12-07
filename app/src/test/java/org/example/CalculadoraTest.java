@@ -49,8 +49,14 @@ public class CalculadoraTest {
         cadeia.setElementos(elementos);
 
         Double resultado = calc.calcularEmissoesCadeia(cadeia);
-        Assert.assertEquals("Passou!!", 35d, resultado, 0.0001);
+
+        // 5 km * 2 = 10
+        // 10 energia * 5 = 50
+        // Total = 60
+        Assert.assertEquals("Passou!!", 60d, resultado, 0.0001);
     }
+
+
 
     /**
      * TC002: Recebe uma cadeia de transporte com uma lista de elementos vazia.

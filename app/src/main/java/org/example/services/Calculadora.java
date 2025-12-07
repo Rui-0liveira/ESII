@@ -10,17 +10,14 @@ import org.example.models.FatorEmissao;
 
 import java.util.List;
 
-public class Calculadora implements ICalculadora {
+public class Calculadora {
 
     private static final double ZERO_TOLERANCE = 0.0d;
     private static final double DEFAULT_HO_ATIVIDADE = 100.0d;
     private static final String MSG_TO_NULO = "TO nulo";
 
-    @Override
-    public Double calcularAtividadeHO(HO ho) throws IllegalArgumentException, NullPointerException {
-        if (ho == null) {
-            throw new NullPointerException("HO nulo");
-        }
+        if (cadeia.getElementos() == null)
+            throw new NullPointerException("Lista de elementos nula.");
 
         FatorEmissao fator = ho.getFatorEmissao();
         if (fator == null) {
@@ -79,11 +76,12 @@ public class Calculadora implements ICalculadora {
         return calcularTTW(atividade, fator);
     }
 
-    @Override
-    public Double calcularEmissoesHO(HO hub) throws IllegalArgumentException, NullPointerException {
-        if (hub == null) {
-            throw new NullPointerException("HO nulo");
-        }
+    // ============================
+    //   WTW = TTW + WTT
+    // ============================
+    public Double calcularWTW(Double ttw, Double wtt) {
+        if (ttw == null || wtt == null)
+            throw new NullPointerException("Valores nulos.");
 
         FatorEmissao fator = hub.getFatorEmissao();
         if (fator == null) {
@@ -99,53 +97,88 @@ public class Calculadora implements ICalculadora {
         return calcularTTW(atividade, fator);
     }
 
-    @Override
-    public Double calcularEmissoesCadeia(TC cadeias) throws IllegalArgumentException, NullPointerException {
-        if (cadeias == null) {
-            throw new NullPointerException("Cadeia nula");
-        }
+    // ============================
+    //   INTENSIDADE = emissao / atividade
+    // ============================
+    public Double calcularIntensidade(Double emissao, Double atividade) {
+        if (emissao == null || atividade == null)
+            throw new NullPointerException("Valores nulos.");
 
-        List<TCE> elementos = cadeias.getElementos();
-        if (elementos == null) {
-            throw new NullPointerException("Elementos da cadeia nulos");
-        }
+        if (emissao <= 0 || atividade <= 0)
+            throw new IllegalArgumentException("Valores inválidos.");
 
-        if (elementos.isEmpty()) {
-            throw new IllegalArgumentException("A cadeia de transporte não possui elementos para cálculo.");
-        }
-
-        double emissaoTotal = 0d;
-        for (TCE elemento : elementos) {
-            if (elemento instanceof TO) {
-                emissaoTotal += calcularEmissoesTO((TO) elemento);
-            } else if (elemento instanceof HO) {
-                emissaoTotal += calcularEmissoesHO((HO) elemento);
-            } else {
-                throw new IllegalArgumentException("Tipo de elemento desconhecido na cadeia.");
-            }
-        }
-
-        return emissaoTotal;
-    }
-
-    @Override
-    public Double calcularIntensidade(Double emissao, Double atividade) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(emissao, "emissão");
-        ensurePositive(atividade, "atividade");
         return emissao / atividade;
     }
 
-    @Override
-    public Double calcularTTW(Double atividade, FatorEmissao fator) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(atividade, "atividade");
-        validateFator(fator);
+    // ============================
+    //   ATIVIDADE — TO
+    // ============================
+    public Double calcularAtividadeTO(TO to) {
+        if (to == null)
+            throw new NullPointerException("TO nulo.");
+
+        List<FatorEmissao> fatores = to.getFatoresEmissao();
+
+        if (fatores == null)
+            throw new IllegalArgumentException("Lista nula.");
+
+        if (fatores.isEmpty())
+            throw new IllegalArgumentException("Lista vazia.");
+
+        FatorEmissao fator = fatores.get(0);
+
+        if (fator.getValor() == null)
+            throw new NullPointerException("Fator sem valor.");
+
+        return fator.getValor();
+    }
+
+    // ============================
+    //   ATIVIDADE — HO
+    // ============================
+    public Double calcularAtividadeHO(HO ho) {
+        if (ho == null)
+            throw new NullPointerException("HO nulo.");
+
+        List<FatorEmissao> fatores = ho.getFatorEmissao();
+
+        if (fatores == null)
+            throw new IllegalArgumentException("Lista nula.");
+
+        if (fatores.isEmpty())
+            throw new IllegalArgumentException("Lista vazia.");
+
+        FatorEmissao fator = fatores.get(0);
+
+        if (fator.getValor() == null)
+            throw new IllegalArgumentException("Fator sem valor.");
+
+        return fator.getValor();
+    }
+
+    // ============================
+    //   TTW = atividade * fator
+    // ============================
+    public Double calcularTTW(Double atividade, FatorEmissao fator) {
+        if (atividade == null || fator == null)
+            throw new NullPointerException("Valores nulos.");
+
+        if (atividade < 0 || fator.getValor() == null || fator.getValor() < 0)
+            throw new IllegalArgumentException("Valores inválidos.");
+
         return atividade * fator.getValor();
     }
 
-    @Override
-    public Double calcularWTT(Double atividade, FatorEmissao fator) throws IllegalArgumentException, NullPointerException {
-        ensurePositive(atividade, "atividade");
-        validateFator(fator);
+    // ============================
+    //   WTT = atividade * fator
+    // ============================
+    public Double calcularWTT(Double atividade, FatorEmissao fator) {
+        if (atividade == null || fator == null)
+            throw new NullPointerException("Valores nulos.");
+
+        if (atividade < 0 || fator.getValor() == null || fator.getValor() < 0)
+            throw new IllegalArgumentException("Valores inválidos.");
+
         return atividade * fator.getValor();
     }
 
