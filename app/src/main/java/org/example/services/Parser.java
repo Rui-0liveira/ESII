@@ -49,7 +49,8 @@ public class Parser implements IParser {
         }
 
         TC cadeia = new TC(0, nome, "");
-        cadeia.setElementos(new ArrayList<>());
+        java.util.Map<String, TO> toMap = new java.util.LinkedHashMap<>();
+        java.util.List<HO> hoList = new ArrayList<>();
 
         for (String linha : data) {
             if (linha == null || linha.trim().isEmpty()) {
@@ -64,19 +65,35 @@ public class Parser implements IParser {
             String tipo = identificarTipoRegistro(tokens);
             try {
                 if (REGISTRO_TO.equals(tipo)) {
-                    cadeia.getElementos().add(parseTO(tokens));
+                    TO novoTO = parseTO(tokens);
+                    String chave = novoTO.getId() + "|" + novoTO.getNome();
+                    TO existente = toMap.get(chave);
+                    if (existente == null) {
+                        toMap.put(chave, novoTO);
+                    } else {
+                        // Adiciona fatores do novo TO ao existente
+                        if (novoTO.getFatoresEmissao() != null) {
+                            if (existente.getFatoresEmissao() == null) {
+                                existente.setFatoresEmissao(new ArrayList<>());
+                            }
+                            existente.getFatoresEmissao().addAll(novoTO.getFatoresEmissao());
+                        }
+                    }
                 } else if (REGISTRO_HO.equals(tipo)) {
-                    cadeia.getElementos().add(parseHO(tokens));
+                    hoList.add(parseHO(tokens));
                 }
             } catch (RuntimeException ignored) {
                 // Linhas mal formatadas são ignoradas, garantindo resiliência na importação
             }
         }
 
-        if (cadeia.getElementos().isEmpty()) {
+        java.util.List<TCE> elementos = new ArrayList<>();
+        elementos.addAll(toMap.values());
+        elementos.addAll(hoList);
+        if (elementos.isEmpty()) {
             throw new IllegalArgumentException("Nenhum elemento válido foi encontrado.");
         }
-
+        cadeia.setElementos(elementos);
         return cadeia;
     }
 

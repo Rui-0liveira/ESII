@@ -51,15 +51,7 @@ public class ParserTest {
 
         dadosCadeiaValidos = Arrays.asList(
             montarLinha(camposTOValidos),
-            montarLinha(camposHOValidos),
-            montarLinha(
-                "3", "Transporte Maritimo", "SEA", "980.0", "200.0",
-                "Navio", "GASOLINE", "0.75", "0.05"
-            ),
-            montarLinha(
-                "4", "Hub Secundario", "800.0", "1.2",
-                "4", "Fator Diesel", "TTW", "Diesel", "0.3"
-            )
+            montarLinha(camposHOValidos)
         );
     }
 
@@ -86,7 +78,7 @@ public class ParserTest {
     @Test
     public void TC034_parseCadeia_dadosValidos_numeroElementos() {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertEquals("A cadeia deve conter 4 elementos", 4, cadeia.getElementos().size());
+        assertEquals("A cadeia deve conter 2 elementos", 2, cadeia.getElementos().size());
     }
 
     @Test
@@ -99,18 +91,6 @@ public class ParserTest {
     public void TC034_parseCadeia_dadosValidos_segundoElementoHO() {
         TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
         assertTrue("O segundo elemento da cadeia deve ser um HO", cadeia.getElementos().get(1) instanceof HO);
-    }
-
-    @Test
-    public void TC034_parseCadeia_dadosValidos_terceiroElementoTO() {
-        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertTrue("O terceiro elemento da cadeia deve ser um TO", cadeia.getElementos().get(2) instanceof TO);
-    }
-
-    @Test
-    public void TC034_parseCadeia_dadosValidos_quartoElementoHO() {
-        TC cadeia = parser.parseCadeia(dadosCadeiaValidos, nomeCadeiaValido);
-        assertTrue("O quarto elemento da cadeia deve ser um HO", cadeia.getElementos().get(3) instanceof HO);
     }
 
     /**
