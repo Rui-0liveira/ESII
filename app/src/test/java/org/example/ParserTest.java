@@ -19,8 +19,17 @@ import static org.junit.Assert.*;
  */
 public class ParserTest {
 
-    private static final String NOME_CADEIA = "Cadeia Rodoviaria";
-    private static final String VALOR_NENHUM = "NENHUM";
+    private static final String NOME_CADEIA = "Nome"; 
+    private static final String DESC = "Descricao";
+    private static final String TO_NOME = "Transporte Rodoviario";
+    private static final String TO_TIPO = "TO";
+    private static final String TO_VEICULO = "Camiao";
+    private static final String TO_FATOR = "WTT";
+    private static final String TO_MODO = "RODOVIARIO";
+    private static final String TO_COMBUSTIVEL = "DIESEL";
+    private static final String TO_DIST = "100";
+    private static final String TO_FATORVAL = "0.8";
+    private static final String TO_RET = "0.1";
 
     private Parser parser;
     private List<String> dadosCadeiaValidos;
@@ -38,15 +47,15 @@ public class ParserTest {
         nomeCadeiaValido = NOME_CADEIA;
 
         camposTOValidos = new String[]{
-            "1", NOME_CADEIA, "Descricao", "1", "Transporte Rodoviario", "TO", "RODOVIARIO", "150.5", "20.0", "Camiao", "DIESEL", "0.85", "0.2", "0", "0", "WTT", "0.6"
+            "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, "150.5", "20.0", TO_VEICULO, TO_COMBUSTIVEL, "0.85", "0.2", "0", "0", TO_FATOR, "0.6"
         };
 
         camposHOValidos = new String[]{
-            "1", NOME_CADEIA, "Descricao", "2", "Hub Principal", "HO", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
+            "1", NOME_CADEIA, DESC, "2", "Hub Principal", "HO", "", "0", "0", "", "ELETRICIDADE", "1", "0", "500.0", "1.1", "ENERGIA", "0.6"
         };
 
         camposFatorValidos = new String[]{
-            "1", NOME_CADEIA, "Descricao", "3", "Fator Eletrico", "WTT", VALOR_NENHUM, "0", "0", VALOR_NENHUM, "ELETRICIDADE", "1", "0", "0", "0", "WTT", "0.6"
+            "1", NOME_CADEIA, DESC, "3", "Fator Eletrico", TO_FATOR, "", "0", "0", "", "ELETRICIDADE", "1", "0", "0", "0", TO_FATOR, "0.6"
         };
 
         dadosCadeiaValidos = Arrays.asList(
@@ -293,5 +302,95 @@ public class ParserTest {
     @Test(expected = NullPointerException.class)
     public void TC046_parseFator_arrayNulo() {
         parser.parseFator((String[]) null);
+    }
+
+    /**
+     * Testa se múltiplos TOs com mesmo id+nome combinam fatores de emissão (quantidade).
+     */
+    @Test
+    public void testCombinaFatoresEmissaoParaTOsRepetidosQuantidade() {
+        String[] to1 = new String[]{
+            "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET, "0", "0", TO_FATOR, "0.5"
+        };
+        String[] to2 = new String[]{
+            "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET, "0", "0", "TTW", "1.2"
+        };
+        List<String> linhas = Arrays.asList(montarLinha(to1), montarLinha(to2));
+        TC cadeia = parser.parseCadeia(linhas, nomeCadeiaValido);
+        assertEquals("Deve haver apenas um TO", 1, cadeia.getElementos().size());
+    }
+
+    /**
+     * Testa se múltiplos TOs com mesmo id+nome combinam fatores de emissão (conteúdo).
+     */
+    @Test
+    public void testCombinaFatoresEmissaoParaTOsRepetidosFatores() {
+        String[] to1 = new String[]{
+            "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET, "0", "0", TO_FATOR, "0.5"
+        };
+        String[] to2 = new String[]{
+            "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET, "0", "0", "TTW", "1.2"
+        };
+        List<String> linhas = Arrays.asList(montarLinha(to1), montarLinha(to2));
+        TC cadeia = parser.parseCadeia(linhas, nomeCadeiaValido);
+        assertEquals("Deve combinar 2 fatores de emissão", 2, ((TO) cadeia.getElementos().get(0)).getFatoresEmissao().size());
+    }
+
+    /**
+     * Testa se linhas em branco ou nulas são ignoradas.
+     */
+    @Test
+    public void testIgnoraLinhasEmBrancoOuNulas() {
+        List<String> linhas = Arrays.asList(
+            montarLinha(camposTOValidos),
+            "   ",
+            null,
+            montarLinha(camposHOValidos)
+        );
+        TC cadeia = parser.parseCadeia(linhas, nomeCadeiaValido);
+        assertEquals("Deve conter 2 elementos válidos", 2, cadeia.getElementos().size());
+    }
+
+    /**
+     * Testa se valores numéricos inválidos lançam IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testValorNumericoInvalido() {
+        String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
+        camposInvalidos[7] = "abc";
+        parser.parseTO(camposInvalidos);
+    }
+
+    /**
+     * Testa se enums inválidos lançam IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testModoTransporteInvalido() {
+        String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
+        camposInvalidos[6] = "INVALIDO";
+        parser.parseTO(camposInvalidos);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testTipoCombustivelInvalido() {
+        String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
+        camposInvalidos[10] = "INVALIDO";
+        parser.parseTO(camposInvalidos);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testTipoFatorEmissaoInvalido() {
+        String[] camposInvalidos = Arrays.copyOf(camposFatorValidos, camposFatorValidos.length);
+        camposInvalidos[15] = "INVALIDO";
+        parser.parseFator(camposInvalidos);
+    }
+
+    /**
+     * Testa se o parser lança IllegalArgumentException se nenhum TO ou HO válido for encontrado.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testNenhumElementoValido() {
+        List<String> linhas = Arrays.asList("", "   ", null);
+        parser.parseCadeia(linhas, nomeCadeiaValido);
     }
 }
