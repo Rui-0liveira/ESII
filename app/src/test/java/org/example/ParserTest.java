@@ -111,95 +111,11 @@ public class ParserTest {
     }
 
     /**
-     * TC043: Recebe um array válido.
-     * Resultado Esperado: Retorna um objeto TO não nulo.
-     */
-    @Test
-    public void TC043_parseTO_ArrayValido_NaoNulo() {
-        TO to = parser.parseTO(camposTOValidos);
-        assertNotNull("O objeto TO não deve ser nulo", to);
-    }
-
-    /**
-     * TC044: Recebe um array inválido.
-     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void TC044_parseTO_ArrayIncompleto_LancaIllegalArgumentException() {
-        parser.parseTO("1", "TO invalido");
-    }
-
-    /**
-     * TC045: Recebe um array nulo.
-     * Resultado Esperado: Lança uma exceção NullPointerException.
-     */
-    @Test(expected = NullPointerException.class)
-    public void TC045_parseTO_ArrayNulo_LancaNullPointerException() {
-        parser.parseTO((String[]) null);
-    }
-
-    /**
-     * TC046: Recebe um array válido.
-     * Resultado Esperado: Retorna um objeto HO não nulo.
-     */
-    @Test
-    public void TC046_parseHO_ArrayValido_NaoNulo() {
-        HO ho = parser.parseHO(camposHOValidos);
-        assertNotNull("O objeto HO não deve ser nulo", ho);
-    }
-
-    /**
-     * TC047: Recebe um array inválido.
-     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void TC047_parseHO_ArrayIncompleto_LancaIllegalArgumentException() {
-        parser.parseHO("2", "HO invalido", "100.0");
-    }
-
-    /**
-     * TC048: Recebe um array nulo.
-     * Resultado Esperado: Lança uma exceção NullPointerException.
-     */
-    @Test(expected = NullPointerException.class)
-    public void TC048_parseHO_ArrayNulo_LancaNullPointerException() {
-        parser.parseHO((String[]) null);
-    }
-
-    /**
-     * TC049: Recebe um array válido.
-     * Resultado Esperado: Retorna um fator de emissão não nulo.
-     */
-    @Test
-    public void TC049_parseFator_ArrayValido_NaoNulo() {
-        FatorEmissao fator = parser.parseFator(camposFatorValidos);
-        assertNotNull("O fator de emissão não deve ser nulo", fator);
-    }
-
-    /**
-     * TC050: Recebe um array inválido.
-     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void TC050_parseFator_ArrayIncompleto_LancaIllegalArgumentException() {
-        parser.parseFator("3", "Fator incompleto");
-    }
-
-    /**
-     * TC051: Recebe um array nulo.
-     * Resultado Esperado: Lança uma exceção NullPointerException.
-     */
-    @Test(expected = NullPointerException.class)
-    public void TC051_parseFator_ArrayNulo_LancaNullPointerException() {
-        parser.parseFator((String[]) null);
-    }
-
-    /**
-     * TC052: Recebe duas linhas TO com mesmo id e nome.
+     * TC043: Recebe duas linhas TO com mesmo id e nome.
      * Resultado Esperado: Combina os fatores de emissão, mantendo apenas um TO na cadeia.
      */
     @Test
-    public void TC052_parseCadeia_TOsRepetidos_CombinaQuantidadeFatores() {
+    public void TC043_parseCadeia_TOsRepetidos_CombinaQuantidadeFatores() {
         String[] to1 = new String[]{
             "1", NOME_CADEIA, DESC, "1", TO_NOME, TO_TIPO, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET, "0", "0", TO_FATOR, "0.5"
         };
@@ -212,11 +128,11 @@ public class ParserTest {
     }
 
     /**
-     * TC053: Recebe linhas válidas misturadas com linhas em branco e nulas.
+     * TC044: Recebe linhas válidas misturadas com linhas em branco e nulas.
      * Resultado Esperado: Apenas as linhas válidas são consideradas na cadeia.
      */
     @Test
-    public void TC053_parseCadeia_LinhasBrancasOuNulas_SaoIgnoradas() {
+    public void TC044_parseCadeia_LinhasBrancasOuNulas_SaoIgnoradas() {
         List<String> linhas = Arrays.asList(
             montarLinha(camposTOValidos),
             "   ",
@@ -228,101 +144,182 @@ public class ParserTest {
     }
 
     /**
-     * TC054: Recebe um TO com valor numérico inválido.
+     * TC045: Recebe apenas linhas vazias/nulas ou inválidas.
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException por não existir nenhum elemento válido.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC045_parseCadeia_NenhumElementoValido_LancaIllegalArgumentException() {
+        List<String> linhas = Arrays.asList("", "   ", null);
+        parser.parseCadeia(linhas, nomeCadeiaValido);
+    }
+
+    /**
+     * TC046: Recebe um array válido.
+     * Resultado Esperado: Retorna um objeto TO não nulo.
+     */
+    @Test
+    public void TC046_parseTO_ArrayValido_NaoNulo() {
+        TO to = parser.parseTO(camposTOValidos);
+        assertNotNull("O objeto TO não deve ser nulo", to);
+    }
+
+    /**
+     * TC047: Recebe um array inválido.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC054_parseTO_ValorNumericoInvalido_LancaIllegalArgumentException() {
+    public void TC047_parseTO_ArrayIncompleto_LancaIllegalArgumentException() {
+        parser.parseTO("1", "TO invalido");
+    }
+
+    /**
+     * TC048: Recebe um array nulo.
+     * Resultado Esperado: Lança uma exceção NullPointerException.
+     */
+    @Test(expected = NullPointerException.class)
+    public void TC048_parseTO_ArrayNulo_LancaNullPointerException() {
+        parser.parseTO((String[]) null);
+    }
+
+    /**
+     * TC049: Recebe um TO com valor numérico inválido.
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC049_parseTO_ValorNumericoInvalido_LancaIllegalArgumentException() {
         String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
         camposInvalidos[7] = "abc";
         parser.parseTO(camposInvalidos);
     }
 
     /**
-     * TC055: Recebe um TO com modo de transporte inválido.
+     * TC050: Recebe um TO com modo de transporte inválido.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC055_parseTO_ModoTransporteInvalido_LancaIllegalArgumentException() {
+    public void TC050_parseTO_ModoTransporteInvalido_LancaIllegalArgumentException() {
         String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
         camposInvalidos[6] = INVALIDO;
         parser.parseTO(camposInvalidos);
     }
 
     /**
-     * TC056: Recebe um TO com tipo de combustível inválido.
+     * TC051: Recebe um TO com tipo de combustível inválido.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC056_parseTO_TipoCombustivelInvalido_LancaIllegalArgumentException() {
+    public void TC051_parseTO_TipoCombustivelInvalido_LancaIllegalArgumentException() {
         String[] camposInvalidos = Arrays.copyOf(camposTOValidos, camposTOValidos.length);
         camposInvalidos[10] = INVALIDO;
         parser.parseTO(camposInvalidos);
     }
 
     /**
-     * TC057: Recebe um fator de emissão com tipo inválido.
-     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void TC057_parseFator_TipoInvalido_LancaIllegalArgumentException() {
-        String[] camposInvalidos = Arrays.copyOf(camposFatorValidos, camposFatorValidos.length);
-        camposInvalidos[15] = INVALIDO;
-        parser.parseFator(camposInvalidos);
-    }
-
-    /**
-     * TC058: Recebe apenas linhas vazias/nulas ou inválidas.
-     * Resultado Esperado: Lança uma exceção IllegalArgumentException por não existir nenhum elemento válido.
-     */
-    @Test(expected = IllegalArgumentException.class)
-    public void TC058_parseCadeia_NenhumElementoValido_LancaIllegalArgumentException() {
-        List<String> linhas = Arrays.asList("", "   ", null);
-        parser.parseCadeia(linhas, nomeCadeiaValido);
-    }
-
-    /**
-     * TC059: Recebe um TO no formato CSV com campos válidos.
+     * TC052: Recebe um TO no formato CSV com campos válidos.
      * Resultado Esperado: O nome do TO é lido corretamente.
      */
     @Test
-    public void TC059_parseTOFormatoCSV_CamposValidos_NomeCorreto() {
+    public void TC052_parseTOFormatoCSV_CamposValidos_NomeCorreto() {
         String[] camposCSV = {TO_TIPO, "1", TO_NOME, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL, TO_RET};
         TO to = parser.parseTO(camposCSV);
         assertEquals("Nome do TO no formato CSV incorreto", TO_NOME, to.getNome());
     }
 
     /**
-     * TC060: Recebe um TO no formato compacto com dados inválidos.
+     * TC053: Recebe um TO no formato compacto com dados inválidos.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC060_parseTO_FormatoCompactoInvalido_LancaIllegalArgumentException() {
-        // O formato compacto precisa ter pelo menos 9 campos, mas o parser pode exigir campos específicos.
-        // Se o parser não suportar, o teste espera IllegalArgumentException.
+    public void TC053_parseTO_FormatoCompactoInvalido_LancaIllegalArgumentException() {
         String[] camposCompacto = {TO_TIPO, "1", TO_NOME, TO_MODO, TO_DIST, "10", TO_VEICULO, TO_COMBUSTIVEL, TO_FATORVAL};
         parser.parseTO(camposCompacto);
     }
 
     /**
-     * TC061: Recebe um HO no formato CSV com dados inválidos.
+     * TC054: Recebe um array válido.
+     * Resultado Esperado: Retorna um objeto HO não nulo.
+     */
+    @Test
+    public void TC054_parseHO_ArrayValido_NaoNulo() {
+        HO ho = parser.parseHO(camposHOValidos);
+        assertNotNull("O objeto HO não deve ser nulo", ho);
+    }
+
+    /**
+     * TC055: Recebe um array inválido.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC061_parseHO_FormatoCSVInvalido_LancaIllegalArgumentException() {
-        // O formato CSV para HO pode não ser suportado pelo parser, então espera IllegalArgumentException.
+    public void TC055_parseHO_ArrayIncompleto_LancaIllegalArgumentException() {
+        parser.parseHO("2", "HO invalido", "100.0");
+    }
+
+    /**
+     * TC056: Recebe um array nulo.
+     * Resultado Esperado: Lança uma exceção NullPointerException.
+     */
+    @Test(expected = NullPointerException.class)
+    public void TC056_parseHO_ArrayNulo_LancaNullPointerException() {
+        parser.parseHO((String[]) null);
+    }
+
+    /**
+     * TC057: Recebe um HO no formato CSV com dados inválidos.
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC057_parseHO_FormatoCSVInvalido_LancaIllegalArgumentException() {
         String[] camposCSV = {"HO", "2", HUB_PRINCIPAL, "", "0", "0", "", ELETRICIDADE, "1", "500.0"};
         parser.parseHO(camposCSV);
     }
 
     /**
-     * TC062: Recebe um HO no formato compacto com dados inválidos.
+     * TC058: Recebe um HO no formato compacto com dados inválidos.
      * Resultado Esperado: Lança uma exceção IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC062_parseHO_FormatoCompactoInvalido_LancaIllegalArgumentException() {
+    public void TC058_parseHO_FormatoCompactoInvalido_LancaIllegalArgumentException() {
         String[] camposCompacto = {"HO", "2", HUB_PRINCIPAL, "", "0", "0", "", ELETRICIDADE, "1"};
         parser.parseHO(camposCompacto);
+    }
+
+    /**
+     * TC059: Recebe um array válido.
+     * Resultado Esperado: Retorna um fator de emissão não nulo.
+     */
+    @Test
+    public void TC059_parseFator_ArrayValido_NaoNulo() {
+        FatorEmissao fator = parser.parseFator(camposFatorValidos);
+        assertNotNull("O fator de emissão não deve ser nulo", fator);
+    }
+
+    /**
+     * TC060: Recebe um array inválido.
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC060_parseFator_ArrayIncompleto_LancaIllegalArgumentException() {
+        parser.parseFator("3", "Fator incompleto");
+    }
+
+    /**
+     * TC061: Recebe um array nulo.
+     * Resultado Esperado: Lança uma exceção NullPointerException.
+     */
+    @Test(expected = NullPointerException.class)
+    public void TC061_parseFator_ArrayNulo_LancaNullPointerException() {
+        parser.parseFator((String[]) null);
+    }
+
+    /**
+     * TC062: Recebe um fator de emissão com tipo inválido.
+     * Resultado Esperado: Lança uma exceção IllegalArgumentException.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void TC062_parseFator_TipoInvalido_LancaIllegalArgumentException() {
+        String[] camposInvalidos = Arrays.copyOf(camposFatorValidos, camposFatorValidos.length);
+        camposInvalidos[15] = INVALIDO;
+        parser.parseFator(camposInvalidos);
     }
 
     /**
@@ -384,7 +381,7 @@ public class ParserTest {
      */
     @Test(expected = IllegalArgumentException.class)
     public void TC068_parseTOFormatoCompacto_CamposInvalidos_LancaIllegalArgumentException() {
-        String[] camposCompacto = {TO_TIPO, "1"}; // Muito curto
+        String[] camposCompacto = {TO_TIPO, "1"};
         parser.parseTOFormatoCompacto(camposCompacto);
     }
 
