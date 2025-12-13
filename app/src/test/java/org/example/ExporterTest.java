@@ -28,6 +28,7 @@ public class ExporterTest {
     private TC cadeiaComElementosTO;
     private TC cadeiaComElementosHO;
     private TC cadeiaComElementosMistos;
+    private TC cadeiaComMultiplosElementos;
 
     private static final String REPORTS_DIR = "relatorios";
 
@@ -101,6 +102,45 @@ public class ExporterTest {
         elementosMistos.add(to4);
         
         cadeiaComElementosMistos.setElementos(elementosMistos);
+    
+        // Cadeia com múltiplos elementos de diferentes características
+        cadeiaComMultiplosElementos = new TC(6, "Cadeia Completa", "Cadeia com diversos elementos");
+        List<org.example.models.TCE> multiplosElementos = new ArrayList<>();
+        
+        // Transporte de curta distância
+        TO to5 = new TO("TO5", "Transporte Curto", ModoTransporteEnum.RODOVIARIO, 50.0, 5.0, 
+                       "Van", TipoCombustivelEnum.DIESEL, 0.6, 0.5);
+        FatorEmissao fe5 = new FatorEmissao(TipoFatorEmissaoEnum.TTW, "DIESEL", 2.5);
+        to5.setFatoresEmissao(List.of(fe5));
+        multiplosElementos.add(to5);
+        
+        // Transporte de média distância
+        TO to6 = new TO("TO6", "Transporte Médio", ModoTransporteEnum.FERROVIARIO, 300.0, 40.0, 
+                       "Trem Carga", TipoCombustivelEnum.ELETRICIDADE, 0.9, 0.3);
+        FatorEmissao fe6 = new FatorEmissao(TipoFatorEmissaoEnum.WTW, "ELETRICIDADE", 0.9);
+        to6.setFatoresEmissao(List.of(fe6));
+        multiplosElementos.add(to6);
+        
+        // Transporte de longa distância
+        TO to7 = new TO("TO7", "Transporte Longo", ModoTransporteEnum.MARITIMO, 2000.0, 100.0, 
+                       "Cargueiro", TipoCombustivelEnum.DIESEL, 0.95, 0.2);
+        FatorEmissao fe7 = new FatorEmissao(TipoFatorEmissaoEnum.TTW, "DIESEL", 3.0);
+        to7.setFatoresEmissao(List.of(fe7));
+        multiplosElementos.add(to7);
+        
+        // Hub pequeno
+        HO ho4 = new HO("HO4", "Hub Pequeno", 50.0, 0.7);
+        FatorEmissao feHub4 = new FatorEmissao(TipoFatorEmissaoEnum.TTW, "ELETRICIDADE", 0.45);
+        ho4.setFatorEmissao(feHub4);
+        multiplosElementos.add(ho4);
+        
+        // Hub médio
+        HO ho5 = new HO("HO5", "Hub Médio", 120.0, 0.85);
+        FatorEmissao feHub5 = new FatorEmissao(TipoFatorEmissaoEnum.WTW, "ELETRICIDADE", 0.55);
+        ho5.setFatorEmissao(feHub5);
+        multiplosElementos.add(ho5);
+        
+        cadeiaComMultiplosElementos.setElementos(multiplosElementos);
     }
 
     /**
@@ -314,6 +354,61 @@ public class ExporterTest {
     @Test(expected = NullPointerException.class)
     public void TC063_gerarRelatorioPorCaracteristicas_listaTCENula() {
         exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteComListaNula);
+    }
+
+    /**
+     * TC064: Gera relatório por características com cadeia contendo operações TO.
+     * Resultado Esperado: Documento criado com agrupamentos por modo, distância, carga e emissões.
+     */
+    @Test
+    public void TC064_gerarRelatorioPorCaracteristicas_cadeiaComTO() {
+        try {
+            exporter.gerarRelatorioPorCaracteristicas(cadeiaComElementosTO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_caracteristicas"));
+            assertNotNull("Deve haver arquivos criados", files);
+            assertTrue("Deve ter criado pelo menos um arquivo", files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC065: Gera relatório por características com cadeia sem elementos TO.
+     * Resultado Esperado: Documento criado indicando ausência de operações TO.
+     */
+    @Test
+    public void TC065_gerarRelatorioPorCaracteristicas_cadeiaSemTO() {
+        try {
+            exporter.gerarRelatorioPorCaracteristicas(cadeiaComElementosHO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_caracteristicas"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC066: Gera relatório por características com múltiplos elementos de diferentes características.
+     * Resultado Esperado: Documento criado agrupando corretamente por todas as características.
+     */
+    @Test
+    public void TC066_gerarRelatorioPorCaracteristicas_cadeiaCompleta() {
+        try {
+            exporter.gerarRelatorioPorCaracteristicas(cadeiaComMultiplosElementos);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_caracteristicas"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+            assertTrue("Arquivo deve conter agrupamentos detalhados", files[0].length() > 500);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
     }
 
     /**
