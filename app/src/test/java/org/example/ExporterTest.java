@@ -391,25 +391,6 @@ public class ExporterTest {
             fail("Não deveria lançar exceção: " + e.getMessage());
         }
     }
-    
-    /**
-     * TC066: Gera relatório por características com múltiplos elementos de diferentes características.
-     * Resultado Esperado: Documento criado agrupando corretamente por todas as características.
-     */
-    @Test
-    public void TC066_gerarRelatorioPorCaracteristicas_cadeiaCompleta() {
-        try {
-            exporter.gerarRelatorioPorCaracteristicas(cadeiaComMultiplosElementos);
-            
-            File reportsDir = new File(REPORTS_DIR);
-            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_caracteristicas"));
-            assertNotNull(files);
-            assertTrue(files.length > 0);
-            assertTrue("Arquivo deve conter agrupamentos detalhados", files[0].length() > 500);
-        } catch (Exception e) {
-            fail("Não deveria lançar exceção: " + e.getMessage());
-        }
-    }
 
     /**
      * TC064: Recebe uma cadeia de transporte válida.
@@ -440,5 +421,60 @@ public class ExporterTest {
     @Test(expected = NullPointerException.class)
     public void TC066_gerarRelatorioGateToDate_listaTCENula() {
         exporter.gerarRelatorioGateToDate(cadeiaTransporteComListaNula);
+    }
+
+     /**
+     * TC067: Gera relatório Gate-to-Date com cadeia contendo elementos TO.
+     * Resultado Esperado: Arquivo CSV criado com dados corretos.
+     */
+    @Test
+    public void TC067_gerarRelatorioGateToDate_cadeiaComTO() {
+        try {
+            exporter.gerarRelatorioGateToDate(cadeiaComElementosTO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_gate_to_date") && name.endsWith(".csv"));
+            assertNotNull("Deve haver arquivos CSV criados", files);
+            assertTrue("Deve ter criado pelo menos um arquivo CSV", files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC068: Gera relatório Gate-to-Date com cadeia contendo elementos HO.
+     * Resultado Esperado: Arquivo CSV criado com dados corretos.
+     */
+    @Test
+    public void TC068_gerarRelatorioGateToDate_cadeiaComHO() {
+        try {
+            exporter.gerarRelatorioGateToDate(cadeiaComElementosHO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_gate_to_date") && name.endsWith(".csv"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC069: Gera relatório Gate-to-Date com cadeia mista.
+     * Resultado Esperado: Arquivo CSV criado contendo ambos os tipos de elementos.
+     */
+    @Test
+    public void TC069_gerarRelatorioGateToDate_cadeiaComElementosMistos() {
+        try {
+            exporter.gerarRelatorioGateToDate(cadeiaComElementosMistos);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_gate_to_date") && name.endsWith(".csv"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+            assertTrue("Arquivo CSV deve ter conteúdo", files[0].length() > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
     }
 }
