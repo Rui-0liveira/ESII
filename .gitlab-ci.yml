@@ -26,7 +26,7 @@ build:
     - docker-runner-grupo-s
   artifacts: 
     paths:
-      - build/libs/*.jar 
+      - app/build/libs/*.jar 
     expire_in: 1 week
 
 test_black_box: 
@@ -37,7 +37,7 @@ test_black_box:
     - ./gradlew test
   artifacts: 
     paths:
-      - build/test-results/test/TEST-*.xml 
+      - app/build/test-results/test/TEST-*.xml 
 
 test_white_box: 
   stage: test
@@ -47,7 +47,7 @@ test_white_box:
     - ./gradlew jacocoTestReport
   artifacts: 
     paths:
-      - build/reports/jacoco* 
+      - app/build/reports/jacoco* 
 
 code-smell:
   stage: code-smell
@@ -57,7 +57,7 @@ code-smell:
     - ./gradlew pmdMain pmdTest
   artifacts:
     paths:
-      - build/reports/pmd/
+      - app/build/reports/pmd/
     expire_in: 1 week
   allow_failure: true
 
