@@ -198,9 +198,6 @@ public class ExporterTest {
         }
     }
 
-
-
-
     /**
      * TC058: Recebe uma cadeia de transporte válida.
      * Resultado Esperado: Documento criado com sucesso.
@@ -231,6 +228,61 @@ public class ExporterTest {
     @Test(expected = NullPointerException.class)
     public void TC060_gerarRelatorioPorTipoDeElemento_listaTCENula() {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteComListaNula);
+    }
+
+     /**
+     * TC061: Gera relatório por tipo de elemento com cadeia contendo apenas TO.
+     * Resultado Esperado: Documento criado agrupando corretamente.
+     */
+    @Test
+    public void TC061_gerarRelatorioPorTipoDeElemento_cadeiaComTO() {
+        try {
+            exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosTO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_tipo_elemento"));
+            assertNotNull("Deve haver arquivos criados", files);
+            assertTrue("Deve ter criado pelo menos um arquivo", files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC062: Gera relatório por tipo de elemento com cadeia contendo apenas HO.
+     * Resultado Esperado: Documento criado agrupando corretamente.
+     */
+    @Test
+    public void TC062_gerarRelatorioPorTipoDeElemento_cadeiaComHO() {
+        try {
+            exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosHO);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_tipo_elemento"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * TC063: Gera relatório por tipo de elemento com cadeia mista.
+     * Resultado Esperado: Documento criado separando TO e HO corretamente.
+     */
+    @Test
+    public void TC063_gerarRelatorioPorTipoDeElemento_cadeiaComElementosMistos() {
+        try {
+            exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosMistos);
+            
+            File reportsDir = new File(REPORTS_DIR);
+            File[] files = reportsDir.listFiles((dir, name) -> name.startsWith("relatorio_por_tipo_elemento"));
+            assertNotNull(files);
+            assertTrue(files.length > 0);
+            assertTrue("Arquivo deve ter conteúdo significativo", files[0].length() > 100);
+        } catch (Exception e) {
+            fail("Não deveria lançar exceção: " + e.getMessage());
+        }
     }
 
     /**
