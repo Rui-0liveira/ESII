@@ -151,11 +151,11 @@ public class ExporterTest {
     }
 
     /**
-     * TC055: Recebe uma cadeia de transporte válida.
+     * TC085: Recebe uma cadeia de transporte válida.
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC055_gerarRelatorioPorElemento_cadeiaValida() {
+    public void TC085_gerarRelatorioPorElemento_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorElemento(cadeiaTransporteValida);
         } catch (Exception e) {
@@ -164,29 +164,29 @@ public class ExporterTest {
     }
 
     /**
-     * TC056: Recebe uma cadeia de transporte inválida (Null).
+     * TC086: Recebe uma cadeia de transporte inválida (Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC056_gerarRelatorioPorElemento_cadeiaNula() {
+    public void TC086_gerarRelatorioPorElemento_cadeiaNula() {
         exporter.gerarRelatorioPorElemento(null);
     }
 
     /**
-     * TC057: Recebe uma cadeia de transporte inválida (lista de TCE Null).
+     * TC087: Recebe uma cadeia de transporte inválida (lista de TCE Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC057_gerarRelatorioPorElemento_listaTCENula() {
+    public void TC087_gerarRelatorioPorElemento_listaTCENula() {
         exporter.gerarRelatorioPorElemento(cadeiaTransporteComListaNula);
     }
 
     /**
-     * TC058: Gera relatório por elemento com cadeia contendo elementos TO.
+     * TC088: Gera relatório por elemento com cadeia contendo elementos TO.
      * Resultado Esperado: Documento criado com sucesso e arquivo existe.
      */
     @Test
-    public void TC058_gerarRelatorioPorElemento_cadeiaComTO() throws Exception {
+    public void TC088_gerarRelatorioPorElemento_cadeiaComTO() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosTO);
         
         // Verificar se o diretório foi criado
@@ -195,10 +195,10 @@ public class ExporterTest {
     }
     
     /**
-     * TC058b: Verifica se o arquivo de relatório por elemento foi criado.
+     * TC089: Verifica se o arquivo de relatório por elemento foi criado.
      */
     @Test
-    public void TC058b_verificaArquivoCriadoComTO() throws Exception {
+    public void TC089_verificaArquivoCriadoComTO() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosTO);
         File reportsDir = new File(REPORTS_DIR);
         File[] files = reportsDir.listFiles((dir, name) -> name.startsWith(RELATORIO_POR_ELEMENTO));
@@ -206,11 +206,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC059: Gera relatório por elemento com cadeia contendo elementos HO.
+     * TC090: Gera relatório por elemento com cadeia contendo elementos HO.
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC059_gerarRelatorioPorElemento_cadeiaComHO() throws Exception {
+    public void TC090_gerarRelatorioPorElemento_cadeiaComHO() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosHO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -218,10 +218,10 @@ public class ExporterTest {
     }
     
     /**
-     * TC059b: Verifica se o arquivo de relatório foi criado com elementos HO.
+     * TC091: Verifica se o arquivo de relatório foi criado com elementos HO.
      */
     @Test
-    public void TC059b_verificaArquivoCriadoComHO() throws Exception {
+    public void TC091_verificaArquivoCriadoComHO() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosHO);
         File reportsDir = new File(REPORTS_DIR);
         File[] files = reportsDir.listFiles((dir, name) -> name.startsWith(RELATORIO_POR_ELEMENTO));
@@ -229,11 +229,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC060: Gera relatório por elemento com cadeia contendo elementos mistos (TO e HO).
+     * TC092: Gera relatório por elemento com cadeia contendo elementos mistos (TO e HO).
      * Resultado Esperado: Documento criado com sucesso processando ambos os tipos.
      */
     @Test
-    public void TC060_gerarRelatorioPorElemento_cadeiaComElementosMistos() throws Exception {
+    public void TC092_gerarRelatorioPorElemento_cadeiaComElementosMistos() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosMistos);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -242,10 +242,10 @@ public class ExporterTest {
     }
     
     /**
-     * TC060b: Verifica se o arquivo tem conteúdo com elementos mistos.
+     * TC093: Verifica se o arquivo tem conteúdo com elementos mistos.
      */
     @Test
-    public void TC060b_verificaConteudoArquivoMistos() throws Exception {
+    public void TC093_verificaConteudoArquivoMistos() throws Exception {
         exporter.gerarRelatorioPorElemento(cadeiaComElementosMistos);
         File reportsDir = new File(REPORTS_DIR);
         File[] files = reportsDir.listFiles((dir, name) -> name.startsWith(RELATORIO_POR_ELEMENTO));
@@ -253,11 +253,11 @@ public class ExporterTest {
     }
 
     /**
-     * TC058: Recebe uma cadeia de transporte válida.
+     * TC094: Recebe uma cadeia de transporte válida.
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC058_gerarRelatorioPorTipoDeElemento_cadeiaValida() {
+    public void TC094_gerarRelatorioPorTipoDeElemento_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteValida);
             // TODO: Quando implementado, verificar se o arquivo foi criado
@@ -267,29 +267,29 @@ public class ExporterTest {
     }
 
     /**
-     * TC059: Recebe uma cadeia de transporte inválida (Null).
+     * TC095: Recebe uma cadeia de transporte inválida (Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC059_gerarRelatorioPorTipoDeElemento_cadeiaNula() {
+    public void TC095_gerarRelatorioPorTipoDeElemento_cadeiaNula() {
         exporter.gerarRelatorioPorTipoDeElemento(null);
     }
 
     /**
-     * TC060: Recebe uma cadeia de transporte inválida (lista de TCE Null).
+     * TC096: Recebe uma cadeia de transporte inválida (lista de TCE Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC060_gerarRelatorioPorTipoDeElemento_listaTCENula() {
+    public void TC096_gerarRelatorioPorTipoDeElemento_listaTCENula() {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaTransporteComListaNula);
     }
 
-     /**
-     * TC061: Gera relatório por tipo de elemento com cadeia contendo apenas TO.
-     * Resultado Esperado: Documento criado agrupando corretamente.
-     */
+    /**
+    * TC097: Gera relatório por tipo de elemento com cadeia contendo apenas TO.
+    * Resultado Esperado: Documento criado agrupando corretamente.
+    */
     @Test
-    public void TC061_gerarRelatorioPorTipoDeElemento_cadeiaComTO() throws Exception {
+    public void TC097_gerarRelatorioPorTipoDeElemento_cadeiaComTO() throws Exception {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosTO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -298,11 +298,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC062: Gera relatório por tipo de elemento com cadeia contendo apenas HO.
+     * TC098: Gera relatório por tipo de elemento com cadeia contendo apenas HO.
      * Resultado Esperado: Documento criado agrupando corretamente.
      */
     @Test
-    public void TC062_gerarRelatorioPorTipoDeElemento_cadeiaComHO() throws Exception {
+    public void TC098_gerarRelatorioPorTipoDeElemento_cadeiaComHO() throws Exception {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosHO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -311,11 +311,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC063: Gera relatório por tipo de elemento com cadeia mista.
+     * TC099: Gera relatório por tipo de elemento com cadeia mista.
      * Resultado Esperado: Documento criado separando TO e HO corretamente.
      */
     @Test
-    public void TC063_gerarRelatorioPorTipoDeElemento_cadeiaComElementosMistos() throws Exception {
+    public void TC099_gerarRelatorioPorTipoDeElemento_cadeiaComElementosMistos() throws Exception {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosMistos);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -324,10 +324,10 @@ public class ExporterTest {
     }
     
     /**
-     * TC063b: Verifica se o arquivo tem conteúdo significativo.
+     * TC100: Verifica se o arquivo tem conteúdo significativo.
      */
     @Test
-    public void TC063b_verificaConteudoSignificativoTipoMistos() throws Exception {
+    public void TC100_verificaConteudoSignificativoTipoMistos() throws Exception {
         exporter.gerarRelatorioPorTipoDeElemento(cadeiaComElementosMistos);
         File reportsDir = new File(REPORTS_DIR);
         File[] files = reportsDir.listFiles((dir, name) -> name.startsWith(RELATORIO_POR_TIPO));
@@ -335,11 +335,11 @@ public class ExporterTest {
     }
 
     /**
-     * TC061: Recebe uma cadeia de transporte válida.
+     * TC101: Recebe uma cadeia de transporte válida.
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC061_gerarRelatorioPorCaracteristicas_cadeiaValida() {
+    public void TC101_gerarRelatorioPorCaracteristicas_cadeiaValida() {
         try {
             exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteValida);
         } catch (Exception e) {
@@ -348,29 +348,29 @@ public class ExporterTest {
     }
 
     /**
-     * TC062: Recebe uma cadeia de transporte inválida (Null).
+     * TC102: Recebe uma cadeia de transporte inválida (Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC062_gerarRelatorioPorCaracteristicas_cadeiaNula() {
+    public void TC102_gerarRelatorioPorCaracteristicas_cadeiaNula() {
         exporter.gerarRelatorioPorCaracteristicas(null);
     }
 
     /**
-     * TC063: Recebe uma cadeia de transporte inválida (lista de TCE Null).
+     * TC103: Recebe uma cadeia de transporte inválida (lista de TCE Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC063_gerarRelatorioPorCaracteristicas_listaTCENula() {
+    public void TC103_gerarRelatorioPorCaracteristicas_listaTCENula() {
         exporter.gerarRelatorioPorCaracteristicas(cadeiaTransporteComListaNula);
     }
 
     /**
-     * TC064: Gera relatório por características com cadeia contendo operações TO.
+     * TC104: Gera relatório por características com cadeia contendo operações TO.
      * Resultado Esperado: Documento criado com agrupamentos por modo, distância, carga e emissões.
      */
     @Test
-    public void TC064_gerarRelatorioPorCaracteristicas_cadeiaComTO() throws Exception {
+    public void TC104_gerarRelatorioPorCaracteristicas_cadeiaComTO() throws Exception {
         exporter.gerarRelatorioPorCaracteristicas(cadeiaComElementosTO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -379,11 +379,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC065: Gera relatório por características com cadeia sem elementos TO.
+     * TC105: Gera relatório por características com cadeia sem elementos TO.
      * Resultado Esperado: Documento criado indicando ausência de operações TO.
      */
     @Test
-    public void TC065_gerarRelatorioPorCaracteristicas_cadeiaSemTO() throws Exception {
+    public void TC105_gerarRelatorioPorCaracteristicas_cadeiaSemTO() throws Exception {
         exporter.gerarRelatorioPorCaracteristicas(cadeiaComElementosHO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -392,11 +392,11 @@ public class ExporterTest {
     }
 
     /**
-     * TC064: Recebe uma cadeia de transporte válida.
+     * TC106: Recebe uma cadeia de transporte válida.
      * Resultado Esperado: Documento criado com sucesso.
      */
     @Test
-    public void TC064_gerarRelatorioGateToDate_cadeiaValida() {
+    public void TC106_gerarRelatorioGateToDate_cadeiaValida() {
         try {
             exporter.gerarRelatorioGateToDate(cadeiaTransporteValida);
         } catch (Exception e) {
@@ -405,29 +405,29 @@ public class ExporterTest {
     }
 
     /**
-     * TC065: Recebe uma cadeia de transporte inválida (Null).
+     * TC107: Recebe uma cadeia de transporte inválida (Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC065_gerarRelatorioGateToDate_cadeiaNula() {
+    public void TC107_gerarRelatorioGateToDate_cadeiaNula() {
         exporter.gerarRelatorioGateToDate(null);
     }
 
     /**
-     * TC066: Recebe uma cadeia de transporte inválida (lista de TCE Null).
+     * TC108: Recebe uma cadeia de transporte inválida (lista de TCE Null).
      * Resultado Esperado: Lança uma exceção NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC066_gerarRelatorioGateToDate_listaTCENula() {
+    public void TC108_gerarRelatorioGateToDate_listaTCENula() {
         exporter.gerarRelatorioGateToDate(cadeiaTransporteComListaNula);
     }
 
-     /**
-     * TC067: Gera relatório Gate-to-Date com cadeia contendo elementos TO.
-     * Resultado Esperado: Arquivo CSV criado com dados corretos.
-     */
+    /**
+    * TC109: Gera relatório Gate-to-Date com cadeia contendo elementos TO.
+    * Resultado Esperado: Arquivo CSV criado com dados corretos.
+    */
     @Test
-    public void TC067_gerarRelatorioGateToDate_cadeiaComTO() throws Exception {
+    public void TC109_gerarRelatorioGateToDate_cadeiaComTO() throws Exception {
         exporter.gerarRelatorioGateToDate(cadeiaComElementosTO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -436,11 +436,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC068: Gera relatório Gate-to-Date com cadeia contendo elementos HO.
+     * TC110: Gera relatório Gate-to-Date com cadeia contendo elementos HO.
      * Resultado Esperado: Arquivo CSV criado com dados corretos.
      */
     @Test
-    public void TC068_gerarRelatorioGateToDate_cadeiaComHO() throws Exception {
+    public void TC110_gerarRelatorioGateToDate_cadeiaComHO() throws Exception {
         exporter.gerarRelatorioGateToDate(cadeiaComElementosHO);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -449,11 +449,11 @@ public class ExporterTest {
     }
     
     /**
-     * TC069: Gera relatório Gate-to-Date com cadeia mista.
+     * TC111: Gera relatório Gate-to-Date com cadeia mista.
      * Resultado Esperado: Arquivo CSV criado contendo ambos os tipos de elementos.
      */
     @Test
-    public void TC069_gerarRelatorioGateToDate_cadeiaComElementosMistos() throws Exception {
+    public void TC111_gerarRelatorioGateToDate_cadeiaComElementosMistos() throws Exception {
         exporter.gerarRelatorioGateToDate(cadeiaComElementosMistos);
         
         File reportsDir = new File(REPORTS_DIR);
@@ -462,10 +462,10 @@ public class ExporterTest {
     }
     
     /**
-     * TC069b: Verifica se o arquivo CSV tem conteúdo.
+     * TC112: Verifica se o arquivo CSV tem conteúdo.
      */
     @Test
-    public void TC069b_verificaConteudoCSVMistos() throws Exception {
+    public void TC112_verificaConteudoCSVMistos() throws Exception {
         exporter.gerarRelatorioGateToDate(cadeiaComElementosMistos);
         File reportsDir = new File(REPORTS_DIR);
         File[] files = reportsDir.listFiles((dir, name) -> name.startsWith(RELATORIO_GATE_TO_DATE) && name.endsWith(EXTENSAO_CSV));
