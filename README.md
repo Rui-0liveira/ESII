@@ -44,7 +44,7 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 | Categoria         | Ferramentas / Tecnologias          |
 | ----------------- | ---------------------------------- |
 | Linguagem         | Java                               |
-| IDE               | IntelliJ IDEA / VSCode             |
+| IDE               | VSCode                             |
 | Build & CI        | Gradle + GitLab CI/CD              |
 | Testes            | JUnit 5 + Jacoco                   |
 | Análise de Código | PMD                                |
@@ -62,7 +62,7 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 | **Pre-Game**            | Planeamento e configuração inicial     | SCM Plan, Arquitetura, Product Backlog                     |
 | **Sprint 1**            | Modelação e primeiros cálculos         | Diagrama de Classes, Casos de Teste, Implementação Inicial |
 | **Sprint 2**            | Cálculos avançados e dados secundários | Cálculo WTW, Integração de datasets, Testes e Métricas     |
-| **Sprint 3**            | Visualização e relatórios              | Interface JavaFX, Filtros, Exportação CSV                  |
+| **Sprint 3**            | Visualização e relatórios              | Filtros, Exportação CSV                  |
 | **Sprint 4 / Pos-Game** | Refinação e entrega final              | Relatórios, Vídeo de Demonstração, Documentação Final      |
 
 ---
@@ -92,7 +92,7 @@ A entrega inclui:
 
 * Código-fonte completo em Java.
 * Testes unitários e relatórios de cobertura.
-* Documentação técnica e vídeo de demonstração (≤ 2 minutos).
+* Documentação técnica.
 * Submissão via GitLab e Moodle (`ESII2526-GrupoXX-TP.zip`).
 
 ---
