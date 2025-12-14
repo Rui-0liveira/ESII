@@ -163,7 +163,7 @@ public class Parser implements IParser {
         return tokens;
     }
 
-    private String identificarTipoRegistro(String... tokens) {
+    public String identificarTipoRegistro(String... tokens) {
         if (tokens.length == TAMANHO_LISTA_VAZIA) {
             return VAZIO;
         }
@@ -254,7 +254,7 @@ public class Parser implements IParser {
         }
     }
 
-    private TO parseTOFormatoCompacto(String... campos) {
+    public TO parseTOFormatoCompacto(String... campos) {
         try {
             String id = campos[0].trim();
             String nome = campos[1].trim();
@@ -273,7 +273,7 @@ public class Parser implements IParser {
         }
     }
 
-    private HO parseHOFormatoCompleto(String... campos) {
+    public HO parseHOFormatoCompleto(String... campos) {
         try {
             String id = campos[3].trim();
             String nome = campos[4].trim();
@@ -315,7 +315,7 @@ public class Parser implements IParser {
         }
     }
 
-    private HO parseHOFormatoCompacto(String... campos) {
+    public HO parseHOFormatoCompacto(String... campos) {
         try {
             String id = campos[0].trim();
             String nome = campos[1].trim();
@@ -337,7 +337,7 @@ public class Parser implements IParser {
         }
     }
 
-    private FatorEmissao parseFatorFormatoCompleto(String... campos) {
+    public FatorEmissao parseFatorFormatoCompleto(String... campos) {
         try {
             int id = Integer.parseInt(campos[3].trim());
             TipoFatorEmissaoEnum tipo = TipoFatorEmissaoEnum.valueOf(campos[15].trim().toUpperCase(Locale.ROOT));
@@ -348,7 +348,7 @@ public class Parser implements IParser {
         }
     }
 
-    private FatorEmissao parseFatorFormatoCSV(String... campos) {
+    public FatorEmissao parseFatorFormatoCSV(String... campos) {
         try {
             TipoFatorEmissaoEnum tipo = TipoFatorEmissaoEnum.valueOf(campos[2].trim().toUpperCase(Locale.ROOT));
             Double valor = Double.parseDouble(campos[4].trim());
@@ -362,7 +362,7 @@ public class Parser implements IParser {
         }
     }
 
-    private ModoTransporteEnum parseModoTransporte(String valor) {
+    public ModoTransporteEnum parseModoTransporte(String valor) {
         if (valor == null) {
             throw new IllegalArgumentException("Modo de transporte inválido");
         }
@@ -385,7 +385,7 @@ public class Parser implements IParser {
         }
     }
 
-    private TipoCombustivelEnum parseTipoCombustivel(String valor) {
+    public TipoCombustivelEnum parseTipoCombustivel(String valor) {
         if (valor == null) {
             throw new IllegalArgumentException("Tipo de combustível inválido");
         }
