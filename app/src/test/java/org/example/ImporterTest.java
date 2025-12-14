@@ -22,7 +22,7 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Testes da classe {@link Importer} para os cenários TC052 a TC064.
+ * Testes da classe {@link Importer} para os cenários TC073 a TC084.
  */
 public class ImporterTest {
 
@@ -51,11 +51,11 @@ public class ImporterTest {
     }
 
     /**
-     * TC052: Path válida.
+     * TC073: Path válida.
      * Resultado Esperado: Documento importado (parser invocado com sucesso).
      */
     @Test
-    public void TC052_loadData_pathValida_documentoImportado() throws Exception {
+    public void TC073_loadData_pathValida_documentoImportado() throws Exception {
         Path ficheiro = escreverCsv("cadeia.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_TO_VALIDA2, LINHA_HO_VALIDA, LINHA_TO_VALIDA3);
 
         importer.loadData(ficheiro.toString());
@@ -69,89 +69,89 @@ public class ImporterTest {
     }
 
     /**
-     * TC053: Path válida, estrutura inválida.
+     * TC074: Path válida, estrutura inválida.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC053_loadData_pathValidaEstruturaInvalida_lancaExcecao() throws Exception {
+    public void TC074_loadData_pathValidaEstruturaInvalida_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("estrutura_invalida.csv", HEADER_VALIDO, "linha-sem-delimitadores");
         importer.loadData(ficheiro.toString());
     }
 
     /**
-     * TC054: Path válida, 5 headers, 1 linha.
+     * TC075: Path válida, 5 headers, 1 linha.
      * Resultado Esperado: Lança exceção por linhas insuficientes.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC054_loadData_pathValidaSemLinhasDeDados_lancaExcecao() throws Exception {
+    public void TC075_loadData_pathValidaSemLinhasDeDados_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("sem_dados.csv", HEADER_VALIDO);
         importer.loadData(ficheiro.toString());
     }
 
     /**
-     * TC055: Path nula.
+     * TC076: Path nula.
      * Resultado Esperado: Lança NullPointerException.
      */
     @Test(expected = NullPointerException.class)
-    public void TC055_loadData_pathNula_lancaExcecao() {
+    public void TC076_loadData_pathNula_lancaExcecao() {
         importer.loadData(null);
     }
 
     /**
-     * TC056: Path vazia.
+     * TC077: Path vazia.
      * Resultado Esperado: Lança IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC056_loadData_pathVazia_lancaExcecao() {
+    public void TC077_loadData_pathVazia_lancaExcecao() {
         importer.loadData("   ");
     }
 
     /**
-     * TC057: Path inválida.
+     * TC078: Path inválida.
      * Resultado Esperado: Lança IllegalArgumentException.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC057_loadData_pathInvalida_lancaExcecao() {
+    public void TC078_loadData_pathInvalida_lancaExcecao() {
         Path inexistente = temporaryFolder.getRoot().toPath().resolve("inexistente.csv");
         importer.loadData(inexistente.toString());
     }
 
     /**
-     * TC058: Path válida, sem headers.
+     * TC079: Path válida, sem headers.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC058_loadData_pathValidaSemHeaders_lancaExcecao() throws Exception {
+    public void TC079_loadData_pathValidaSemHeaders_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("sem_header.csv", LINHA_TO_VALIDA, LINHA_HO_VALIDA);
         importer.loadData(ficheiro.toString());
     }
 
     /**
-     * TC059: Path válida, menos de 5 headers.
+     * TC080: Path válida, menos de 5 headers.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC059_loadData_pathValidaHeadersInsuficientes_lancaExcecao() throws Exception {
+    public void TC080_loadData_pathValidaHeadersInsuficientes_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("headers_insuficientes.csv", "tipo;id;nome;descricao", LINHA_TO_VALIDA);
         importer.loadData(ficheiro.toString());
     }
 
     /**
-     * TC061: Path válida com extensão diferente de .csv.
+     * TC081: Path válida com extensão diferente de .csv.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC061_loadData_pathExtensaoErrada_lancaExcecao() throws Exception {
+    public void TC081_loadData_pathExtensaoErrada_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("ficheiro.txt", HEADER_VALIDO, LINHA_TO_VALIDA);
         importer.loadData(ficheiro.toString());
     }
 
     /**
-     * TC062: Ficheiro com tamanho superior a 10 MB.
+     * TC082: Ficheiro com tamanho superior a 10 MB.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC062_loadData_ficheiroMaiorQueLimite_lancaExcecao() throws Exception {
+    public void TC082_loadData_ficheiroMaiorQueLimite_lancaExcecao() throws Exception {
         File ficheiro = temporaryFolder.newFile("ficheiro_grande.csv");
         byte[] conteudo = new byte[(int) (10 * 1024 * 1024 + 1)];
         Arrays.fill(conteudo, (byte) 'A');
@@ -161,11 +161,11 @@ public class ImporterTest {
     }
 
     /**
-     * TC063: Documento termina com EOF.
+     * TC083: Documento termina com EOF.
      * Resultado Esperado: Importação completa com sucesso.
      */
     @Test
-    public void TC063_loadData_documentoTerminaEmEOF_importacaoCompleta() throws Exception {
+    public void TC083_loadData_documentoTerminaEmEOF_importacaoCompleta() throws Exception {
         Path ficheiro = escreverCsv("cadeia_eof.csv", HEADER_VALIDO, LINHA_TO_VALIDA, LINHA_TO_VALIDA2, LINHA_HO_VALIDA, LINHA_TO_VALIDA3, EOF_LITERAL);
 
         importer.loadData(ficheiro.toString());
@@ -179,11 +179,11 @@ public class ImporterTest {
     }
 
     /**
-     * TC064: Documento com EOF corrompido.
+     * TC084: Documento com EOF corrompido.
      * Resultado Esperado: Lança exceção.
      */
     @Test(expected = IllegalArgumentException.class)
-    public void TC064_loadData_documentoComEOFCorrompido_lancaExcecao() throws Exception {
+    public void TC084_loadData_documentoComEOFCorrompido_lancaExcecao() throws Exception {
         Path ficheiro = escreverCsv("cadeia_eof_corrompido.csv", HEADER_VALIDO, LINHA_TO_VALIDA, EOF_LITERAL, LINHA_HO_VALIDA);
         importer.loadData(ficheiro.toString());
     }
