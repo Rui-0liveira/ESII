@@ -32,11 +32,10 @@ A solução permite avaliar o impacto ambiental das cadeias logísticas e apoiar
 
 A aplicação segue uma **arquitetura modular em camadas**, promovendo separação de responsabilidades e testabilidade:
 
-* **Frontend (UI):** Interface simples e intuitiva em JavaFX.
 * **Backend:** Implementação do motor de cálculo e gestão de dados em **Java**.
-* **Persistência:** Ficheiros CSV ou base de dados local (H2/SQLite).
+* **Persistência:** Ficheiros CSV.
 * **Testes:** Desenvolvidos com **JUnit 5**, integrados com **Gradle** e relatórios **Jacoco**.
-* **CI/CD:** Pipelines GitLab com execução automática de testes e análise estática (PMD + Checkstyle).
+* **CI/CD:** Pipelines GitLab com execução automática de testes e análise estática (PMD).
 
 ---
 
@@ -45,14 +44,14 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 | Categoria         | Ferramentas / Tecnologias          |
 | ----------------- | ---------------------------------- |
 | Linguagem         | Java                               |
-| IDE               | IntelliJ IDEA / Eclipse            |
+| IDE               | IntelliJ IDEA / VSCode             |
 | Build & CI        | Gradle + GitLab CI/CD              |
 | Testes            | JUnit 5 + Jacoco                   |
-| Análise de Código | PMD + Checkstyle                   |
+| Análise de Código | PMD                                |
 | SCM / Repositório | Git + GitLab                       |
 | Gestão Ágil       | GitLab Issues, Boards e Milestones |
 | Documentação      | PlantUML, Markdown                 |
-| Relatórios        | CSV + Dashboards exportáveis       |
+| Relatórios        | CSV                                |
 
 ---
 
@@ -76,27 +75,7 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 * **Merge Requests:** revisão obrigatória antes de integração no `main`.
 * **Pipelines:** execução automática de builds, testes e relatórios PMD/Jacoco.
 
----
-
-## 📂 Estrutura de Pastas
-
-```
-carbon-emissions/
-│
-├── src/
-│   ├── main/java/...     # Código fonte da aplicação
-│   ├── test/java/...     # Testes JUnit
-│
-├── docs/
-│   ├── diagrams/         # Diagramas UML (PlantUML)
-│   ├── reports/          # Relatórios e métricas
-│
-├── data/
-│   ├── samples/          # Exemplos de CSVs e datasets
-│
-├── build.gradle
-├── README.md
-└── .gitlab-ci.yml
+ .gitlab-ci.yml
 ```
 
 ---
