@@ -75,9 +75,6 @@ A aplicação segue uma **arquitetura modular em camadas**, promovendo separaç�
 * **Merge Requests:** revisão obrigatória antes de integração no `main`.
 * **Pipelines:** execução automática de builds, testes e relatórios PMD/Jacoco.
 
- .gitlab-ci.yml
-```
-
 ---
 
 ## 🎯 Objetivos de Aprendizagem
